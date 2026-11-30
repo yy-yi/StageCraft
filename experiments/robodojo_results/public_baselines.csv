@@ -1,0 +1,9 @@
+method,track,protocol_star,generalization_sr_pct,precision_sr_pct,longHorizon_sr_pct,memory_sr_pct,without_open_sr_pct,without_open_score
+Motubrain 2.0,wam,0,39.17,35.83,35.75,52.89,40.91,49.95
+Era0-Preview,vla,0,36.06,31.83,38.42,53.89,40.05,46.23
+VPP2,wam,0,29.50,35.17,37.00,55.56,39.31,47.93
+PyRUA-Lean,agent,1,43.17,38.25,43.75,68.33,48.37,53.94
+WorldScape-R²SI,agent-wam,0,35.83,15.50,34.25,63.67,37.31,45.93
+GPT-6 Astra,agent,0,30.50,4.00,8.25,38.67,20.36,27.63
+DeepSeek V4.1 Flash,agent,0,1.67,0.00,0.00,1.67,0.84,2.12
+GPT-5.5,agent,0,0.00,0.00,0.00,1.67,0.42,0.70

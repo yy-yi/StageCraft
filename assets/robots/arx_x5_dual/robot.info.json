@@ -1,0 +1,736 @@
+{
+  "robot_name": "arx_x5_dual",
+  "units": {
+    "distance": "m",
+    "angle": "rad"
+  },
+  "base_separation_m": 0.6000000238418579,
+  "kinematics": {
+    "left_arm": {
+      "name": "X5A",
+      "links": [
+        "base_link",
+        "link1",
+        "link2",
+        "link3",
+        "link4",
+        "link5",
+        "link6",
+        "camera_base",
+        "camera",
+        "link7",
+        "link8"
+      ],
+      "joints": [
+        {
+          "name": "joint1",
+          "type": "revolute",
+          "parent": "base_link",
+          "child": "link1",
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0605
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "limits": {
+            "lower": -10.0,
+            "upper": 10.0,
+            "velocity": 1000.0,
+            "effort": 100.0
+          }
+        },
+        {
+          "name": "joint2",
+          "type": "revolute",
+          "parent": "link1",
+          "child": "link2",
+          "origin": {
+            "xyz": [
+              0.02,
+              0.0,
+              0.04
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "limits": {
+            "lower": -10.0,
+            "upper": 10.0,
+            "velocity": 1000.0,
+            "effort": 100.0
+          }
+        },
+        {
+          "name": "joint3",
+          "type": "revolute",
+          "parent": "link2",
+          "child": "link3",
+          "origin": {
+            "xyz": [
+              -0.264,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              3.1416,
+              0.0,
+              0.0
+            ]
+          },
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "limits": {
+            "lower": -10.0,
+            "upper": 10.0,
+            "velocity": 1000.0,
+            "effort": 100.0
+          }
+        },
+        {
+          "name": "joint4",
+          "type": "revolute",
+          "parent": "link3",
+          "child": "link4",
+          "origin": {
+            "xyz": [
+              0.245,
+              0.0,
+              -0.056
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "limits": {
+            "lower": -10.0,
+            "upper": 10.0,
+            "velocity": 1000.0,
+            "effort": 100.0
+          }
+        },
+        {
+          "name": "joint5",
+          "type": "revolute",
+          "parent": "link4",
+          "child": "link5",
+          "origin": {
+            "xyz": [
+              0.06775,
+              0.0005,
+              -0.0865
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "limits": {
+            "lower": -10.0,
+            "upper": 10.0,
+            "velocity": 1000.0,
+            "effort": 100.0
+          }
+        },
+        {
+          "name": "joint6",
+          "type": "revolute",
+          "parent": "link5",
+          "child": "link6",
+          "origin": {
+            "xyz": [
+              0.02895,
+              0.0,
+              0.0865
+            ],
+            "rpy": [
+              -3.1416,
+              0.0,
+              0.0
+            ]
+          },
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "limits": {
+            "lower": -3.14,
+            "upper": 3.14,
+            "velocity": 1000.0,
+            "effort": 100.0
+          }
+        },
+        {
+          "name": "hand_to_camera_mount",
+          "type": "fixed",
+          "parent": "link6",
+          "child": "camera_base",
+          "origin": {
+            "xyz": [
+              0.057,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              -3.1416
+            ]
+          }
+        },
+        {
+          "name": "camera_joint",
+          "type": "fixed",
+          "parent": "camera_base",
+          "child": "camera",
+          "origin": {
+            "xyz": [
+              -0.0275,
+              0.0,
+              0.05
+            ],
+            "rpy": [
+              0.0,
+              0.3491,
+              3.141592653589793
+            ]
+          }
+        },
+        {
+          "name": "joint7",
+          "type": "prismatic",
+          "parent": "link6",
+          "child": "link7",
+          "origin": {
+            "xyz": [
+              0.08657,
+              0.024896,
+              -0.0002436
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "limits": {
+            "lower": 0.0,
+            "upper": 0.044,
+            "velocity": 1000.0,
+            "effort": 100.0
+          }
+        },
+        {
+          "name": "joint8",
+          "type": "prismatic",
+          "parent": "link6",
+          "child": "link8",
+          "origin": {
+            "xyz": [
+              0.08657,
+              -0.0249,
+              -0.00024366
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "axis": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "limits": {
+            "lower": 0.0,
+            "upper": 0.044,
+            "velocity": 1000.0,
+            "effort": 100.0
+          }
+        }
+      ],
+      "units": {
+        "origin_xyz": "m",
+        "origin_rpy": "rad",
+        "revolute_position": "rad",
+        "prismatic_position": "m",
+        "revolute_velocity": "rad/s",
+        "prismatic_velocity": "m/s",
+        "revolute_effort": "N*m",
+        "prismatic_effort": "N"
+      }
+    },
+    "right_arm": {
+      "name": "X5A",
+      "links": [
+        "base_link",
+        "link1",
+        "link2",
+        "link3",
+        "link4",
+        "link5",
+        "link6",
+        "camera_base",
+        "camera",
+        "link7",
+        "link8"
+      ],
+      "joints": [
+        {
+          "name": "joint1",
+          "type": "revolute",
+          "parent": "base_link",
+          "child": "link1",
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0605
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "limits": {
+            "lower": -10.0,
+            "upper": 10.0,
+            "velocity": 1000.0,
+            "effort": 100.0
+          }
+        },
+        {
+          "name": "joint2",
+          "type": "revolute",
+          "parent": "link1",
+          "child": "link2",
+          "origin": {
+            "xyz": [
+              0.02,
+              0.0,
+              0.04
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "limits": {
+            "lower": -10.0,
+            "upper": 10.0,
+            "velocity": 1000.0,
+            "effort": 100.0
+          }
+        },
+        {
+          "name": "joint3",
+          "type": "revolute",
+          "parent": "link2",
+          "child": "link3",
+          "origin": {
+            "xyz": [
+              -0.264,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              3.1416,
+              0.0,
+              0.0
+            ]
+          },
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "limits": {
+            "lower": -10.0,
+            "upper": 10.0,
+            "velocity": 1000.0,
+            "effort": 100.0
+          }
+        },
+        {
+          "name": "joint4",
+          "type": "revolute",
+          "parent": "link3",
+          "child": "link4",
+          "origin": {
+            "xyz": [
+              0.245,
+              0.0,
+              -0.056
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "limits": {
+            "lower": -10.0,
+            "upper": 10.0,
+            "velocity": 1000.0,
+            "effort": 100.0
+          }
+        },
+        {
+          "name": "joint5",
+          "type": "revolute",
+          "parent": "link4",
+          "child": "link5",
+          "origin": {
+            "xyz": [
+              0.06775,
+              0.0005,
+              -0.0865
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "limits": {
+            "lower": -10.0,
+            "upper": 10.0,
+            "velocity": 1000.0,
+            "effort": 100.0
+          }
+        },
+        {
+          "name": "joint6",
+          "type": "revolute",
+          "parent": "link5",
+          "child": "link6",
+          "origin": {
+            "xyz": [
+              0.02895,
+              0.0,
+              0.0865
+            ],
+            "rpy": [
+              -3.1416,
+              0.0,
+              0.0
+            ]
+          },
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "limits": {
+            "lower": -3.14,
+            "upper": 3.14,
+            "velocity": 1000.0,
+            "effort": 100.0
+          }
+        },
+        {
+          "name": "hand_to_camera_mount",
+          "type": "fixed",
+          "parent": "link6",
+          "child": "camera_base",
+          "origin": {
+            "xyz": [
+              0.057,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              -3.1416
+            ]
+          }
+        },
+        {
+          "name": "camera_joint",
+          "type": "fixed",
+          "parent": "camera_base",
+          "child": "camera",
+          "origin": {
+            "xyz": [
+              -0.0275,
+              0.0,
+              0.05
+            ],
+            "rpy": [
+              0.0,
+              0.3491,
+              3.141592653589793
+            ]
+          }
+        },
+        {
+          "name": "joint7",
+          "type": "prismatic",
+          "parent": "link6",
+          "child": "link7",
+          "origin": {
+            "xyz": [
+              0.08657,
+              0.024896,
+              -0.0002436
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "limits": {
+            "lower": 0.0,
+            "upper": 0.044,
+            "velocity": 1000.0,
+            "effort": 100.0
+          }
+        },
+        {
+          "name": "joint8",
+          "type": "prismatic",
+          "parent": "link6",
+          "child": "link8",
+          "origin": {
+            "xyz": [
+              0.08657,
+              -0.0249,
+              -0.00024366
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "axis": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "limits": {
+            "lower": 0.0,
+            "upper": 0.044,
+            "velocity": 1000.0,
+            "effort": 100.0
+          }
+        }
+      ],
+      "units": {
+        "origin_xyz": "m",
+        "origin_rpy": "rad",
+        "revolute_position": "rad",
+        "prismatic_position": "m",
+        "revolute_velocity": "rad/s",
+        "prismatic_velocity": "m/s",
+        "revolute_effort": "N*m",
+        "prismatic_effort": "N"
+      }
+    }
+  },
+  "joint_limits": [
+    [
+      -9.999999046325684,
+      9.999999046325684
+    ],
+    [
+      -9.999999046325684,
+      9.999999046325684
+    ],
+    [
+      -9.999999046325684,
+      9.999999046325684
+    ],
+    [
+      -9.999999046325684,
+      9.999999046325684
+    ],
+    [
+      -9.999999046325684,
+      9.999999046325684
+    ],
+    [
+      -3.1399998664855957,
+      3.1399998664855957
+    ],
+    [
+      0.0,
+      1.0
+    ],
+    [
+      -9.999999046325684,
+      9.999999046325684
+    ],
+    [
+      -9.999999046325684,
+      9.999999046325684
+    ],
+    [
+      -9.999999046325684,
+      9.999999046325684
+    ],
+    [
+      -9.999999046325684,
+      9.999999046325684
+    ],
+    [
+      -9.999999046325684,
+      9.999999046325684
+    ],
+    [
+      -3.1399998664855957,
+      3.1399998664855957
+    ],
+    [
+      0.0,
+      1.0
+    ]
+  ],
+  "joint_velocity_limits": [
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0
+  ],
+  "cameras": {
+    "cam_head": {
+      "intrinsics": [
+        [
+          288.1325378417969,
+          0.0,
+          320.0
+        ],
+        [
+          0.0,
+          336.4643249511719,
+          240.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "cam_left_wrist": {
+      "intrinsics": [
+        [
+          397.041259765625,
+          0.0,
+          320.0
+        ],
+        [
+          0.0,
+          397.041259765625,
+          240.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "cam_right_wrist": {
+      "intrinsics": [
+        [
+          397.041259765625,
+          0.0,
+          320.0
+        ],
+        [
+          0.0,
+          397.041259765625,
+          240.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "camera_extrinsics": "not_provided;infer_from_images",
+  "provenance": "coordinator_extracted_before_model_start_from_robodojo_robot_and_camera_only",
+  "access": "static_evaluation_configuration;no_runtime_environment_query"
+}

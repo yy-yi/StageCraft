@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stagecraft"
+version = "0.2.0"
+description = "StageCraft RoboDojo experiments with observation-driven scene reconstruction and guarded execution"
+readme = {file = "README.md", content-type = "text/markdown"}
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{name = "StageCraft Contributors"}]
+urls = {Homepage = "https://colalab.net/projects/stagecraft/"}
+keywords = ["robotics", "robotic-manipulation", "robodojo", "scene-reconstruction"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries",
+]
+dependencies = ["requests>=2.31", "zstandard>=0.23"]
+
+[dependency-groups]
+# Development tools and dependencies for the local agent runtime.
+dev = [
+    "build>=1.2",
+    "ruff>=0.8",
+    "flask>=3.0",
+    "numpy",
+    "pillow",
+    "pyyaml",
+    # the in-process MCP server of `play` (RPent's environments already ship these);
+    # it uses the lowlevel Server API of mcp 1.x, which mcp 2 removed
+    "mcp>=1.8,<2",
+    "uvicorn",
+    "httpx",
+]
+
+[project.scripts]
+stagecraft = "pyrualean.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pyrualean = ["knowledge/*.md"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["runs"]
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

@@ -1,0 +1,67 @@
+--- a/src/pyrualean/scene/cli/aspire_bridge.py
++++ b/src/pyrualean/scene/cli/aspire_bridge.py
+@@ -129,8 +129,7 @@
+     bridge.observation()
+     public = BridgeServer(args.public_port, bridge, False)
+     private = BridgeServer(args.private_port, bridge, True)
+-    ready_tmp = args.run_root / "bridge_ready.json.tmp"
+-    ready_tmp.write_text(json.dumps({
++    (args.run_root / "bridge_ready.json").write_text(json.dumps({
+         "public_port": args.public_port, "private_port": args.private_port,
+         "scene": str(args.scene), "world_instance_id": bridge.world_id,
+         "drawer_gains": runtime.drawer_gains(), "evaluation_scope": evaluation_scope,
+@@ -141,7 +140,6 @@
+         "prefix_steps": len(prefix_actions),
+         "trajectory_prefix": str(args.trajectory_prefix) if args.trajectory_prefix is not None else None,
+     }, indent=2) + "\n")
+-    ready_tmp.replace(args.run_root / "bridge_ready.json")
+     print(f"ASPIRE_BRIDGE_READY public={args.public_port} private={args.private_port}", flush=True)
+     while launcher.app.is_running() and not private.shutdown_requested:
+         ready, _, _ = select.select([public, private], [], [], 0.1)
+--- a/src/pyrualean/scene/simulation/simulation_service.py
++++ b/src/pyrualean/scene/simulation/simulation_service.py
+@@ -75,23 +75,19 @@
+         with self.root.with_suffix(".log").open("x") as log:
+             self.process = subprocess.Popen(self.argv, cwd=self.cwd, env=self.env,
+                                             stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
+-        try:
+-            write_json(self.root.with_suffix(".process.json"), {
+-                "pid": self.process.pid, "engine": self.engine, "command": self.argv,
+-            })
+-            path = self.root / "bridge_ready.json"
+-            while not path.exists():
+-                if self.process.poll() is not None:
+-                    raise RuntimeError(f"Simulation startup failed; see {self.root.with_suffix('.log')}")
+-                if time.monotonic() - started > self.config["start_timeout_s"]:
+-                    raise TimeoutError("Simulation readiness deadline exhausted")
+-                time.sleep(0.5)
+-            result = json.loads(path.read_text())
+-            result["startup_seconds"] = time.monotonic() - started
+-        except (OSError, ValueError, RuntimeError):
+-            self.close()
+-            raise
++        write_json(self.root.with_suffix(".process.json"), {
++            "pid": self.process.pid, "engine": self.engine, "command": self.argv,
++        })
++        path = self.root / "bridge_ready.json"
++        while not path.exists():
++            if self.process.poll() is not None:
++                raise RuntimeError(f"Simulation startup failed; see {self.root.with_suffix('.log')}")
++            if time.monotonic() - started > self.config["start_timeout_s"]:
++                raise TimeoutError("Simulation readiness deadline exhausted")
++            time.sleep(0.5)
+         self.ready = True
++        result = json.loads(path.read_text())
++        result["startup_seconds"] = time.monotonic() - started
+         return result
+ 
+     def command(self, name: str, data: dict) -> dict | bytes:
+@@ -110,8 +106,6 @@
+         try:
+             if self.ready:
+                 self.command("shutdown", {})
+-            else:
+-                self.process.terminate()
+         except requests.RequestException as error:
+             write_json(self.root.with_suffix(".shutdown.json"), {
+                 "shutdown_request_error": type(error).__name__,

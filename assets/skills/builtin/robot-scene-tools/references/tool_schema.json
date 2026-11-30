@@ -1,0 +1,832 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EVA HTTP request reference",
+  "protocol": "eva-http/1",
+  "notes": [
+    "Read only the requested operation and its referenced definitions. Availability depends on the source and active role; capabilities is optional discovery.",
+    "Server validation remains authoritative: finite SI values, normalized quaternions, increasing joint limits, convex closed meshes and fresh identities are checked there.",
+    "Scene poses and pool transforms use WXYZ; robot IK uses XYZW. Robot-specific arm names, limits, TCP and control rate come from spec and optional static info.",
+    "Empty build_objects requires an existing authored base_scene; the coordinator does not supply task geometry. fit_annotations is only available for sources with public depth/calibration."
+  ],
+  "operations": {
+    "spec": {
+      "method": "GET",
+      "path": "/spec"
+    },
+    "info": {
+      "method": "GET",
+      "path": "/info"
+    },
+    "status": {
+      "method": "GET",
+      "path": "/scene/status"
+    },
+    "capabilities": {
+      "method": "GET",
+      "path": "/scene/capabilities"
+    },
+    "step": {
+      "method": "POST",
+      "path": "/step",
+      "client_note": "One 14D target applies to both arms simultaneously: left six joints, left gripper, right six joints, right gripper. Hold only joints outside the planned motion.",
+      "body": {
+        "$ref": "#/$defs/step"
+      }
+    },
+    "trajectory": {
+      "method": "POST",
+      "path": "/trajectory",
+      "client_note": "Each 14D row sets both arms on the same control tick. Merge coordinated arm paths into one timeline; do not send concurrent motion requests.",
+      "body": {
+        "$ref": "#/$defs/trajectory"
+      }
+    },
+    "ik": {
+      "method": "POST",
+      "path": "/ik",
+      "body": {
+        "$ref": "#/$defs/ik"
+      }
+    },
+    "observe": {
+      "method": "POST",
+      "path": "/observe",
+      "body": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "client_note": "directory is a local output path, not an HTTP body field"
+    },
+    "actual_observe": {
+      "method": "POST",
+      "path": "/scene/actual_observe",
+      "body": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "import_scene": {
+      "method": "POST",
+      "path": "/scene/import_scene",
+      "body": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "reset": {
+      "method": "POST",
+      "path": "/scene/reset",
+      "body": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "export_candidate": {
+      "method": "POST",
+      "path": "/scene/export_candidate",
+      "body": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "assess": {
+      "method": "POST",
+      "path": "/scene/assess",
+      "body": {
+        "$ref": "#/$defs/assess"
+      }
+    },
+    "build_objects": {
+      "method": "POST",
+      "path": "/scene/build_objects",
+      "response_note": "Compact result: status, paths, observation_identity, object_count/object_body_count/object_joint_count (named objects only, excluding legacy geometry) and validation passed/scope. Read receipt_path for full bodies, joints, bounds and evidence; omitted prior objects are retained as priors.",
+      "body": {
+        "$ref": "#/$defs/build_objects"
+      }
+    },
+    "reuse_scene": {
+      "method": "POST",
+      "path": "/scene/reuse_scene",
+      "body": {
+        "$ref": "#/$defs/reuse_scene"
+      }
+    },
+    "review": {
+      "method": "POST",
+      "path": "/scene/review",
+      "body": {
+        "$ref": "#/$defs/review"
+      }
+    },
+    "preview": {
+      "method": "POST",
+      "path": "/scene/preview",
+      "body": {
+        "type": "object",
+        "properties": {
+          "camera": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "execute_candidate": {
+      "method": "POST",
+      "path": "/scene/execute_candidate",
+      "body": {
+        "type": "object",
+        "properties": {
+          "candidate_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "candidate_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "pool_list": {
+      "method": "POST",
+      "path": "/scene/pool_list",
+      "response_note": "Candidate metadata only: id, kind, selector, description, task_description, acceptance, status. File paths and full parameters/provenance are returned by pool_show, not pool_list.",
+      "body": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "enum": [
+              "scene",
+              "asset"
+            ]
+          },
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "pool_show": {
+      "method": "POST",
+      "path": "/scene/pool_show",
+      "body": {
+        "type": "object",
+        "properties": {
+          "entry_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "entry_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "pool_preview": {
+      "method": "POST",
+      "path": "/scene/pool_preview",
+      "response_note": "Paths to saved CPU asset previews. New entries render at save time; older entries render once on first request. Historical geometry views do not establish current scene registration.",
+      "body": {
+        "type": "object",
+        "properties": {
+          "entry_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "entry_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "pool_load": {
+      "method": "POST",
+      "path": "/scene/pool_load",
+      "response_note": "Returns the build summary plus pool entry ID/prior status. Full imported geometry, registration and provenance remain in receipt_path and scene_json; this operation does not start physics.",
+      "body": {
+        "type": "object",
+        "properties": {
+          "entry_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "$ref": "#/$defs/identity"
+          },
+          "scene_from_pool": {
+            "$ref": "#/$defs/pose"
+          },
+          "joint_states": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "evidence": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "required": [
+          "entry_id",
+          "source",
+          "scene_from_pool",
+          "joint_states",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "pool_save": {
+      "method": "POST",
+      "path": "/scene/pool_save",
+      "body": {
+        "type": "object",
+        "properties": {
+          "selector": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "task_description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "analysis": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "selector",
+          "description",
+          "task_description"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "fit_annotations": {
+      "method": "POST",
+      "path": "/scene/fit_annotations",
+      "body": {
+        "type": "object",
+        "properties": {
+          "annotations": {
+            "type": "object"
+          },
+          "prior_scene": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "annotations"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "$defs": {
+    "xyz": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "quaternion": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "qpos": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 14,
+      "maxItems": 14
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "world_instance_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "frame_id": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "world_frame": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "world_instance_id",
+        "frame_id",
+        "world_frame"
+      ],
+      "additionalProperties": false
+    },
+    "pose": {
+      "type": "object",
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/xyz"
+        },
+        "quaternion_wxyz": {
+          "$ref": "#/$defs/quaternion"
+        }
+      },
+      "required": [
+        "position",
+        "quaternion_wxyz"
+      ],
+      "additionalProperties": false
+    },
+    "geometry": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "box"
+            },
+            "size": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          },
+          "required": [
+            "type",
+            "size"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "cylinder"
+            },
+            "radius": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "length": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "axis": {
+              "enum": [
+                "X",
+                "Y",
+                "Z"
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "radius",
+            "length",
+            "axis"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "convex_mesh"
+            },
+            "vertices": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/xyz"
+              },
+              "minItems": 4
+            },
+            "faces": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "minItems": 3
+              },
+              "minItems": 4
+            }
+          },
+          "required": [
+            "type",
+            "vertices",
+            "faces"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "part": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pose": {
+          "$ref": "#/$defs/pose"
+        },
+        "rigid": {
+          "type": "boolean"
+        },
+        "mass": {
+          "type": "number"
+        },
+        "color": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "geometry": {
+          "$ref": "#/$defs/geometry"
+        }
+      },
+      "required": [
+        "name",
+        "pose",
+        "rigid",
+        "mass",
+        "color",
+        "geometry"
+      ],
+      "additionalProperties": false
+    },
+    "joint": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "enum": [
+            "fixed",
+            "prismatic",
+            "revolute"
+          ]
+        },
+        "parent": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "child": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parent_frame": {
+          "$ref": "#/$defs/pose"
+        },
+        "child_frame": {
+          "$ref": "#/$defs/pose"
+        },
+        "axis": {
+          "enum": [
+            "X",
+            "Y",
+            "Z"
+          ]
+        },
+        "limits": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "initial_position": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "parent",
+        "child",
+        "parent_frame",
+        "child_frame"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "prismatic",
+                  "revolute"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "axis",
+              "limits",
+              "initial_position"
+            ]
+          }
+        }
+      ]
+    },
+    "object": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "frame": {
+          "const": "reconstruction_scene"
+        },
+        "pose": {
+          "$ref": "#/$defs/pose"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/evidence"
+            },
+            {
+              "type": "object",
+              "minProperties": 1
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "parts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/part"
+          },
+          "minItems": 1
+        },
+        "joints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/joint"
+          }
+        }
+      },
+      "required": [
+        "name",
+        "frame",
+        "pose",
+        "evidence",
+        "parts",
+        "joints"
+      ],
+      "additionalProperties": false
+    },
+    "step": {
+      "type": "object",
+      "properties": {
+        "qpos": {
+          "$ref": "#/$defs/qpos"
+        },
+        "steps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 300
+        }
+      },
+      "required": [
+        "qpos",
+        "steps"
+      ],
+      "additionalProperties": false
+    },
+    "trajectory": {
+      "type": "object",
+      "properties": {
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/qpos"
+          },
+          "minItems": 1,
+          "maxItems": 300
+        }
+      },
+      "required": [
+        "actions"
+      ],
+      "additionalProperties": false
+    },
+    "ik": {
+      "type": "object",
+      "properties": {
+        "arm": {
+          "type": "string",
+          "minLength": 1
+        },
+        "position": {
+          "$ref": "#/$defs/xyz"
+        },
+        "quaternion": {
+          "$ref": "#/$defs/quaternion"
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 6,
+              "maxItems": 6
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "arm",
+        "position",
+        "quaternion"
+      ],
+      "additionalProperties": false
+    },
+    "assess": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/identity"
+        },
+        "update_required": {
+          "type": "boolean"
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        }
+      },
+      "required": [
+        "source",
+        "update_required",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "build_objects": {
+      "type": "object",
+      "properties": {
+        "objects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/object"
+          }
+        },
+        "base_scene": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "objects"
+      ],
+      "additionalProperties": false
+    },
+    "reuse_scene": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/identity"
+        },
+        "landmark_errors_m": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 0.02
+          }
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        }
+      },
+      "required": [
+        "source",
+        "landmark_errors_m",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "observation": {
+          "$ref": "#/$defs/identity"
+        },
+        "scope": {
+          "enum": [
+            "named_subgoal",
+            "full_task"
+          ]
+        },
+        "subgoal": {
+          "type": "string",
+          "minLength": 1
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "measurements": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        }
+      },
+      "required": [
+        "observation",
+        "scope",
+        "passed",
+        "measurements",
+        "evidence"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "scope": {
+                "const": "named_subgoal"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "subgoal"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

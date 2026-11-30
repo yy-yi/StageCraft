@@ -1,0 +1,6 @@
+{
+  "source": "work_dirs/robodojo_open_20261026/robot.info.json",
+  "scope": "Previously coordinator-extracted static camera intrinsics, base separation and URDF kinematics; baseline only, not live state",
+  "copy": "unchanged bytes",
+  "camera_extrinsics": "not_provided;infer_from_images"
+}

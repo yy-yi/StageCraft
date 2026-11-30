@@ -1,0 +1,27 @@
+StageCraft
+Rehearse Before You Act: Closed-Loop Scene Reconstruction for Robotic Manipulation
+Project website: https://colalab.net/projects/stagecraft/
+
+StageCraft is distributed under the Apache License, Version 2.0. See LICENSE.
+It builds on code from the following projects.
+
+PyRUA-Lean
+Copyright 2026 PyRUA-Lean Contributors
+https://github.com/DAGroup-PKU/PyRUA-Lean
+
+StageCraft adapts the robot programming interface and agent runtime from
+PyRUA-Lean for scene reconstruction, sandbox rehearsal, and reviewed
+execution in RoboDojo. PyRUA-Lean is licensed under Apache-2.0.
+
+RPent
+Copyright 2026 The RPent Authors
+https://github.com/RLinf/RPent
+
+The inherited MCP server adapts RPent's HttpMcpServer. Portions of the
+robot operating guides derive from RPent prompts and guides, and the robot
+interfaces follow RPent's tool schemas. RPent is licensed under Apache-2.0.
+Related publication: Harness VLA: Steering Frozen VLAs into Reliable
+Manipulation Primitives via Memory-Guided Agents (https://arxiv.org/abs/2607.08448).
+
+Separately obtained benchmark assets, simulator components, and model weights
+are subject to their respective providers' terms.

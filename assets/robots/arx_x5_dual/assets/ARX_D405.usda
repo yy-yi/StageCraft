@@ -1,0 +1,29 @@
+#usda 1.0
+(
+    defaultPrim = "X5A"
+    metersPerUnit = 1
+    subLayers = [
+        @./ARX.usd@
+    ]
+    upAxis = "Z"
+)
+
+over "X5A"
+{
+    over "camera"
+    {
+        over "visuals"
+        {
+            over "camera"
+            {
+                token visibility = "invisible"
+            }
+
+            def Xform "d405" (
+                prepend references = @./d405.usdc@
+            )
+            {
+            }
+        }
+    }
+}

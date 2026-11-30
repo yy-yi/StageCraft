@@ -1,0 +1,499 @@
+--- a/assets/skills/builtin/robot-scene-tools/references/dual-arm-motion.md
++++ b/assets/skills/builtin/robot-scene-tools/references/dual-arm-motion.md
+@@ -52,7 +52,6 @@
+ 
+ Inspect the returned observation and images before reviewing the subgoal.
+ If the session requires separate manipulation subtasks, use synchronized motion for a single subgoal of the same kind. Pass its `action_kind` to the sandbox motion and review. Split distinct grasps, placements, pours and transport into separately reviewed candidates.
+-During a handoff, send receiver closure and giver release as two candidates. Keep the giver's grip until a fresh source observation supports transfer of the load. Use the role and object arguments reported by `robo.rsi.capabilities()`.
+ Check each arm's intended effect, gripper/object relations and mutual clearance;
+ joint arrival alone is insufficient. Review/export/execute the complete passing
+ 14D candidate through the existing source-transfer gate. The source applies
+--- a/assets/skills/builtin/native-task-execution/SKILL.md
++++ b/assets/skills/builtin/native-task-execution/SKILL.md
+@@ -7,8 +7,4 @@
+ 
+ When the session requires separate manipulation subtasks, pass one `action_kind` to the sandbox motion and its named-subgoal review. Approach the target and obtain the close-up in a separate move. Send grasp, place, and pour individually. After each transfer, observe the source and verify the effect before transport, withdrawal, or another manipulation. A failed or unclear sandbox effect calls for a failed review, a sandbox reset and a fresh trial.
+ 
+-For handoffs, identify the same reconstructed object, giving arm and receiving arm throughout. Send `handoff_receive` with the giver holding steady. Check the receiver's grip in a fresh source observation, then send `handoff_release` to open the giver. If the receiver failed to grip, send `handoff_abort` to reopen the receiver while the giver retains the object. Withdraw in a separate move.
+-
+-For fitting a key or tube, engage the target, inspect the contact, and insert in a separate segment. Use an independent `extract` segment to pull out and a `fasten` segment to rotate an engaged tool. Specify the active arm, reconstructed target key and world-frame axis. Inspect the depth of engagement or the effect of the rotation before releasing the tool.
+-
+ Transfer an action segment only after sandbox validation. Use `robo.rsi.scene('review', ...)` with the sandbox observation identity, scope, measurements and evidence, then `export_candidate` and `execute_candidate` with its returned candidate ID. Inspect `robo.rsi.capabilities()` for required arguments. Each source action consumes an official task step; monitor remaining steps and plan efficient dual-arm actions where safe. Observe the source afterward and update the scene when necessary. A reviewed simulation candidate does not establish real-hardware safety.
+--- a/configs/launch/evaluation/robodojo.py
++++ b/configs/launch/evaluation/robodojo.py
+@@ -30,8 +30,7 @@
+             "When moving together is safe and saves time, plan a synchronized trajectory and move both arms "
+             "in the same control steps. Keep their paths clear of each other. "
+             "Before each grasp, pour, or placement, use a reviewed approach to bring a wrist camera to a "
+-            "collision-free viewpoint near the target. Take the same approach for a handoff, engagement, "
+-            "insertion, extraction or screw turn. End that source trajectory at the viewpoint, before "
++            "collision-free viewpoint near the target. End that source trajectory at the viewpoint, before "
+             "contact or release. Once the wrist reaches that viewpoint, acquire a "
+             "fresh close-up from the source scene. Use it with the available camera data to update the "
+             "sizes, positions, and orientations of the target, container, and nearby obstacles in the "
+--- a/src/pyrualean/play.py
++++ b/src/pyrualean/play.py
+@@ -173,24 +173,14 @@
+         "This episode starts without previously accumulated experience. Build from the current observations."
+     ) if rsi else ""
+     action_instructions = (
+-        "Test and submit one named subtask at a time. Use action_kind='move' for approach, transport or "
+-        "withdrawal. Send each 'grasp', 'place', 'pour', and 'reorient' as a separate candidate. "
+-        "For a handoff, pass the same giver, receiver and object to each sandbox motion. Use 'left_arm' "
+-        "or 'right_arm' for the arms and the exact object key from sandbox_objects. Declare the object "
+-        "on the giver's initial grasp. First send 'handoff_receive': keep the giver closed while the "
+-        "receiver takes hold. Inspect a fresh source view for a secure grip before sending 'handoff_release' "
+-        "to open the giver. If the receiver lacks a secure grip, use 'handoff_abort' to open the receiver "
+-        "while the giver retains the object. Move the arms away in a later subtask. "
+-        "For precision contact, send 'engage' for initial contact, such as seating a mug handle on a hook "
+-        "or a driver on a screw. Send 'insert' for insertion, 'extract' for removal, and 'fasten' for "
+-        "turning an engaged tool. On each sandbox motion specify arm, the exact "
+-        "target key in the reconstructed scene, and axis_world, a world-frame direction of travel or "
+-        "rotation. Separate alignment, insertion, release and retreat. "
+-        "Use a fresh source close-up to update the scene before each manipulation. Set the same action_kind "
+-        "on the sandbox motion and its review, with scope='named_subgoal', the intended effect and observed "
+-        "evidence. Export and execute only that candidate. Inspect the source effect before the next one. "
+-        "If the sandbox effect is wrong or unclear, review with passed=False, reset the sandbox, correct "
+-        "the plan and retry. See robo.rsi.capabilities() for supported arguments and checks."
++        "Send each grasp, placement, or pour as its own reviewed subtask. Give each sandbox step or "
++        "trajectory one action_kind: 'move', 'grasp', 'place', 'pour', or 'reorient'. Use 'reorient' "
++        "for an independent change of a held object's orientation. Submit approaches, transport "
++        "and withdrawals separately from contact actions. Use a fresh source close-up to update the scene "
++        "before planning the manipulation. Review the sandbox effect with scope='named_subgoal', a concrete "
++        "subgoal and the same action_kind. Export and execute only that candidate, then observe the source "
++        "before planning the next one. If the sandbox effect is wrong or uncertain, review with passed=False, "
++        "reset the sandbox, correct the plan and retry. See robo.rsi.capabilities() for the action checks."
+     ) if rsi and enforce_atomic_subtasks else ""
+ 
+     if task_guidance is not None:
+--- a/src/pyrualean/scene/cli/aspire_bridge.py
++++ b/src/pyrualean/scene/cli/aspire_bridge.py
+@@ -129,8 +129,7 @@
+     bridge.observation()
+     public = BridgeServer(args.public_port, bridge, False)
+     private = BridgeServer(args.private_port, bridge, True)
+-    ready_tmp = args.run_root / "bridge_ready.json.tmp"
+-    ready_tmp.write_text(json.dumps({
++    (args.run_root / "bridge_ready.json").write_text(json.dumps({
+         "public_port": args.public_port, "private_port": args.private_port,
+         "scene": str(args.scene), "world_instance_id": bridge.world_id,
+         "drawer_gains": runtime.drawer_gains(), "evaluation_scope": evaluation_scope,
+@@ -141,7 +140,6 @@
+         "prefix_steps": len(prefix_actions),
+         "trajectory_prefix": str(args.trajectory_prefix) if args.trajectory_prefix is not None else None,
+     }, indent=2) + "\n")
+-    ready_tmp.replace(args.run_root / "bridge_ready.json")
+     print(f"ASPIRE_BRIDGE_READY public={args.public_port} private={args.private_port}", flush=True)
+     while launcher.app.is_running() and not private.shutdown_requested:
+         ready, _, _ = select.select([public, private], [], [], 0.1)
+--- a/src/pyrualean/scene/evaluation/robodojo/atomic_subtask.py
++++ b/src/pyrualean/scene/evaluation/robodojo/atomic_subtask.py
+@@ -6,10 +6,9 @@
+ 
+ import numpy as np
+ from scipy.spatial.transform import Rotation
+-from .fine_subtask import AXIAL, HANDOFF
+ 
+ 
+-KINDS = ("move", "grasp", "place", "pour", "reorient", *HANDOFF, *AXIAL)
++KINDS = ("move", "grasp", "place", "pour", "reorient")
+ SIDES = ("left_arm", "right_arm")
+ APERTURE_TOLERANCE = 0.025  # Normalized target opening, from 0 to 1.
+ CONTACT_ADJUSTMENT_M = 0.035
+@@ -27,9 +26,6 @@
+         self.start_target = np.asarray(start_target, dtype=float)
+         self.tcp_samples = [start_observation["tcp"]]
+         self.count = count
+-        self.context = {}
+-        self.measured_jaws = []
+-        self.source_jaws = []
+ 
+     def check(self, actions, held, roll_sensitive):
+         if len(actions) != self.count or len(self.tcp_samples) != self.count + 1:
+@@ -46,7 +42,7 @@
+                 or self.kind in ("pour", "reorient") and (closing.any() or opening.any() or not active.any())):
+             raise ValueError("Grasp closes, place releases a held object, pour holds, and move "
+                              "preserves grip or opens empty jaws; split mixed actions and reset")
+-        if self.kind in ("grasp", "place", *HANDOFF):
++        if self.kind in ("grasp", "place"):
+             arm_targets = trajectory[:, [*range(6), *range(7, 13)]]
+             if np.max(np.abs(arm_targets - arm_targets[0])) > 0.25:
+                 raise ValueError("Separate substantial arm motion from the contact subtask")
+@@ -55,8 +51,6 @@
+         for index, side in enumerate(SIDES):
+             poses = [sample[side] for sample in self.tcp_samples]
+             positions = np.asarray([pose["position"] for pose in poses])
+-            if not np.isfinite(positions).all():
+-                raise ValueError("Reobserve the sandbox wrist before testing the segment")
+             rotation = Rotation.from_quat([pose["quaternion"] for pose in poses])
+             gravity = rotation.inv().apply([0.0, 0.0, 1.0])
+             # Link6 rolls about local X. Tool-axis inclination excludes axial twisting.
+--- a/src/pyrualean/scene/evaluation/robodojo/fine_subtask.py
++++ /dev/null
+@@ -1,188 +0,0 @@
+-"""Geometric checks for precision motions and source-confirmed bimanual transfers."""
+-
+-import numpy as np
+-from scipy.spatial.transform import Rotation
+-
+-
+-HANDS = ("left_arm", "right_arm")
+-HANDOFF = ("handoff_receive", "handoff_release", "handoff_abort")
+-AXIAL = ("engage", "insert", "extract", "fasten")
+-
+-
+-def tip_path(samples, hand):
+-    poses = [sample[hand] for sample in samples]
+-    rotation = Rotation.from_quat([pose["quaternion"] for pose in poses])
+-    positions = np.array([pose["position"] for pose in poses]) + rotation.apply([0.145, 0, 0])
+-    return positions, rotation
+-
+-
+-def object_distance(tip, body):
+-    parts = [body, *body.get("parts", {}).values()]
+-    distances = [np.linalg.norm(tip - part["position_world_m"]) for part in parts]
+-    if not np.isfinite(distances).all():
+-        raise ValueError("Reobserve the reconstructed object before a precision motion")
+-    return min(distances)
+-
+-
+-def grip_confirmed(measured, commands, side):
+-    """Two settled samples stopped short of the commanded closure are a contact proxy."""
+-    if len(measured) < 2:
+-        return False
+-    col = 6 if side == "left_arm" else 13
+-    actual = np.asarray(measured)[-2:, col]
+-    target = np.asarray(commands)[-2:, col]
+-    return bool(np.isfinite(actual).all() and np.ptp(actual) <= 0.025 and
+-                np.ptp(target) <= 0.01 and np.all(actual - target > 0.025))
+-
+-
+-class FineManipulation:
+-    def __init__(self):
+-        self.objects_in_hand = {}
+-        self.pending = None
+-        self.engagements = {}
+-
+-    def bind(self, body, held, source_jaws, source_target):
+-        kind = body.get("action_kind")
+-        if self.pending and kind not in ("handoff_release", "handoff_abort"):
+-            raise ValueError("Resolve the pending handoff with a matching release or abort")
+-        if kind in HANDOFF:
+-            giver, receiver, obj = (body.get(k) for k in ("giver", "receiver", "object"))
+-            if giver not in HANDS or receiver not in HANDS or giver == receiver or not isinstance(obj, str):
+-                raise ValueError("Name the object and two different arms as giver and receiver")
+-            if giver not in held or self.objects_in_hand.get(giver) != obj:
+-                raise ValueError("The giver has no recorded grasp of this named object")
+-            context = dict(giver=giver, receiver=receiver, object=obj)
+-            if kind == "handoff_receive":
+-                if receiver in held:
+-                    raise ValueError("Use an empty receiving hand")
+-                giver_col = 6 if giver == "left_arm" else 13
+-                if not source_jaws[giver_col] - source_target[giver_col] > 0.025:
+-                    raise ValueError("Confirm the giver's grip on the source before receiving")
+-            else:
+-                if self.pending is None or self.pending["context"] != context:
+-                    raise ValueError("The same handoff_receive must execute on the source first")
+-                col = 6 if receiver == "left_arm" else 13
+-                if kind == "handoff_release" and (
+-                        not self.pending["receiver_confirmed"] or
+-                        not source_jaws[col] - self.pending["receiver_target"] > 0.025):
+-                    raise ValueError("Receiving grip unconfirmed on source; keep giver closed and abort")
+-                giver_col = 6 if giver == "left_arm" else 13
+-                if kind == "handoff_abort" and not source_jaws[giver_col] - source_target[giver_col] > 0.025:
+-                    raise ValueError("Confirm the giver still holds before opening the receiving hand")
+-            return context
+-        if kind in AXIAL:
+-            arm, target = body.get("arm"), body.get("target")
+-            axis = np.asarray(body.get("axis_world"), dtype=float)
+-            if (arm not in HANDS or not isinstance(target, str) or not target
+-                    or axis.shape != (3,) or not np.isfinite(axis).all() or np.linalg.norm(axis) < 1e-6):
+-                raise ValueError("Precision motion needs arm, target and a nonzero world-space direction axis_world")
+-            engaged = self.engagements.get(arm)
+-            if kind != "engage" and arm not in held and not (kind == "extract" and engaged):
+-                raise ValueError("The operating arm requires a preceding grasp")
+-            axis = axis / np.linalg.norm(axis)
+-            if engaged:
+-                alignment = float(axis @ engaged["axis_world"])
+-                if kind == "extract":
+-                    alignment = -alignment
+-                elif kind == "fasten":
+-                    alignment = abs(alignment)
+-                if target != engaged["target"] or alignment < np.cos(np.deg2rad(15)):
+-                    raise ValueError("Use the registered target and insertion axis; extract along the opposite axis")
+-            return dict(arm=arm, target=target, axis_world=axis.tolist())
+-        if kind == "grasp" and "object" in body:
+-            if not isinstance(body["object"], str):
+-                raise ValueError("object must name a reconstructed object")
+-            return {"object": body["object"]}
+-        return {}
+-
+-    def check(self, segment, motion, objects, actions):
+-        kind, ctx = segment.kind, segment.context
+-        for hand in self.engagements:
+-            if kind in AXIAL and ctx["arm"] == hand:
+-                continue
+-            tips, rotation = tip_path(segment.tcp_samples, hand)
+-            if (np.linalg.norm(tips - tips[0], axis=1).max() > 0.004
+-                    or (rotation * rotation[0].inv()).magnitude().max() > np.deg2rad(3)):
+-                raise ValueError("Use a separate precision action at the registered target, "
+-                                 "or extract/release before moving the engaged arm")
+-        if kind == "grasp":
+-            bindings = {}
+-            for hand in motion["closing_arms"]:
+-                tips, _ = tip_path(segment.tcp_samples[-1:], hand)
+-                near = sorted((object_distance(tips[-1], body), name) for name, body in objects.items()
+-                              if body.get("basis") == "physx")
+-                if "object" in ctx:
+-                    obj = ctx["object"]
+-                    if not near or near[0][1] != obj or near[0][0] > 0.09:
+-                        raise ValueError("The named grasp object is not the nearest movable object at the fingers")
+-                elif near and near[0][0] <= 0.09 and (len(near) == 1 or near[1][0] - near[0][0] > 0.015):
+-                    obj = near[0][1]
+-                else:
+-                    continue
+-                other = HANDS[1 - HANDS.index(hand)]
+-                if self.objects_in_hand.get(other) == obj:
+-                    raise ValueError("Use handoff_receive for an object already held by the other arm")
+-                bindings[hand] = obj
+-            return {"grasp_objects": bindings}
+-        if kind in HANDOFF:
+-            giver, receiver, obj = ctx["giver"], ctx["receiver"], ctx["object"]
+-            change = "closing_arms" if kind == "handoff_receive" else "opening_arms"
+-            hand = giver if kind == "handoff_release" else receiver
+-            if motion[change] != [hand] or obj not in objects or objects[obj].get("basis") != "physx":
+-                raise ValueError("Only the designated jaw may act on this movable handoff object")
+-            for side in HANDS:
+-                tips, rotation = tip_path(segment.tcp_samples, side)
+-                if (max(object_distance(tip, objects[obj]) for tip in (tips[0], tips[-1])) > 0.09
+-                        or np.linalg.norm(tips - tips[0], axis=1).max() > 0.035
+-                        or (rotation * rotation[0].inv()).magnitude().max() > np.deg2rad(15)):
+-                    raise ValueError("Position both hands at the same named object before the handoff")
+-            if kind == "handoff_receive" and not grip_confirmed(segment.measured_jaws, actions, receiver):
+-                raise ValueError("Receiving jaw needs two stable obstructed sandbox closure samples")
+-            return dict(context=ctx)
+-        if kind not in AXIAL:
+-            return {}
+-        if ctx["target"] not in objects or motion["opening_arms"] or motion["closing_arms"]:
+-            raise ValueError("Use a named reconstructed target and keep both grippers fixed")
+-        arm, axis = ctx["arm"], np.array(ctx["axis_world"])
+-        tips, rotation = tip_path(segment.tcp_samples, arm)
+-        support, support_rotation = tip_path(segment.tcp_samples, HANDS[1 - HANDS.index(arm)])
+-        travel = tips - tips[0]
+-        advance = travel @ axis
+-        lateral = np.linalg.norm(travel - advance[:, None] * axis, axis=1).max()
+-        if (object_distance(tips[0], objects[ctx["target"]]) > 0.15 or lateral > 0.012
+-                or np.linalg.norm(support - support[0], axis=1).max() > 0.025
+-                or (support_rotation * support_rotation[0].inv()).magnitude().max() > np.deg2rad(12)):
+-            raise ValueError("Position near the precision target first; keep motion axial and the support arm steady")
+-        if kind == "fasten":
+-            turns = (rotation[1:] * rotation[:-1].inv()).as_rotvec()
+-            spin = turns @ axis
+-            if (spin.sum() < np.deg2rad(1) or -spin[spin < 0].sum() > np.deg2rad(5)
+-                    or np.linalg.norm(turns - spin[:, None] * axis, axis=1).sum() > np.deg2rad(15)
+-                    or np.abs(advance).max() > 0.035):
+-                raise ValueError("Fasten in one rotational direction about the chosen world axis, near the target")
+-        elif (advance[-1] < 0.0005 or advance.max() > (0.03 if kind == "engage" else 0.12)
+-              or advance.min() < -0.004 or (np.maximum.accumulate(advance) - advance).max() > 0.004
+-              or (rotation * rotation[0].inv()).magnitude().max() > np.deg2rad(12)):
+-            raise ValueError("Use one short forward axial stroke; separate withdrawal, rotation and travel")
+-        return dict(context=ctx, axial_displacement_m=float(advance[-1]), lateral_excursion_m=float(lateral))
+-
+-    def executed(self, segment, motion, actions):
+-        if segment.kind == "grasp":
+-            for side in motion["closing_arms"]:
+-                self.objects_in_hand.pop(side, None)
+-        self.objects_in_hand.update(motion.get("grasp_objects", {}))
+-        for side in motion["opening_arms"]:
+-            self.objects_in_hand.pop(side, None)
+-            self.engagements.pop(side, None)
+-        if segment.kind in ("engage", "insert"):
+-            self.engagements[segment.context["arm"]] = segment.context.copy()
+-        elif segment.kind == "extract":
+-            self.engagements.pop(segment.context["arm"], None)
+-        if segment.kind == "handoff_receive":
+-            ctx = segment.context
+-            receiver = ctx["receiver"]
+-            self.objects_in_hand[receiver] = ctx["object"]
+-            self.pending = dict(context=ctx, receiver_confirmed=grip_confirmed(segment.source_jaws, actions, receiver),
+-                                receiver_target=actions[-1][6 if receiver == "left_arm" else 13])
+-        elif segment.kind in ("handoff_release", "handoff_abort"):
+-            self.pending = None
+--- a/src/pyrualean/scene/evaluation/robodojo/scene_session.py
++++ b/src/pyrualean/scene/evaluation/robodojo/scene_session.py
+@@ -13,7 +13,6 @@
+ from pyrualean.camera_geometry import CameraGeometry
+ from pyrualean.scene.config.asset_paths import task_asset_paths
+ from pyrualean.scene.evaluation.robodojo.atomic_subtask import KINDS, SIDES, AtomicSubtask
+-from pyrualean.scene.evaluation.robodojo.fine_subtask import AXIAL, HANDOFF, FineManipulation
+ from pyrualean.scene.evaluation.robodojo.contexts import (
+     EXECUTOR_OPERATIONS,
+     MODELER_OPERATIONS,
+@@ -51,13 +50,9 @@
+         self.held_arms = {}
+         self.held_containers = set()
+         self.subtask = None
+-        self.fine_motion = FineManipulation()
+ 
+     def status(self) -> dict:
+         status = super().status()
+-        if self.enforce_atomic:
+-            status["pending_handoff"] = self.fine_motion.pending
+-            status["precision_engagements"] = self.fine_motion.engagements.copy()
+         observed = self.baseline or {}
+         status.update(native_task_steps=observed.get("native_task_steps"),
+                       native_task_limit=observed.get("native_task_limit"),
+@@ -99,16 +94,7 @@
+                           "with up to 60 mm of positional adjustment. Pour tasks and grasps near "
+                           "a reconstructed vessel also check roll.",
+                 "evidence": "Wrist motion and jaw commands do not identify contents, contact, "
+-                            "spillage or success. Inspect the object in the sandbox review.",
+-                "handoff": "Use giver, receiver (left_arm/right_arm) and the same reconstructed "
+-                           "object name for receive then release. Name the donor's grasp object. "
+-                           "If the receiving source jaw is unconfirmed, use handoff_abort to "
+-                           "open the receiver while the giver holds. Read pending_handoff in status.",
+-                "precision": "Use arm, target (sandbox object name), axis_world (world-space "
+-                             "motion direction or positive screw axis) for engage, insert, extract, "
+-                             "or fasten. Keep jaws steady and approach separately. After engage/insert, "
+-                             "extract along the opposite registered axis or release before moving away. Proximity and "
+-                             "jaw obstruction do not prove object identity, insertion or torque."}
++                            "spillage or success. Inspect the object in the sandbox review."}
+         return result
+ 
+     def robot_trajectory(self, body: dict) -> dict:
+@@ -120,29 +106,14 @@
+                                  "review and transfer it or reset the sandbox")
+             if not self.ready:
+                 raise ValueError("Import or reuse the current observation before acting")
+-            target = self.source_target or self.baseline["qpos"]
+-            context = self.fine_motion.bind(body, self.held_arms, self.baseline["qpos"], target)
+-            self.subtask = AtomicSubtask(body.get("action_kind"), target,
++            self.subtask = AtomicSubtask(body.get("action_kind"), self.source_target or self.baseline["qpos"],
+                                          self.sandbox.observe(), len(body["actions"]))
+-            self.subtask.context = context
+         return super().robot_trajectory(body)
+ 
+     def _step_sandbox(self, target):
+         observed = super()._step_sandbox(target)
+         if self.enforce_atomic:
+             self.subtask.tcp_samples.append(observed["tcp"])
+-            if self.subtask.kind == "handoff_receive":
+-                self.subtask.measured_jaws.append(observed["qpos"])
+-        return observed
+-
+-    def _step_source(self, target):
+-        if self.enforce_atomic and self.subtask.kind == "handoff_receive" and not self.subtask.source_jaws:
+-            ctx = self.subtask.context
+-            self.fine_motion.pending = dict(context=ctx, receiver_confirmed=False,
+-                                            receiver_target=target[6 if ctx["receiver"] == "left_arm" else 13])
+-        observed = super()._step_source(target)
+-        if self.enforce_atomic and self.subtask.kind == "handoff_receive":
+-            self.subtask.source_jaws.append(observed["qpos"])
+         return observed
+ 
+     def review(self, body):
+@@ -156,12 +127,7 @@
+ 
+     def _check_subtask(self):
+         sensitive = SIDES if self.pouring_task else self.held_containers
+-        report = self.subtask.check(self.actions, self.held_arms, sensitive)
+-        objects = {}
+-        if self.subtask.kind in ("grasp", *HANDOFF, *AXIAL):
+-            objects = self.sandbox.object_positions()["objects"]
+-        report.update(self.fine_motion.check(self.subtask, report, objects, self.actions))
+-        return report
++        return self.subtask.check(self.actions, self.held_arms, sensitive)
+ 
+ 
+     def robot_info(self) -> dict:
+@@ -233,9 +199,6 @@
+                     or self.gate.get("action_kind") != self.subtask.kind
+                     or self.gate.get("motion_check") != self._check_subtask()):
+                 raise ValueError("Missing independent subtask review; reset and test a fresh candidate")
+-            if self.subtask.kind in HANDOFF:
+-                self.fine_motion.bind({"action_kind": self.subtask.kind, **self.subtask.context},
+-                                      self.held_arms, self.source.observe()["qpos"], self.subtask.start_target)
+             report = self.gate["motion_check"]
+             if report["closing_arms"]:
+                 objects = self.sandbox.object_positions()["objects"]
+@@ -249,12 +212,9 @@
+         self.baseline = observed
+         if self.enforce_atomic and result["executed_steps"] == len(self.actions):
+             self.subtask.update_held(self.held_arms, report)
+-            self.fine_motion.executed(self.subtask, report, self.actions)
+             self.held_containers.difference_update(report["opening_arms"])
+             if report["closing_arms"]:
+                 self.held_containers.update(containers)
+-            if self.subtask.kind in HANDOFF:
+-                result["pending_handoff"] = self.fine_motion.pending
+         result.update(observation=public_summary(observed), task_success=observed["terminated"],
+                       truncated=observed["truncated"], source_scope="robodojo_official_step_count_custom_control")
+         if observed["terminated"]:
+--- a/src/pyrualean/scene/simulation/scene_session.py
++++ b/src/pyrualean/scene/simulation/scene_session.py
+@@ -426,7 +426,7 @@
+                 self.check_time()
+                 if observed["done"]:
+                     break
+-                observed = self._step_source(target)
++                observed = self.source.step(target)
+                 self.source_target, self.source_target_identity = target, identity(observed)
+                 executed += 1
+                 self.actual_steps = observed["control_steps"]
+@@ -440,9 +440,6 @@
+                 "truncated": observed["truncated"], "observation": public_summary(observed),
+                 "trajectory": str(rows), "source_scope": "native_simulation"}
+ 
+-    def _step_source(self, target):
+-        return self.source.step(target)
+-
+     def close(self) -> None:
+         self.stop()
+         if self.sandbox is not None:
+--- a/src/pyrualean/scene/simulation/simulation_service.py
++++ b/src/pyrualean/scene/simulation/simulation_service.py
+@@ -75,23 +75,19 @@
+         with self.root.with_suffix(".log").open("x") as log:
+             self.process = subprocess.Popen(self.argv, cwd=self.cwd, env=self.env,
+                                             stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
+-        try:
+-            write_json(self.root.with_suffix(".process.json"), {
+-                "pid": self.process.pid, "engine": self.engine, "command": self.argv,
+-            })
+-            path = self.root / "bridge_ready.json"
+-            while not path.exists():
+-                if self.process.poll() is not None:
+-                    raise RuntimeError(f"Simulation startup failed; see {self.root.with_suffix('.log')}")
+-                if time.monotonic() - started > self.config["start_timeout_s"]:
+-                    raise TimeoutError("Simulation readiness deadline exhausted")
+-                time.sleep(0.5)
+-            result = json.loads(path.read_text())
+-            result["startup_seconds"] = time.monotonic() - started
+-        except (OSError, ValueError, RuntimeError):
+-            self.close()
+-            raise
++        write_json(self.root.with_suffix(".process.json"), {
++            "pid": self.process.pid, "engine": self.engine, "command": self.argv,
++        })
++        path = self.root / "bridge_ready.json"
++        while not path.exists():
++            if self.process.poll() is not None:
++                raise RuntimeError(f"Simulation startup failed; see {self.root.with_suffix('.log')}")
++            if time.monotonic() - started > self.config["start_timeout_s"]:
++                raise TimeoutError("Simulation readiness deadline exhausted")
++            time.sleep(0.5)
+         self.ready = True
++        result = json.loads(path.read_text())
++        result["startup_seconds"] = time.monotonic() - started
+         return result
+ 
+     def command(self, name: str, data: dict) -> dict | bytes:
+@@ -110,8 +106,6 @@
+         try:
+             if self.ready:
+                 self.command("shutdown", {})
+-            else:
+-                self.process.terminate()
+         except requests.RequestException as error:
+             write_json(self.root.with_suffix(".shutdown.json"), {
+                 "shutdown_request_error": type(error).__name__,
