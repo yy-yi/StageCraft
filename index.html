@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StageCraft — Rehearse Before You Act</title>
+  <meta name="description" content="StageCraft: Closed-Loop Scene Reconstruction for Robotic Manipulation. Rehearse candidate motions in a reconstructed 3D sandbox before real robot execution." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Glass Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="StageCraft Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M7.5 14.5L12 8.5L16.5 14.5H7.5Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <circle cx="12" cy="15.5" r="1.4" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">StageCraft</span>
+        <span class="brand-badge">Colab · BUAA</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Section navigation">
+        <a href="#section-video" class="nav-link" data-section="section-video" data-i18n="nav.video">Video</a>
+        <a href="#section-alignment" class="nav-link" data-section="section-alignment" data-i18n="nav.alignment">Alignment</a>
+        <a href="#section-rehearsal" class="nav-link" data-section="section-rehearsal" data-i18n="nav.rehearsal">Rehearsal</a>
+        <a href="#section-method" class="nav-link" data-section="section-method" data-i18n="nav.method">Method</a>
+        <a href="#section-results" class="nav-link" data-section="section-results" data-i18n="nav.results">Results</a>
+        <a href="#section-outlook" class="nav-link" data-section="section-outlook" data-i18n="nav.outlook">Outlook</a>
+        <a href="#section-bibtex" class="nav-link" data-section="section-bibtex" data-i18n="nav.bibtex">BibTeX</a>
+      </nav>
+
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn is-active" id="lang-btn-en" data-lang-switch="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" id="lang-btn-zh" data-lang-switch="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="section-hero">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-eyebrow" data-i18n="hero.eyebrow">Physical AI · Closed-Loop Scene Reconstruction · November 2026</div>
+
+        <h1 class="hero-title">
+          <span class="hero-title-brand">StageCraft</span>
+          <span class="hero-title-sub" data-i18n="hero.subtitle">Rehearse Before You Act: Closed-Loop Scene Reconstruction for Robotic Manipulation</span>
+        </h1>
+
+        <p class="hero-lead" data-i18n="hero.lead">
+          A training-free agentic framework that reconstructs an editable, articulated 3D scene from calibrated RGB views and Depth Anything 3, rehearses candidate motions inside a resettable physics sandbox, and dispatches only verified, velocity-guarded trajectories to the robot.
+        </p>
+
+        <div class="hero-authors" aria-label="Authors">
+          <span class="author-item">Yang Yi<sup>1,*</sup></span>
+          <span class="author-item">Heqing Yang<sup>1,*</sup></span>
+          <span class="author-item">Haojun Xu<sup>1</sup></span>
+          <span class="author-item">Fengjiao Chen</span>
+          <span class="author-item">Linjiang Huang<sup>1</sup></span>
+          <span class="author-item">Si Liu<sup>1</sup></span>
+        </div>
+        <div class="hero-affiliation">
+          <span><sup>1</sup>Colab, Beihang University</span>
+          <span class="dot-sep" aria-hidden="true">·</span>
+          <span data-i18n="hero.equal">*Equal contribution</span>
+        </div>
+
+        <div class="hero-actions">
+          <a href="assets/stagecraft-paper-en.pdf" target="_blank" rel="noopener" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span data-i18n="hero.btnPaperEn">Paper (EN PDF)</span>
+          </a>
+          <a href="assets/stagecraft-paper-zh.pdf" target="_blank" rel="noopener" class="btn btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span data-i18n="hero.btnPaperZh">中文论文 (PDF)</span>
+          </a>
+          <a href="#section-alignment" class="btn btn-accent">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span data-i18n="hero.btnDemos">Interactive Demos</span>
+          </a>
+          <a href="#section-bibtex" class="btn btn-ghost">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span data-i18n="hero.btnBibtex">BibTeX</span>
+          </a>
+        </div>
+
+        <!-- 3 KPI Highlight Cards -->
+        <div class="kpi-grid" aria-label="Headline benchmark results">
+          <article class="kpi-card kpi-cobalt">
+            <div class="kpi-value">2.2×</div>
+            <div class="kpi-label" data-i18n="kpi.liftLabel">SR Lift vs. Base</div>
+            <p class="kpi-detail" data-i18n="kpi.liftDetail">20.36% → 44.79% Macro SR over GPT-6 Astra</p>
+          </article>
+          <article class="kpi-card kpi-emerald">
+            <div class="kpi-value">-55.7%</div>
+            <div class="kpi-label" data-i18n="kpi.movesLabel">Direct Arm Moves</div>
+            <p class="kpi-detail" data-i18n="kpi.movesDetail">13.2 vs. 29.8 on 17 shared successes</p>
+          </article>
+          <article class="kpi-card kpi-amber">
+            <div class="kpi-value">61.6%</div>
+            <div class="kpi-label" data-i18n="kpi.sandboxLabel">Steps in Sandbox</div>
+            <p class="kpi-detail" data-i18n="kpi.sandboxDetail">Control steps rehearsed before acting</p>
+          </article>
+        </div>
+
+        <!-- Full-Width Teaser Visual -->
+        <figure class="teaser-card">
+          <div class="teaser-media zoomable" data-lightbox-src="assets/stagecraft-teaser.png" data-lightbox-caption-key="hero.teaserCaption" tabindex="0" role="button" aria-label="Zoom StageCraft overview figure">
+            <img src="assets/stagecraft-teaser.png" alt="StageCraft overview figure showing sim-to-real alignment, wrist feedback pose correction, capability SR lift, benchmark comparison, and reusable asset and skill library" loading="eager" />
+            <span class="zoom-pill" data-i18n="ui.clickZoom">Click to zoom</span>
+          </div>
+          <figcaption class="teaser-caption" data-i18n="hero.teaserCaption">
+            StageCraft at a glance. (a) High-view alignment between real observations and multi-object self-built simulations. (b) Wrist-camera feedback corrects scene poses. (c) Four-capability SR lift from base GPT-6 Astra to StageCraft. (d) Benchmark agent comparison. (e) Assets refit to new scenes and verified skills enter the reusable library.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Section 1: Execution Workflow Video -->
+    <section class="page-section page-section-alt" id="section-video">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-num">01</span>
+          <div>
+            <h2 class="section-title" data-i18n="sec0.title">End-to-End Execution Workflow</h2>
+            <p class="section-desc" data-i18n="sec0.desc">
+              Watch StageCraft run end-to-end on real solved RoboDojo + Isaac Sim recordings: reconstructing an OpenUSD sandbox from RGB + DA3, catching failed grasps and resetting at zero physical cost, verifying trajectories through the Tri-Gate, and completing diverse manipulation tasks.
+            </p>
+          </div>
+        </div>
+        <div class="surface-card video-shell">
+          <div id="demo-video"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Sim-to-Real Alignment -->
+    <section class="page-section" id="section-alignment">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <div>
+            <h2 class="section-title" data-i18n="sec1.title">Interactive Sim-to-Real Alignment</h2>
+            <p class="section-desc" data-i18n="sec1.desc">
+              Drag the divider across complex multi-object scenes to inspect high-camera geometric alignment between real RGB observations and StageCraft’s self-built articulated 3D sandbox reconstructed with Depth Anything 3.
+            </p>
+          </div>
+        </div>
+        <div class="surface-card demo-shell">
+          <div id="demo-alignment"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Rehearsal Gate & Scene Update -->
+    <section class="page-section page-section-alt" id="section-rehearsal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-num">03</span>
+          <div>
+            <h2 class="section-title" data-i18n="sec2.title">Why Rehearse Before You Act?</h2>
+            <p class="section-desc" data-i18n="sec2.desc">
+              Explore how StageCraft catches infeasible grasps in a resettable sandbox before touching the physical robot, and how closed-loop wrist observations refine 3D object poses on the next cycle.
+            </p>
+          </div>
+        </div>
+        <div class="surface-card demo-shell">
+          <div id="demo-rehearsal"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: System Overview & Architecture -->
+    <section class="page-section" id="section-method">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-num">04</span>
+          <div>
+            <h2 class="section-title" data-i18n="sec3.title">System Overview &amp; Architecture</h2>
+            <p class="section-desc" data-i18n="sec3.desc">
+              Switch across StageCraft’s four core modules—from closed-loop scene reconstruction and verification-gated rehearsal to evidence-backed asset and skill governance. Click any diagram to inspect in full resolution.
+            </p>
+          </div>
+        </div>
+
+        <div class="surface-card method-shell">
+          <div class="method-mode-bar">
+            <div class="method-mode-switch" role="tablist" aria-label="Architecture view mode">
+              <button type="button" class="method-mode-btn is-active" id="method-mode-interactive" role="tab" aria-selected="true" data-method-mode="interactive">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                <span data-i18n="method.modeInteractive">Interactive Loop</span>
+              </button>
+              <button type="button" class="method-mode-btn" id="method-mode-figures" role="tab" aria-selected="false" data-method-mode="figures">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <span data-i18n="method.modeFigures">Paper Figures (4)</span>
+              </button>
+            </div>
+            <span class="method-mode-hint" id="method-mode-hint" data-i18n="method.modeHintInteractive">Step through sequentially or click any stage</span>
+          </div>
+
+          <div id="method-interactive" role="tabpanel" aria-labelledby="method-mode-interactive"></div>
+
+          <div id="method-figures-panel" role="tabpanel" aria-labelledby="method-mode-figures" hidden>
+            <div id="method-tabs" class="method-tabs" role="tablist" aria-label="Architecture modules"></div>
+            <div id="method-viewer" class="method-viewer" role="tabpanel"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Benchmark Results & Motion-Command Efficiency -->
+    <section class="page-section page-section-alt" id="section-results">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-num">05</span>
+          <div>
+            <h2 class="section-title" data-i18n="sec4.title">Benchmark Results &amp; Motion-Command Efficiency</h2>
+            <p class="section-desc" data-i18n="sec4.desc">
+              Evaluated on 46 RoboDojo benchmark instances spanning 34 task families with RGB-estimated depth (DA3): 45.65% success rate (21/46), 54.02/100 native terminal score, and substantially fewer physical arm-movement commands.
+            </p>
+          </div>
+        </div>
+
+        <!-- Concise Advantage Callout Strip -->
+        <div class="callout-grid">
+          <div class="callout-card">
+            <span class="callout-tag tag-cobalt" data-i18n="callout.c1Tag">2.2× Capability Lift</span>
+            <p data-i18n="callout.c1Text">Lifts base GPT-6 Astra across every capability—including 9.4× on Precision (4.0% → 37.5%) and 3.0× on Long-Horizon (8.25% → 25.0%)—without any task-specific training.</p>
+          </div>
+          <div class="callout-card">
+            <span class="callout-tag tag-emerald" data-i18n="callout.c2Tag">Fewer Physical Moves</span>
+            <p data-i18n="callout.c2Text">Cuts direct arm-movement commands by 55.7% vs. Agent-as-Policy on 17 shared successes (13.2 vs. 29.8) and reduces native steps by 12.0% on jointly solved memory tasks (681 vs. 774).</p>
+          </div>
+          <div class="callout-card">
+            <span class="callout-tag tag-amber" data-i18n="callout.c3Tag">Sandbox Offloading</span>
+            <p data-i18n="callout.c3Text">61.6% of all recorded control steps occur inside the resettable simulation sandbox, shifting trial-and-error off physical hardware while guarding real execution.</p>
+          </div>
+        </div>
+
+        <!-- Interactive SVG Charts -->
+        <div class="results-stack">
+          <div class="surface-card panel-card">
+            <div id="chart-capability-lift"></div>
+          </div>
+
+          <div class="surface-card panel-card">
+            <div id="chart-move-efficiency"></div>
+          </div>
+
+          <div class="surface-card panel-card">
+            <div id="table-benchmark"></div>
+          </div>
+
+          <div class="surface-card panel-card">
+            <div id="table-move-comparison"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Deployment Outlook & BibTeX -->
+    <section class="page-section" id="section-outlook">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-num">06</span>
+          <div>
+            <h2 class="section-title" data-i18n="sec5.title">Real-World Outlook &amp; Citation</h2>
+            <p class="section-desc" data-i18n="sec5.desc">
+              Because depth estimation, articulated reconstruction, and resettable rehearsal rely on general camera observations rather than fixed task templates, StageCraft transfers naturally to recurring physical workspaces.
+            </p>
+          </div>
+        </div>
+
+        <div class="outlook-grid">
+          <article class="outlook-card">
+            <div class="outlook-icon icon-cobalt" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4M17.5 10v4M6.5 10v7.5H14"/></svg>
+            </div>
+            <h3 data-i18n="outlook.mTitle">Flexible Manufacturing</h3>
+            <p data-i18n="outlook.mDesc">Semi-fixed industrial workcells benefit from accumulated articulated assets and verified manipulation skills that rapidly refit when fixtures or part variants change.</p>
+          </article>
+          <article class="outlook-card">
+            <div class="outlook-icon icon-emerald" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            </div>
+            <h3 data-i18n="outlook.rTitle">Robotic Retail &amp; Logistics</h3>
+            <p data-i18n="outlook.rDesc">Cluttered shelves and diverse SKUs require explicit 3D scene reasoning; rehearsing grasps and placements before actuation avoids knocks, drops, and wasted cycles.</p>
+          </article>
+          <article class="outlook-card">
+            <div class="outlook-icon icon-amber" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            </div>
+            <h3 data-i18n="outlook.sTitle">Safety-Critical Human-Robot Workspaces</h3>
+            <p data-i18n="outlook.sDesc">Pre-execution velocity guards, source-observation freshness verification, and sandbox failure catching surface unsafe motions before any physical command executes.</p>
+          </article>
+        </div>
+
+        <!-- BibTeX Card -->
+        <div class="bibtex-card" id="section-bibtex">
+          <div class="bibtex-header">
+            <div>
+              <h3 class="bibtex-title" data-i18n="bibtex.title">Cite StageCraft</h3>
+              <p class="bibtex-sub" data-i18n="bibtex.sub">If you find StageCraft helpful in your robotics or Physical AI research, please cite our paper:</p>
+            </div>
+            <button type="button" class="btn btn-copy" id="copy-bibtex-btn" aria-live="polite">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span data-i18n="bibtex.copy">Copy BibTeX</span>
+            </button>
+          </div>
+          <pre class="bibtex-code"><code id="bibtex-content">@article{yi2026stagecraft,
+  title   = {Rehearse Before You Act: Closed-Loop Scene Reconstruction for Robotic Manipulation},
+  author  = {Yi, Yang and Yang, Heqing and Xu, Haojun and Chen, Fengjiao and Huang, Linjiang and Liu, Si},
+  journal = {Colab Technical Report, Beihang University},
+  year    = {2026},
+  month   = {November}
+}</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>StageCraft</strong>
+        <span data-i18n="footer.sub">Colab, Beihang University · Closed-Loop Scene Reconstruction for Robotic Manipulation</span>
+      </div>
+      <div class="footer-links">
+        <a href="assets/stagecraft-paper-en.pdf" target="_blank" rel="noopener" data-i18n="footer.enPdf">Paper (EN)</a>
+        <a href="assets/stagecraft-paper-zh.pdf" target="_blank" rel="noopener" data-i18n="footer.zhPdf">中文论文</a>
+        <a href="#top" data-i18n="footer.backTop">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Accessible Image Lightbox Modal -->
+  <div class="lightbox" id="sc-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-dialog">
+      <button type="button" class="lightbox-close" id="lightbox-close-btn" data-lightbox-close aria-label="Close image preview">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="lightbox-stage">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Scripts in Exact Required Order -->
+  <script src="data/stagecraft-data.js"></script>
+  <script src="js/interactive-demos.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
