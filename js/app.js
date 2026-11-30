@@ -8,7 +8,6 @@
     en: {
       'nav.video': 'Video',
       'nav.alignment': 'Alignment',
-      'nav.rehearsal': 'Rehearsal',
       'nav.method': 'Method',
       'nav.results': 'Results',
       'nav.outlook': 'Outlook',
@@ -33,8 +32,6 @@
       'sec0.desc': 'Watch StageCraft run end-to-end on real solved RoboDojo + Isaac Sim recordings: reconstructing an OpenUSD sandbox from RGB + DA3, catching failed grasps and resetting at zero physical cost, verifying trajectories through the Tri-Gate, and completing diverse manipulation tasks.',
       'sec1.title': 'Interactive Sim-to-Real Alignment',
       'sec1.desc': 'Drag the divider across complex multi-object scenes to inspect high-camera geometric alignment between real RGB observations and StageCraft’s self-built articulated 3D sandbox reconstructed with Depth Anything 3.',
-      'sec2.title': 'Why Rehearse Before You Act?',
-      'sec2.desc': 'Explore how StageCraft catches infeasible grasps in a resettable sandbox before touching the physical robot, and how closed-loop wrist observations refine 3D object poses on the next cycle.',
       'sec3.title': 'System Overview & Architecture',
       'sec3.desc': 'Explore StageCraft’s closed-loop observe-reconstruct-rehearse-transfer cycle interactively, or switch to the four high-resolution paper figures for detailed module inspection.',
       'method.modeInteractive': 'Interactive Loop',
@@ -69,7 +66,6 @@
     zh: {
       'nav.video': '执行视频',
       'nav.alignment': '虚实对齐',
-      'nav.rehearsal': '沙箱预演',
       'nav.method': '系统架构',
       'nav.results': '基准结果',
       'nav.outlook': '应用展望',
@@ -94,8 +90,6 @@
       'sec0.desc': '观看 StageCraft 在真实 RoboDojo 与 Isaac Sim 成功回放中的端到端闭环流程：基于 RGB 与 DA3 重建可编辑 OpenUSD 沙盒、在沙盒中零代价拦截并重置失败轨迹、经三重安全门控放行真机执行，并完成多类操作任务。',
       'sec1.title': '交互式虚实对齐对比',
       'sec1.desc': '左右拖动滑块，在复杂多物体操作场景中直观检查头部视角真实 RGB 观测与 StageCraft 基于 Depth Anything 3 自建的含关节三维仿真场景之间的几何配准。',
-      'sec2.title': '为什么“先预演，再行动”？',
-      'sec2.desc': '交互体验 StageCraft 如何在可重置沙箱中拦截失败抓取并瞬间复位重试，以及如何利用执行后的腕部相机反馈在下一轮闭环中修正三维物体位姿。',
       'sec3.title': '系统总览与核心架构',
       'sec3.desc': '交互体验 StageCraft 的“观测—重建—预演—传递”闭环架构，或切换至四张论文原图高清查看各核心模块细节。',
       'method.modeInteractive': '动态交互架构',

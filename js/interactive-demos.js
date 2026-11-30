@@ -7,11 +7,6 @@
     alignSceneIdx: 0,
     alignPos: 50,
     alignSwept: false,
-    rehMode: 'gate',
-    gateIdx: 0,
-    fbIdx: 1,
-    playing: false,
-    playTimer: null,
     archPlaying: false,
     archTimer: null,
     sbStep: 0,
@@ -26,16 +21,9 @@
       dragHint: 'Drag divider or use ← / → keys',
       realPct: 'Real',
       simPct: 'Sim',
-      modeGate: 'A · Sandbox Rehearsal Gate',
-      modeFeedback: 'B · Closed-Loop Wrist Feedback',
-      play: 'Auto-play',
-      pause: 'Pause',
       prev: 'Prev',
       next: 'Next',
-      stepOf: 'Stage',
       clickZoom: 'Click to zoom',
-      gatePipeline: '4-stage failure-catch & verified dispatch loop',
-      fbPipeline: '3-frame camera-matched pose refinement loop (click any frame to inspect or zoom)',
       sbPlay: 'Play Sequence',
       sbPause: 'Pause',
       sbReplay: 'Replay',
@@ -53,16 +41,9 @@
       dragHint: '左右拖动滑块或按 ← / → 方向键',
       realPct: '真实',
       simPct: '仿真',
-      modeGate: 'A · 沙箱预演门控',
-      modeFeedback: 'B · 腕部闭环纠偏',
-      play: '自动播放',
-      pause: '暂停',
       prev: '上一步',
       next: '下一步',
-      stepOf: '阶段',
       clickZoom: '点击放大',
-      gatePipeline: '四阶段失败拦截、沙箱复位与受保护执行闭环',
-      fbPipeline: '三帧同姿态腕部观测与位姿纠偏闭环（点击任意帧聚焦或放大）',
       sbPlay: '按序播放',
       sbPause: '暂停',
       sbReplay: '重播',
@@ -118,21 +99,7 @@
       '.sc-align-foot{max-width:780px;width:100%;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:var(--bg-subtle,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:var(--radius-sm,8px);}',
       '.sc-align-caption{margin:0;font-size:.88rem;color:var(--ink-muted,#475569);line-height:1.55;flex:1 1 320px;}',
       '.sc-align-hint{font-size:.76rem;color:var(--ink-soft,#64748b);font-family:var(--font-mono,monospace);white-space:nowrap;}',
-      '.sc-reh-sub{margin:-8px 0 16px;font-size:.88rem;color:var(--ink-muted,#475569);}',
-      '.sc-gate-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr);gap:20px;align-items:start;}',
-      '.sc-stage-card{background:var(--bg-subtle,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:var(--radius-md,12px);overflow:hidden;}',
-      '.sc-stage-media{position:relative;aspect-ratio:4/3;background:#0f172a;cursor:zoom-in;overflow:hidden;}',
-      '.sc-stage-media img{width:100%;height:100%;object-fit:cover;}',
       '.sc-stage-topbadge{position:absolute;top:12px;left:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:720;padding:5px 11px;border-radius:999px;color:#fff;box-shadow:0 4px 12px rgba(15,23,42,.25);}',
-      '.sc-stage-counter{position:absolute;top:12px;right:12px;z-index:2;font-family:var(--font-mono,monospace);font-size:.74rem;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(15,23,42,.74);color:#fff;}',
-      '.sc-stage-body{padding:14px 16px;}',
-      '.sc-stage-title{margin:0 0 5px;font-size:1rem;font-weight:740;color:var(--ink,#0f172a);}',
-      '.sc-stage-desc{margin:0;font-size:.87rem;color:var(--ink-muted,#475569);line-height:1.58;}',
-      '.sc-step-list{display:flex;flex-direction:column;gap:10px;}',
-      '.sc-step-btn{width:100%;text-align:left;background:var(--bg-surface,#fff);border:1px solid var(--border,#e2e8f0);border-left:4px solid var(--step-accent,var(--primary));border-radius:10px;padding:12px 14px;cursor:pointer;transition:all .16s ease;display:flex;flex-direction:column;gap:4px;}',
-      '.sc-step-btn:hover{border-color:var(--border-strong,#cbd5e1);border-left-color:var(--step-accent,var(--primary));background:var(--bg-subtle,#f8fafc);}',
-      '.sc-step-btn.is-active{background:var(--step-soft,var(--primary-soft));border-color:var(--step-accent,var(--primary));box-shadow:var(--shadow-xs);}',
-      '.sc-step-row{display:flex;align-items:center;justify-content:space-between;gap:8px;}',
       '.sc-tone-badge{display:inline-flex;align-items:center;font-size:.72rem;font-weight:720;padding:2px 9px;border-radius:999px;}',
       '.sc-tone-crimson{--step-accent:var(--crimson,#dc2626);--step-soft:var(--crimson-soft,#fef2f2);}',
       '.sc-tone-amber{--step-accent:var(--amber,#d97706);--step-soft:var(--amber-soft,#fffbeb);}',
@@ -143,18 +110,6 @@
       '.sc-badge-emerald{background:var(--emerald,#0f766e);color:#fff;}.sc-badge-teal{background:#0d9488;color:#fff;}.sc-badge-cobalt{background:var(--primary,#1d4ed8);color:#fff;}',
       '.sc-soft-crimson{background:var(--crimson-soft,#fef2f2);color:var(--crimson,#dc2626);}.sc-soft-amber{background:var(--amber-soft,#fffbeb);color:var(--amber,#d97706);}',
       '.sc-soft-emerald{background:var(--emerald-soft,#f0fdfa);color:var(--emerald,#0f766e);}.sc-soft-teal{background:#f0fdfa;color:#0d9488;}.sc-soft-cobalt{background:var(--primary-soft,#eff6ff);color:var(--primary,#1d4ed8);}',
-      '.sc-step-name{font-size:.9rem;font-weight:700;color:var(--ink,#0f172a);}',
-      '.sc-step-mini{font-size:.8rem;color:var(--ink-muted,#475569);line-height:1.45;}',
-      '.sc-fb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}',
-      '.sc-fb-card{background:var(--bg-surface,#fff);border:1.5px solid var(--border,#e2e8f0);border-radius:var(--radius-md,12px);overflow:hidden;cursor:pointer;transition:all .16s ease;display:flex;flex-direction:column;}',
-      '.sc-fb-card:hover{border-color:var(--border-strong,#cbd5e1);transform:translateY(-2px);box-shadow:var(--shadow-sm);}',
-      '.sc-fb-card.is-active{border-color:var(--step-accent,var(--primary));box-shadow:0 0 0 3px rgba(29,78,216,.12);}',
-      '.sc-fb-media{position:relative;aspect-ratio:4/3;background:#0f172a;overflow:hidden;}',
-      '.sc-fb-media img{width:100%;height:100%;object-fit:cover;}',
-      '.sc-fb-body{padding:12px 14px;display:flex;flex-direction:column;gap:6px;flex:1;}',
-      '.sc-fb-title{margin:0;font-size:.92rem;font-weight:730;color:var(--ink,#0f172a);}',
-      '.sc-fb-cap{margin:0;font-size:.82rem;color:var(--ink-muted,#475569);line-height:1.5;}',
-      '.sc-fb-focus{margin-top:14px;padding:12px 16px;border-radius:10px;background:var(--bg-subtle,#f8fafc);border:1px solid var(--border,#e2e8f0);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;}',
       '.sc-sb-rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;position:relative;margin-bottom:18px;}',
       '.sc-sb-node{position:relative;display:flex;flex-direction:column;gap:5px;padding:10px 11px;border-radius:12px;border:1.5px solid var(--border,#e2e8f0);background:#ffffff;cursor:pointer;text-align:left;transition:all .2s ease;}',
       '.sc-sb-node:hover{border-color:var(--border-strong,#cbd5e1);transform:translateY(-1px);box-shadow:var(--shadow-xs);}',
@@ -182,6 +137,8 @@
       '.sc-sb-card{background:#ffffff;border:1px solid var(--border,#e2e8f0);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-xs);}',
       '.sc-sb-card.is-crimson{border-color:rgba(220,38,38,.4);}.sc-sb-card.is-amber{border-color:rgba(217,119,6,.45);}.sc-sb-card.is-emerald{border-color:rgba(15,118,110,.45);}.sc-sb-card.is-cobalt{border-color:rgba(29,78,216,.38);}',
       '.sc-sb-media{position:relative;aspect-ratio:4/3;background:#0f172a;overflow:hidden;cursor:zoom-in;}',
+      '.sc-sb-media.is-light{background:#ffffff;border-bottom:1px solid var(--border,#e2e8f0);}',
+      '.sc-sb-media.is-light img{object-fit:contain;}',
       '.sc-sb-media.is-video{cursor:pointer;}',
       '.sc-sb-media img,.sc-sb-video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s ease;}',
       '.sc-sb-media:hover img{transform:scale(1.03);}',
@@ -196,7 +153,7 @@
       '.sc-sb-cap-title{font-size:.82rem;font-weight:750;color:var(--ink,#0f172a);}',
       '.sc-sb-cap-sub{font-size:.75rem;color:var(--ink-soft,#64748b);line-height:1.4;}',
       '.sc-sb-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}',
-      '.sc-sb-build{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr) 24px minmax(0,1.15fr) 24px minmax(0,1fr);gap:8px;align-items:center;}',
+      '.sc-sb-build{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr) 24px minmax(0,1fr) 24px minmax(0,1fr);gap:8px;align-items:center;}',
       '.sc-sb-replay{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr);gap:10px;align-items:center;}',
       '.sc-sb-arr{width:24px;height:24px;border-radius:999px;background:#fff;border:1px solid var(--border-strong,#cbd5e1);color:var(--primary,#1d4ed8);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;box-shadow:var(--shadow-xs);margin:0 auto;}',
       '.sc-sb-arr.is-amber{color:#b45309;border-color:#fcd34d;background:#fffbeb;}',
@@ -367,179 +324,6 @@
     }
   }
 
-  function stopAutoplay() {
-    if (state.playTimer) {
-      clearInterval(state.playTimer);
-      state.playTimer = null;
-    }
-    state.playing = false;
-  }
-
-  function startAutoplay() {
-    stopAutoplay();
-    state.playing = true;
-    state.playTimer = setInterval(function () {
-      var data = window.STAGECRAFT_DATA;
-      if (!data || !data.rehearsalDemo || state.rehMode !== 'gate') {
-        stopAutoplay();
-        return;
-      }
-      var steps = data.rehearsalDemo.gate.steps || [];
-      if (!steps.length) return;
-      state.gateIdx = (state.gateIdx + 1) % steps.length;
-      renderRehearsal();
-    }, 2800);
-  }
-
-  function renderRehearsal() {
-    var root = document.getElementById('demo-rehearsal');
-    var data = window.STAGECRAFT_DATA;
-    if (!root || !data || !data.rehearsalDemo) return;
-
-    var demo = data.rehearsalDemo;
-    var isGate = state.rehMode === 'gate';
-    var section = isGate ? demo.gate : demo.feedback;
-    var steps = section.steps || [];
-    if (!steps.length) return;
-
-    var controlsHtml = isGate
-      ? '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
-          '<button type="button" class="sc-btn-sm' + (state.playing ? ' is-active' : '') + '" data-reh-play>' +
-            (state.playing
-              ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>'
-              : '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>') +
-            '<span>' + esc(state.playing ? ui('pause') : ui('play')) + '</span>' +
-          '</button>' +
-          '<button type="button" class="sc-btn-sm" data-reh-step="-1" aria-label="' + esc(ui('prev')) + '">← ' + esc(ui('prev')) + '</button>' +
-          '<button type="button" class="sc-btn-sm" data-reh-step="1" aria-label="' + esc(ui('next')) + '">' + esc(ui('next')) + ' →</button>' +
-        '</div>'
-      : '';
-
-    var bodyHtml = '';
-    if (isGate) {
-      if (state.gateIdx >= steps.length) state.gateIdx = 0;
-      var cur = steps[state.gateIdx];
-      var tone = cur.tone || 'cobalt';
-      var listHtml = steps.map(function (st, idx) {
-        var active = idx === state.gateIdx;
-        var stTone = st.tone || 'cobalt';
-        return (
-          '<button type="button" class="sc-step-btn sc-tone-' + esc(stTone) + (active ? ' is-active' : '') + '" data-gate-idx="' + idx + '" aria-pressed="' + (active ? 'true' : 'false') + '">' +
-            '<div class="sc-step-row">' +
-              '<span class="sc-tone-badge sc-soft-' + esc(stTone) + '">' + esc(t(st.badge)) + '</span>' +
-              '<span style="font-family:var(--font-mono,monospace);font-size:.74rem;color:var(--ink-soft,#64748b);">0' + st.stepNum + '</span>' +
-            '</div>' +
-            '<div class="sc-step-name">' + esc(t(st.title)) + '</div>' +
-            '<div class="sc-step-mini">' + esc(t(st.caption)) + '</div>' +
-          '</button>'
-        );
-      }).join('');
-
-      bodyHtml =
-        '<div class="sc-gate-grid">' +
-          '<div class="sc-stage-card">' +
-            '<div class="sc-stage-media zoomable" tabindex="0" role="button" data-lightbox-src="' + esc(cur.image) + '" data-lightbox-caption="' + esc(t(cur.title) + ' — ' + t(cur.caption)) + '">' +
-              '<img src="' + esc(cur.image) + '" alt="' + esc(t(cur.title)) + '" />' +
-              '<span class="sc-stage-topbadge sc-badge-' + esc(tone) + '">' + esc(t(cur.badge)) + '</span>' +
-              '<span class="sc-stage-counter">' + esc(ui('stepOf')) + ' ' + cur.stepNum + ' / ' + steps.length + '</span>' +
-              '<span class="zoom-pill">' + esc(ui('clickZoom')) + '</span>' +
-            '</div>' +
-            '<div class="sc-stage-body">' +
-              '<h3 class="sc-stage-title">' + esc(t(cur.title)) + '</h3>' +
-              '<p class="sc-stage-desc">' + esc(t(cur.caption)) + '</p>' +
-            '</div>' +
-          '</div>' +
-          '<div class="sc-step-list" role="list">' + listHtml + '</div>' +
-        '</div>';
-    } else {
-      if (state.fbIdx >= steps.length) state.fbIdx = 0;
-      var activeFb = steps[state.fbIdx];
-      var cardsHtml = steps.map(function (st, idx) {
-        var active = idx === state.fbIdx;
-        var stTone = st.tone || 'cobalt';
-        return (
-          '<article class="sc-fb-card sc-tone-' + esc(stTone) + (active ? ' is-active' : '') + '" data-fb-idx="' + idx + '">' +
-            '<div class="sc-fb-media zoomable" tabindex="0" role="button" data-lightbox-src="' + esc(st.image) + '" data-lightbox-caption="' + esc(t(st.title) + ' — ' + t(st.caption)) + '">' +
-              '<img src="' + esc(st.image) + '" alt="' + esc(t(st.title)) + '" />' +
-              '<span class="sc-stage-topbadge sc-badge-' + esc(stTone) + '">' + esc(t(st.badge)) + '</span>' +
-              '<span class="zoom-pill">' + esc(ui('clickZoom')) + '</span>' +
-            '</div>' +
-            '<div class="sc-fb-body">' +
-              '<h4 class="sc-fb-title">' + esc(t(st.title)) + '</h4>' +
-              '<p class="sc-fb-cap">' + esc(t(st.caption)) + '</p>' +
-            '</div>' +
-          '</article>'
-        );
-      }).join('');
-
-      bodyHtml =
-        '<div class="sc-fb-grid">' + cardsHtml + '</div>' +
-        '<div class="sc-fb-focus">' +
-          '<div>' +
-            '<span class="sc-tone-badge sc-soft-' + esc(activeFb.tone || 'cobalt') + '" style="margin-right:8px;">' + esc(t(activeFb.badge)) + '</span>' +
-            '<strong style="font-size:.9rem;color:var(--ink,#0f172a);">' + esc(t(activeFb.title)) + '</strong>' +
-            '<p style="margin:4px 0 0;font-size:.84rem;color:var(--ink-muted,#475569);">' + esc(t(activeFb.caption)) + '</p>' +
-          '</div>' +
-        '</div>';
-    }
-
-    root.innerHTML =
-      '<div class="sc-toolbar">' +
-        '<div class="sc-pill-group" role="tablist" aria-label="Rehearsal demo mode">' +
-          '<button type="button" class="sc-pill' + (isGate ? ' is-active' : '') + '" role="tab" aria-selected="' + (isGate ? 'true' : 'false') + '" data-reh-mode="gate">' + esc(ui('modeGate')) + '</button>' +
-          '<button type="button" class="sc-pill' + (!isGate ? ' is-active' : '') + '" role="tab" aria-selected="' + (!isGate ? 'true' : 'false') + '" data-reh-mode="feedback">' + esc(ui('modeFeedback')) + '</button>' +
-        '</div>' +
-        controlsHtml +
-      '</div>' +
-      '<p class="sc-reh-sub">' + esc(t(section.subtitle)) + '</p>' +
-      bodyHtml;
-
-    root.querySelectorAll('[data-reh-mode]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var mode = btn.getAttribute('data-reh-mode');
-        if (mode !== state.rehMode) {
-          stopAutoplay();
-          state.rehMode = mode;
-          renderRehearsal();
-        }
-      });
-    });
-
-    var playBtn = root.querySelector('[data-reh-play]');
-    if (playBtn) {
-      playBtn.addEventListener('click', function () {
-        if (state.playing) { stopAutoplay(); renderRehearsal(); }
-        else { startAutoplay(); renderRehearsal(); }
-      });
-    }
-
-    root.querySelectorAll('[data-reh-step]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        stopAutoplay();
-        var delta = Number(btn.getAttribute('data-reh-step')) || 0;
-        var len = (demo.gate.steps || []).length || 1;
-        state.gateIdx = (state.gateIdx + delta + len) % len;
-        renderRehearsal();
-      });
-    });
-
-    root.querySelectorAll('[data-gate-idx]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        stopAutoplay();
-        state.gateIdx = Number(btn.getAttribute('data-gate-idx')) || 0;
-        renderRehearsal();
-      });
-    });
-
-    root.querySelectorAll('[data-fb-idx]').forEach(function (card) {
-      card.addEventListener('click', function (e) {
-        if (e.target.closest('[data-lightbox-src]')) return;
-        state.fbIdx = Number(card.getAttribute('data-fb-idx')) || 0;
-        renderRehearsal();
-      });
-    });
-  }
-
   var STORY_STEPS = [
     {
       id: 'observe', num: '01', tone: 'cobalt',
@@ -556,12 +340,12 @@
       id: 'build', num: '02', tone: 'cobalt', pillar: { en: '★ Pillar 1', zh: '★ 亮点 1' },
       railTitle: { en: 'Build 3D Sim', zh: '构建 3D 仿真' },
       badge: { en: '★ Core Pillar 1 · Sim Construction', zh: '★ 核心亮点 1 · 构建可编辑 3D 仿真' },
-      title: { en: 'Build the Editable, Articulated 3D Simulation', zh: '构建可编辑的含关节 3D 物理仿真' },
+      title: { en: 'Build the Editable 3D Physics Simulation', zh: '构建可编辑的 3D 物理仿真沙箱' },
       desc: {
-        en: 'From multi-view RGB, StageCraft segments objects, lifts metric depth with Depth Anything 3, reconstructs articulated meshes and joints, and assembles a resettable PhysX sandbox.',
-        zh: '从多视角 RGB 出发，经物体分割与 Depth Anything 3 估计深度，自动重建三维网格与活动关节，组装出可编辑、可重置的 PhysX 物理沙箱。'
+        en: 'From stack_bowls RGB views, StageCraft segments all three bowls, lifts metric depth with Depth Anything 3, builds hollow 3D meshes and convex colliders, and assembles a resettable PhysX sandbox.',
+        zh: '从叠碗任务多视角 RGB 出发，经三只碗实例分割与 Depth Anything 3 估计深度，自动构建空心三维碗体网格与物理碰撞体，组装出可编辑、可重置的 PhysX 仿真沙箱。'
       },
-      chips: { en: ['RGB-only via Depth Anything 3', 'Editable OpenUSD Assets & Joints', 'Resettable Isaac Sim Physics'], zh: ['DA3 单目深度重建', '可编辑 OpenUSD 资产与关节', '可重置 Isaac Sim 物理引擎'] }
+      chips: { en: ['RGB-only via Depth Anything 3', '3D Bowl Meshes & Colliders', 'Resettable Isaac Sim Physics'], zh: ['DA3 单目深度重建', '三维碗体网格与碰撞体', '可重置 Isaac Sim 物理引擎'] }
     },
     {
       id: 'replay', num: '03', tone: 'amber', pillar: { en: '★ Pillar 2', zh: '★ 亮点 2' },
@@ -618,11 +402,11 @@
     }, 3400);
   }
 
-  function sbCard(img, badge, badgeTone, title, sub, delayMs, cardTone) {
+  function sbCard(img, badge, badgeTone, title, sub, delayMs, cardTone, isLight) {
     var bHtml = badge ? '<span class="sc-stage-topbadge sc-badge-' + esc(badgeTone || 'cobalt') + '">' + esc(badge) + '</span>' : '';
     return (
       '<div class="sc-sb-card sc-sb-item' + (cardTone ? ' is-' + esc(cardTone) : '') + '" style="--d:' + delayMs + 'ms;">' +
-        '<div class="sc-sb-media zoomable" tabindex="0" role="button" data-lightbox-src="' + esc(img) + '" data-lightbox-caption="' + esc(title + (sub ? ' — ' + sub : '')) + '">' +
+        '<div class="sc-sb-media zoomable' + (isLight ? ' is-light' : '') + '" tabindex="0" role="button" data-lightbox-src="' + esc(img) + '" data-lightbox-caption="' + esc(title + (sub ? ' — ' + sub : '')) + '">' +
           '<img src="' + esc(img) + '" alt="' + esc(title) + '" />' +
           bHtml +
           '<span class="zoom-pill">' + esc(ui('clickZoom')) + '</span>' +
@@ -657,36 +441,21 @@
 
     if (step.id === 'observe') {
       return '<div class="sc-sb-grid-3">' +
-        sbCard('assets/scene-construction/source-head.jpg', zh ? '相机 1' : 'Cam 1', 'cobalt', zh ? '头部全局 RGB' : 'Head Overview RGB', zh ? '桌面布局与物体全局位置' : 'Tabletop layout & global context', 0, 'cobalt') +
-        sbCard('assets/scene-construction/source-left.jpg', zh ? '相机 2' : 'Cam 2', 'cobalt', zh ? '左腕近景 RGB' : 'Left Wrist RGB', zh ? '左手夹爪近距几何细节' : 'Close-range left gripper view', 130, 'cobalt') +
-        sbCard('assets/scene-construction/source-right.jpg', zh ? '相机 3' : 'Cam 3', 'cobalt', zh ? '右腕近景 RGB' : 'Right Wrist RGB', zh ? '右手夹爪近距几何细节' : 'Close-range right gripper view', 260, 'cobalt') +
+        sbCard('assets/stack-bowls-story/head-rgb.jpg', zh ? '相机 1' : 'Cam 1', 'cobalt', zh ? '头部全局 RGB' : 'Head Overview RGB', zh ? '三只待叠放碗体全局布局' : 'All three bowls & tabletop layout', 0, 'cobalt') +
+        sbCard('assets/stack-bowls-story/left-wrist-rgb.jpg', zh ? '相机 2' : 'Cam 2', 'cobalt', zh ? '左腕近景 RGB' : 'Left Wrist RGB', zh ? '左侧目标碗近距细节' : 'Close-range view of left bowl', 130, 'cobalt') +
+        sbCard('assets/stack-bowls-story/right-wrist-rgb.jpg', zh ? '相机 3' : 'Cam 3', 'cobalt', zh ? '右腕近景 RGB' : 'Right Wrist RGB', zh ? '右侧目标碗近距细节' : 'Close-range view of right bowl', 260, 'cobalt') +
       '</div>';
     }
 
     if (step.id === 'build') {
-      var meshCard =
-        '<div class="sc-sb-card sc-sb-item is-cobalt" style="--d:260ms;">' +
-          '<div class="sc-sb-dual">' +
-            '<div class="sc-sb-dual-slot zoomable" tabindex="0" role="button" data-lightbox-src="assets/scene-construction/egg-holder-geometry.svg" data-lightbox-caption="' + esc(zh ? '三维物体几何网格重建' : '3D Object Geometry Mesh') + '">' +
-              '<img src="assets/scene-construction/egg-holder-geometry.svg" alt="' + esc(zh ? '3D 网格' : '3D Mesh') + '" />' +
-              '<span class="sc-sb-dual-lbl">' + esc(zh ? '3D 网格' : '3D Mesh') + '</span>' +
-            '</div>' +
-            '<div class="sc-sb-dual-slot zoomable" tabindex="0" role="button" data-lightbox-src="assets/scene-construction/egg-holder-joints.svg" data-lightbox-caption="' + esc(zh ? '可动铰链与关节结构' : 'Articulated Joints & Axes') + '">' +
-              '<img src="assets/scene-construction/egg-holder-joints.svg" alt="' + esc(zh ? '活动关节' : 'Joints') + '" />' +
-              '<span class="sc-sb-dual-lbl">' + esc(zh ? '活动关节' : 'Joints') + '</span>' +
-            '</div>' +
-          '</div>' +
-          '<div class="sc-sb-cap"><div class="sc-sb-cap-title">' + esc(zh ? '3. 三维网格与活动关节' : '3. 3D Mesh & Articulated Joints') + '</div><div class="sc-sb-cap-sub">' + esc(zh ? '可编辑刚体外形与铰链轴' : 'Editable rigid parts & hinge axes') + '</div></div>' +
-        '</div>';
-
       return '<div class="sc-sb-build">' +
-        sbCard('assets/scene-construction/source-head.jpg', '1', 'cobalt', zh ? '1. 多视角 RGB' : '1. Multi-View RGB', zh ? '标定真实相机输入' : 'Calibrated RGB input', 0) +
+        sbCard('assets/stack-bowls-story/head-rgb.jpg', '1', 'cobalt', zh ? '1. 多视角 RGB' : '1. Multi-View RGB', zh ? '标定真实相机输入' : 'Calibrated RGB input', 0) +
         '<div class="sc-sb-arr sc-sb-item" style="--d:90ms;">→</div>' +
-        sbCard('assets/scene-construction/object-masks.jpg', '2', 'cobalt', zh ? '2. 掩码 + DA3 深度' : '2. Masks + DA3 Depth', zh ? '实例分割与单目度量深度' : 'Object masks & metric depth', 130) +
+        sbCard('assets/stack-bowls-story/object-masks.jpg', '2', 'cobalt', zh ? '2. 掩码 + DA3 深度' : '2. Masks + DA3 Depth', zh ? '三只碗体分割与度量深度' : '3-bowl masks & metric depth', 130) +
         '<div class="sc-sb-arr sc-sb-item" style="--d:220ms;">→</div>' +
-        meshCard +
+        sbCard('assets/stack-bowls-story/bowls-3d-assets.png', '3', 'cobalt', zh ? '3. 三维碗体网格与碰撞体' : '3. 3D Bowl Meshes & Colliders', zh ? '空心几何外形与凸包碰撞体' : 'Hollow mesh & convex colliders', 260, 'cobalt', true) +
         '<div class="sc-sb-arr sc-sb-item" style="--d:350ms;">→</div>' +
-        sbVideoCard('assets/arch-clips/sim-sandbox.mp4', 'assets/scene-construction/isaac-scene.jpg', '4', 'emerald', zh ? '4. 物理仿真沙箱' : '4. Physics-Ready Sandbox', zh ? '可直接预演的 Isaac Sim 场景' : 'Editable Isaac Sim scene', 390, 'emerald') +
+        sbVideoCard('assets/arch-clips/sim-sandbox.mp4', 'assets/stack-bowls-story/isaac-sandbox.jpg', '4', 'emerald', zh ? '4. 物理仿真沙箱' : '4. Physics-Ready Sandbox', zh ? '可直接预演的 Isaac Sim 场景' : 'Editable Isaac Sim scene', 390, 'emerald') +
       '</div>';
     }
 
@@ -1113,7 +882,6 @@
     injectDemoStyles();
     renderExecutionVideo();
     renderAlignment();
-    renderRehearsal();
     initInteractiveArchitecture();
   }
 
