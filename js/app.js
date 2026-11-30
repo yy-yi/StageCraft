@@ -17,7 +17,6 @@
       'hero.lead': 'A training-free agentic framework that reconstructs an editable, articulated 3D scene from calibrated RGB views and Depth Anything 3, rehearses candidate motions inside a resettable physics sandbox, and dispatches only verified, velocity-guarded trajectories to the robot.',
       'hero.equal': '*Equal contribution',
       'hero.btnPaperEn': 'Paper (EN PDF)',
-      'hero.btnPaperZh': '中文论文 (PDF)',
       'hero.btnDemos': 'Interactive Demos',
       'hero.btnBibtex': 'BibTeX',
       'hero.teaserCaption': 'StageCraft at a glance. (a) High-view alignment between real observations and multi-object self-built simulations. (b) Wrist-camera feedback corrects scene poses. (c) Four-capability SR lift from base GPT-6 Astra to StageCraft. (d) Benchmark agent comparison. (e) Assets refit to new scenes and verified skills enter the reusable library.',
@@ -60,7 +59,6 @@
       'bibtex.copied': 'Copied!',
       'footer.sub': 'Colab, Beihang University · Closed-Loop Scene Reconstruction for Robotic Manipulation',
       'footer.enPdf': 'Paper (EN)',
-      'footer.zhPdf': '中文论文',
       'footer.backTop': 'Back to top ↑'
     },
     zh: {
@@ -75,7 +73,6 @@
       'hero.lead': '无需任务训练的操作智能体框架：从标定 RGB 图像与 Depth Anything 3 估计深度出发，重建可编辑的含关节三维场景，在可重置物理沙箱中预演候选运动，仅将通过审查与速度护栏检验的轨迹下发至真实机器人执行。',
       'hero.equal': '*共同贡献',
       'hero.btnPaperEn': '英文论文 (PDF)',
-      'hero.btnPaperZh': '中文论文 (PDF)',
       'hero.btnDemos': '交互演示',
       'hero.btnBibtex': 'BibTeX 引用',
       'hero.teaserCaption': 'StageCraft 概览。(a) 复杂多物体场景下头部视角真实观测与自建仿真的对齐对比；(b) 腕部反馈校正物体三维位姿；(c) 相对底座 GPT-6 Astra 的四能力成功率提升；(d) 基准智能体横向对比；(e) 资产重配准至新场景，经验证的技能进入可复用技能库。',
@@ -118,7 +115,6 @@
       'bibtex.copied': '已复制！',
       'footer.sub': '北京航空航天大学 Colab · 面向机器人操作的闭环场景重建',
       'footer.enPdf': '英文论文',
-      'footer.zhPdf': '中文论文',
       'footer.backTop': '返回顶部 ↑'
     }
   };

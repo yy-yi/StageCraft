@@ -51,8 +51,7 @@ window.STAGECRAFT_DATA = {
       }
     ],
     "pdfs": {
-      "en": "assets/stagecraft-paper-en.pdf",
-      "zh": "assets/stagecraft-paper-zh.pdf"
+      "en": "assets/stagecraft-paper-en.pdf"
     },
     "teaser": "assets/stagecraft-teaser.png",
     "runtimeFigure": "assets/robodojo-runtime.png",
