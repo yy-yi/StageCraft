@@ -107,13 +107,10 @@
 
         <!-- Full-Width Teaser Visual -->
         <figure class="teaser-card">
-          <div class="teaser-media zoomable" data-lightbox-src="assets/stagecraft-teaser.png" data-lightbox-caption-key="hero.teaserCaption" tabindex="0" role="button" aria-label="Zoom StageCraft overview figure">
+          <div class="teaser-media zoomable" data-lightbox-src="assets/stagecraft-teaser.png" data-lightbox-caption="StageCraft" tabindex="0" role="button" aria-label="Zoom StageCraft overview figure">
             <img src="assets/stagecraft-teaser.png" alt="StageCraft overview figure showing sim-to-real alignment, wrist feedback pose correction, capability SR lift, benchmark comparison, and reusable asset and skill library" loading="eager" />
             <span class="zoom-pill" data-i18n="ui.clickZoom">Click to zoom</span>
           </div>
-          <figcaption class="teaser-caption" data-i18n="hero.teaserCaption">
-            StageCraft at a glance. (a) High-view alignment between real observations and multi-object self-built simulations. (b) Wrist-camera feedback corrects scene poses. (c) Four-capability SR lift from base GPT-6 Astra to StageCraft. (d) Benchmark agent comparison. (e) Assets refit to new scenes and verified skills enter the reusable library.
-          </figcaption>
         </figure>
       </div>
     </section>
@@ -125,9 +122,6 @@
           <span class="section-num">01</span>
           <div>
             <h2 class="section-title" data-i18n="sec0.title">End-to-End Execution Workflow</h2>
-            <p class="section-desc" data-i18n="sec0.desc">
-              Watch StageCraft run end-to-end on real solved RoboDojo + Isaac Sim recordings: reconstructing an OpenUSD sandbox from RGB + DA3, catching failed grasps and resetting at zero physical cost, verifying trajectories through the Tri-Gate, and completing diverse manipulation tasks.
-            </p>
           </div>
         </div>
         <div class="surface-card video-shell">
@@ -144,7 +138,7 @@
           <div>
             <h2 class="section-title" data-i18n="sec1.title">Interactive Sim-to-Real Alignment</h2>
             <p class="section-desc" data-i18n="sec1.desc">
-              Drag the divider across complex multi-object scenes to inspect high-camera geometric alignment between real RGB observations and StageCraft’s self-built articulated 3D sandbox. StageCraft reconstructs only the task-relevant 3D geometry and kinematics needed for motion reasoning—intentionally omitting photorealistic textures to save tokens and reconstruction time.
+              Task-relevant 3D geometry only—omitting photorealistic textures to save tokens and reconstruction time.
             </p>
           </div>
         </div>
@@ -161,9 +155,6 @@
           <span class="section-num">03</span>
           <div>
             <h2 class="section-title" data-i18n="sec3.title">System Overview &amp; Architecture</h2>
-            <p class="section-desc" data-i18n="sec3.desc">
-              Switch across StageCraft’s four core modules—from closed-loop scene reconstruction and verification-gated rehearsal to evidence-backed asset and skill governance. Click any diagram to inspect in full resolution.
-            </p>
           </div>
         </div>
 
@@ -199,25 +190,6 @@
           <span class="section-num">04</span>
           <div>
             <h2 class="section-title" data-i18n="sec4.title">Benchmark Results &amp; Motion-Command Efficiency</h2>
-            <p class="section-desc" data-i18n="sec4.desc">
-              Evaluated on 46 RoboDojo benchmark instances spanning 34 task families with RGB-estimated depth (DA3): 45.65% success rate (21/46), 54.02/100 native terminal score, and substantially fewer physical arm-movement commands.
-            </p>
-          </div>
-        </div>
-
-        <!-- Concise Advantage Callout Strip -->
-        <div class="callout-grid">
-          <div class="callout-card">
-            <span class="callout-tag tag-cobalt" data-i18n="callout.c1Tag">2.2× Capability Lift</span>
-            <p data-i18n="callout.c1Text">Lifts base GPT-6 Astra across every capability—including 9.4× on Precision (4.0% → 37.5%) and 3.0× on Long-Horizon (8.25% → 25.0%)—without any task-specific training.</p>
-          </div>
-          <div class="callout-card">
-            <span class="callout-tag tag-emerald" data-i18n="callout.c2Tag">Fewer Physical Moves</span>
-            <p data-i18n="callout.c2Text">Cuts direct arm-movement commands by 55.7% vs. Agent-as-Policy on 17 shared successes (13.2 vs. 29.8) and reduces native steps by 12.0% on jointly solved memory tasks (681 vs. 774).</p>
-          </div>
-          <div class="callout-card">
-            <span class="callout-tag tag-amber" data-i18n="callout.c3Tag">Sandbox Offloading</span>
-            <p data-i18n="callout.c3Text">61.6% of all recorded control steps occur inside the resettable simulation sandbox, shifting trial-and-error off physical hardware while guarding real execution.</p>
           </div>
         </div>
 
@@ -249,9 +221,6 @@
           <span class="section-num">05</span>
           <div>
             <h2 class="section-title" data-i18n="sec5.title">Real-World Outlook &amp; Citation</h2>
-            <p class="section-desc" data-i18n="sec5.desc">
-              Because depth estimation, articulated reconstruction, and resettable rehearsal rely on general camera observations rather than fixed task templates, StageCraft transfers naturally to recurring physical workspaces.
-            </p>
           </div>
         </div>
 
@@ -261,31 +230,28 @@
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4M17.5 10v4M6.5 10v7.5H14"/></svg>
             </div>
             <h3 data-i18n="outlook.mTitle">Flexible Manufacturing</h3>
-            <p data-i18n="outlook.mDesc">Semi-fixed industrial workcells benefit from accumulated articulated assets and verified manipulation skills that rapidly refit when fixtures or part variants change.</p>
+            <p data-i18n="outlook.mDesc">Reusable articulated assets and verified skills for recurring industrial workcells.</p>
           </article>
           <article class="outlook-card">
             <div class="outlook-icon icon-emerald" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
             </div>
             <h3 data-i18n="outlook.rTitle">Robotic Retail &amp; Logistics</h3>
-            <p data-i18n="outlook.rDesc">Cluttered shelves and diverse SKUs require explicit 3D scene reasoning; rehearsing grasps and placements before actuation avoids knocks, drops, and wasted cycles.</p>
+            <p data-i18n="outlook.rDesc">Rehearsed grasps prevent drops and collisions on cluttered multi-SKU shelves.</p>
           </article>
           <article class="outlook-card">
             <div class="outlook-icon icon-amber" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
             </div>
             <h3 data-i18n="outlook.sTitle">Safety-Critical Human-Robot Workspaces</h3>
-            <p data-i18n="outlook.sDesc">Pre-execution velocity guards, source-observation freshness verification, and sandbox failure catching surface unsafe motions before any physical command executes.</p>
+            <p data-i18n="outlook.sDesc">Velocity guards and sandbox checks catch unsafe motions before execution.</p>
           </article>
         </div>
 
         <!-- BibTeX Card -->
         <div class="bibtex-card" id="section-bibtex">
           <div class="bibtex-header">
-            <div>
-              <h3 class="bibtex-title" data-i18n="bibtex.title">Cite StageCraft</h3>
-              <p class="bibtex-sub" data-i18n="bibtex.sub">If you find StageCraft helpful in your robotics or Physical AI research, please cite our paper:</p>
-            </div>
+            <h3 class="bibtex-title" data-i18n="bibtex.title">Cite StageCraft</h3>
             <button type="button" class="btn btn-copy" id="copy-bibtex-btn" aria-live="polite">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               <span data-i18n="bibtex.copy">Copy BibTeX</span>

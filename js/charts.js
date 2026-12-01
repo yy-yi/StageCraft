@@ -14,7 +14,6 @@
   var UI = {
     en: {
       liftTitle: 'Four-Capability SR Lift over Base Model (GPT-6 Astra)',
-      liftSub: 'Training-free closed-loop rehearsal boosts GPT-6 Astra across every RoboDojo capability dimension.',
       overlays: 'Baseline overlays:',
       wamAvg: 'WAM / VLA Avg',
       stagecraft: 'StageCraft (ours)',
@@ -24,7 +23,6 @@
       hoverTip: 'Hover any capability column to inspect exact values',
       macroLabel: 'Macro SR',
       moveTitle: 'Real-Robot Arm-Movement Command Efficiency',
-      moveSub: 'Rehearsing in the sandbox avoids trial-and-error actuation, slashing direct physical arm-move commands.',
       modePaired: 'Paired Shared Successes',
       modeOverall: 'Overall Summary (Solved / All)',
       solvedBar: 'Darker: Solved episodes (HexaShell: w/ skills)',
@@ -45,7 +43,6 @@
     },
     zh: {
       liftTitle: '相对底座模型（GPT-6 Astra）的四能力成功率跃升',
-      liftSub: '无需任务微调，闭环沙箱预演在 RoboDojo 全部四个能力维度上大幅提升 GPT-6 Astra。',
       overlays: '基线参考叠加：',
       wamAvg: 'WAM / VLA 均值',
       stagecraft: 'StageCraft（本文）',
@@ -55,7 +52,6 @@
       hoverTip: '悬停任意能力列查看详细数值',
       macroLabel: '宏平均 SR',
       moveTitle: '真实机械臂移动指令效率对比',
-      moveSub: '沙箱预演将试错前移至仿真环境，大幅削减真实机器人直接移动指令次数。',
       modePaired: '共同成功配对对比',
       modeOverall: '总体汇总（成功 / 全部）',
       solvedBar: '深色：成功回合均值（HexaShell：带 skill）',
@@ -91,9 +87,8 @@
   function injectChartStyles() {
     if (document.getElementById('sc-charts-style')) return;
     var css = [
-      '.sc-panel-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px;}',
-      '.sc-panel-title{margin:0 0 4px;font-size:1.12rem;font-weight:760;letter-spacing:-.015em;color:var(--ink,#0f172a);}',
-      '.sc-panel-sub{margin:0;font-size:.86rem;color:var(--ink-muted,#475569);line-height:1.5;}',
+      '.sc-panel-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;}',
+      '.sc-panel-title{margin:0;font-size:1.12rem;font-weight:760;letter-spacing:-.015em;color:var(--ink,#0f172a);}',
       '.sc-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}',
       '.sc-chip-toggle{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;border:1px solid var(--border-strong,#cbd5e1);background:var(--bg-surface,#fff);color:var(--ink-muted,#475569);font-size:.78rem;font-weight:620;cursor:pointer;transition:all .15s ease;}',
       '.sc-chip-toggle:hover{border-color:var(--ink-soft,#64748b);color:var(--ink,#0f172a);}',
@@ -226,7 +221,7 @@
 
     root.innerHTML =
       '<div class="sc-panel-head">' +
-        '<div><h3 class="sc-panel-title">' + esc(ui('liftTitle')) + '</h3><p class="sc-panel-sub">' + esc(ui('liftSub')) + '</p></div>' +
+        '<h3 class="sc-panel-title">' + esc(ui('liftTitle')) + '</h3>' +
         '<div class="sc-controls">' +
           '<span style="font-size:.78rem;color:var(--ink-soft,#64748b);font-weight:600;">' + esc(ui('overlays')) + '</span>' +
           '<button type="button" class="sc-chip-toggle' + (state.overlays.worldscape ? ' is-on' : '') + '" data-ov="worldscape"><span class="sc-dot" style="background:#d97706"></span>WorldScape-R²SI</button>' +
@@ -374,7 +369,7 @@
 
     root.innerHTML =
       '<div class="sc-panel-head">' +
-        '<div><h3 class="sc-panel-title">' + esc(ui('moveTitle')) + '</h3><p class="sc-panel-sub">' + esc(ui('moveSub')) + '</p></div>' +
+        '<h3 class="sc-panel-title">' + esc(ui('moveTitle')) + '</h3>' +
         '<div class="sc-pill-group" role="tablist">' +
           '<button type="button" class="sc-pill' + (isPaired ? ' is-active' : '') + '" data-move-mode="paired" role="tab" aria-selected="' + (isPaired ? 'true' : 'false') + '">' + esc(ui('modePaired')) + '</button>' +
           '<button type="button" class="sc-pill' + (!isPaired ? ' is-active' : '') + '" data-move-mode="overall" role="tab" aria-selected="' + (!isPaired ? 'true' : 'false') + '">' + esc(ui('modeOverall')) + '</button>' +
@@ -437,7 +432,7 @@
 
     root.innerHTML =
       '<div class="sc-panel-head">' +
-        '<div><h3 class="sc-panel-title">' + esc(ui('t2Title')) + '</h3><p class="sc-panel-sub">' + esc(t(t2.caption)) + '</p></div>' +
+        '<h3 class="sc-panel-title">' + esc(ui('t2Title')) + '</h3>' +
         '<div class="sc-controls">' +
           '<div class="sc-pill-group" role="group" aria-label="Track filter">' +
             '<button type="button" class="sc-pill' + (state.t2Track === 'all' ? ' is-active' : '') + '" data-t2-track="all">' + esc(ui('trackAll')) + '</button>' +
@@ -502,7 +497,7 @@
 
     root.innerHTML =
       '<div class="sc-panel-head">' +
-        '<div><h3 class="sc-panel-title">' + esc(ui('t3Title')) + '</h3><p class="sc-panel-sub">' + esc(t(t3.caption)) + '</p></div>' +
+        '<h3 class="sc-panel-title">' + esc(ui('t3Title')) + '</h3>' +
       '</div>' +
       '<div class="sc-table-scroll"><table class="sc-table">' +
         '<thead><tr><th>' + esc(t(h.method)) + '</th><th>' + esc(t(h.scope)) + '</th><th>' + esc(t(h.actionCalls)) + '</th><th>' + esc(t(h.armMove)) + '</th></tr></thead>' +

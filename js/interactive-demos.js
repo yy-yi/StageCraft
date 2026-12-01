@@ -96,9 +96,6 @@
       '.sc-align-tag-left{left:12px;background:rgba(15,23,42,.78);color:#fff;}',
       '.sc-align-tag-right{right:12px;background:rgba(29,78,216,.86);color:#fff;}',
       '.sc-align-meter{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:4;font-family:var(--font-mono,monospace);font-size:.74rem;font-weight:650;padding:4px 12px;border-radius:999px;background:rgba(15,23,42,.76);color:#fff;backdrop-filter:blur(6px);pointer-events:none;white-space:nowrap;}',
-      '.sc-align-foot{max-width:780px;width:100%;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:var(--bg-subtle,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:var(--radius-sm,8px);}',
-      '.sc-align-caption{margin:0;font-size:.88rem;color:var(--ink-muted,#475569);line-height:1.55;flex:1 1 320px;}',
-      '.sc-align-hint{font-size:.76rem;color:var(--ink-soft,#64748b);font-family:var(--font-mono,monospace);white-space:nowrap;}',
       '.sc-stage-topbadge{position:absolute;top:12px;left:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:720;padding:5px 11px;border-radius:999px;color:#fff;box-shadow:0 4px 12px rgba(15,23,42,.25);}',
       '.sc-tone-badge{display:inline-flex;align-items:center;font-size:.72rem;font-weight:720;padding:2px 9px;border-radius:999px;}',
       '.sc-tone-crimson{--step-accent:var(--crimson,#dc2626);--step-soft:var(--crimson-soft,#fef2f2);}',
@@ -130,8 +127,7 @@
       '.sc-sb-stage{background:linear-gradient(180deg,#f8fafc 0%,#ffffff 100%);border:1px solid var(--border,#e2e8f0);border-radius:var(--radius-md,12px);padding:18px 20px;display:flex;flex-direction:column;gap:14px;}',
       '.sc-sb-stack{display:flex;flex-direction:column;gap:16px;}',
       '.sc-sb-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;}',
-      '.sc-sb-title{margin:4px 0 3px;font-size:1.08rem;font-weight:780;color:var(--ink,#0f172a);letter-spacing:-.015em;}',
-      '.sc-sb-desc{margin:0;font-size:.87rem;color:var(--ink-muted,#475569);line-height:1.55;}',
+      '.sc-sb-title{margin:4px 0 0;font-size:1.08rem;font-weight:780;color:var(--ink,#0f172a);letter-spacing:-.015em;}',
       '@keyframes scStepIn{from{opacity:0;transform:translateY(10px) scale(.985);}to{opacity:1;transform:none;}}',
       '.sc-sb-item{animation:scStepIn .38s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0ms);}',
       '.sc-sb-card{background:#ffffff;border:1px solid var(--border,#e2e8f0);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-xs);}',
@@ -180,10 +176,6 @@
       '.sc-vid-ch.is-active{background:var(--step-soft,var(--primary-soft));border-color:var(--step-accent,var(--primary));box-shadow:var(--shadow-xs);}',
       '.sc-vid-ch-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-family:var(--font-mono,monospace);font-size:.72rem;color:var(--ink-soft,#64748b);}',
       '.sc-vid-ch-title{font-size:.83rem;font-weight:720;color:var(--ink,#0f172a);line-height:1.32;}',
-      '.sc-vid-callout{padding:14px 16px;border-radius:10px;background:var(--bg-subtle,#f8fafc);border:1px solid var(--border,#e2e8f0);border-left:4px solid var(--step-accent,var(--primary));display:flex;flex-direction:column;gap:5px;}',
-      '.sc-vid-callout-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}',
-      '.sc-vid-callout-title{margin:0;font-size:.95rem;font-weight:740;color:var(--ink,#0f172a);}',
-      '.sc-vid-callout-cap{margin:0;font-size:.86rem;color:var(--ink-muted,#475569);line-height:1.58;}',
       '@media(prefers-reduced-motion:reduce){.sc-sb-item,.sc-sb-led,.sc-sb-token{animation:none !important;}}',
       '@media(max-width:980px){.sc-vid-chapters{grid-template-columns:repeat(2,minmax(0,1fr));}.sc-sb-rail{grid-template-columns:repeat(3,minmax(0,1fr));}.sc-sb-build{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}.sc-sb-build .sc-sb-arr{display:none;}.sc-sb-iter-grid{grid-template-columns:1fr;}}',
       '@media(max-width:860px){.sc-gate-grid{grid-template-columns:1fr;}.sc-fb-grid{grid-template-columns:1fr;}.sc-sb-gate-grid{grid-template-columns:1fr;}.sc-sb-replay{grid-template-columns:1fr;gap:10px;}.sc-sb-replay .sc-sb-arr{transform:rotate(90deg);}.sc-sb-iter-strip{grid-template-columns:1fr;gap:10px;}.sc-sb-iter-strip .sc-sb-arr{transform:rotate(90deg);}}',
@@ -263,10 +255,6 @@
             '</div>' +
           '</div>' +
           '<div class="sc-align-meter">' + esc(ui('realPct')) + ' ' + r + '% · ' + esc(ui('simPct')) + ' ' + (100 - r) + '%</div>' +
-        '</div>' +
-        '<div class="sc-align-foot">' +
-          '<p class="sc-align-caption">' + esc(t(cur.caption)) + '</p>' +
-          '<span class="sc-align-hint">' + esc(ui('dragHint')) + '</span>' +
         '</div>' +
       '</div>';
 
@@ -514,7 +502,6 @@
           '<div>' +
             '<span class="sc-tone-badge sc-soft-' + esc(step.tone) + '">' + esc(t(step.badge)) + '</span>' +
             '<h3 class="sc-sb-title">' + esc(t(step.title)) + '</h3>' +
-            '<p class="sc-sb-desc">' + esc(t(step.desc)) + '</p>' +
           '</div>' +
         '</div>' +
         renderStoryVisuals(step) +
@@ -702,18 +689,6 @@
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
-
-    var callout = root.querySelector('#sc-vid-callout');
-    if (callout) {
-      callout.className = 'sc-vid-callout sc-tone-' + tone;
-      callout.innerHTML =
-        '<div class="sc-vid-callout-top">' +
-          '<span class="sc-tone-badge sc-badge-' + esc(tone) + '">0' + (state.videoChapterIdx + 1) + ' · ' + fmtSec(cur.start) + ' – ' + fmtSec(cur.end) + '</span>' +
-          (cur.tag ? '<span class="sc-tone-badge sc-soft-' + esc(tone) + '">' + esc(ui('vidClipSpeed')) + ' ' + esc(cur.tag) + '</span>' : '') +
-          '<h4 class="sc-vid-callout-title">' + esc(t(cur.title)) + '</h4>' +
-        '</div>' +
-        '<p class="sc-vid-callout-cap">' + esc(t(cur.caption)) + '</p>';
-    }
   }
 
   function renderExecutionVideo() {
@@ -763,7 +738,6 @@
           '</video>' +
         '</div>' +
         '<div class="sc-vid-chapters" role="group" aria-label="Workflow chapters">' + chHtml + '</div>' +
-        '<div class="sc-vid-callout" id="sc-vid-callout"></div>' +
       '</div>';
 
     var vid = root.querySelector('#sc-exec-video');
