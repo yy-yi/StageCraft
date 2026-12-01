@@ -234,22 +234,6 @@ button {
   text-align: center;
 }
 
-.hero-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.78rem;
-  font-weight: 650;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--primary);
-  background: var(--primary-soft);
-  border: 1px solid rgba(29, 78, 216, 0.18);
-  padding: 5px 14px;
-  border-radius: var(--radius-pill);
-  margin-bottom: 18px;
-}
-
 .hero-title {
   margin: 0 auto 16px;
   max-width: 960px;

@@ -1718,7 +1718,7 @@ window.STAGECRAFT_DATA = {
     "duration": 48.0,
     "resolution": "1280x720",
     "fps": 30,
-    "sizeMB": 6.73,
+    "sizeMB": 6.11,
     "title": {
       "en": "End-to-End Execution Workflow",
       "zh": "端到端执行工作流实录"
@@ -1778,14 +1778,14 @@ window.STAGECRAFT_DATA = {
         "start": 36,
         "end": 48,
         "tone": "teal",
-        "tag": "3x-8x",
+        "tag": "1.7×–2.5×",
         "title": {
           "en": "End-to-End Solved Rollouts",
-          "zh": "端到端成功任务集锦"
+          "zh": "端到端成功任务回放"
         },
         "caption": {
-          "en": "Full solved real-robot rollouts across rigid, articulated, and deformable tasks: play_stacking_toy, fold_clothes, classify_objects, and sort_nesting_dolls_by_size (all 100/100).",
-          "zh": "覆盖刚体、多步骤与柔性物体的完整成功回放：play_stacking_toy、fold_clothes、classify_objects 与 sort_nesting_dolls_by_size（均获 100/100）。"
+          "en": "Fluid, uninterrupted real-robot rollouts through 100/100 completion on deformable garment folding (fold_clothes, 1.7×) and multi-object bimanual sorting (classify_objects, 2.5×).",
+          "zh": "流畅完整的真机端到端满分回放：双臂柔性衣物折叠（fold_clothes，1.7×）与多物体双臂分类入盒（classify_objects，2.5×），均以 100/100 完整收官。"
         }
       }
     ]
