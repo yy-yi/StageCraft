@@ -555,15 +555,20 @@ button {
 }
 
 .demo-shell,
-.panel-card,
-.video-shell {
+.panel-card {
   padding: 24px;
 }
 
 .video-shell {
   position: relative;
-  box-shadow: var(--shadow-md);
-  border-top: 3px solid var(--primary);
+  padding: 20px;
+  border-radius: 20px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background:
+    radial-gradient(ellipse 64% 48% at 14% 0%, rgba(29, 78, 216, 0.065), transparent 62%),
+    radial-gradient(ellipse 58% 48% at 88% 100%, rgba(15, 118, 110, 0.06), transparent 62%),
+    linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  box-shadow: 0 22px 54px -20px rgba(15, 23, 42, 0.14), 0 4px 14px -4px rgba(15, 23, 42, 0.05);
 }
 
 /* ==========================================================================
@@ -1021,9 +1026,12 @@ button {
   }
   .demo-shell,
   .panel-card,
-  .method-shell,
-  .video-shell {
+  .method-shell {
     padding: 16px;
+  }
+  .video-shell {
+    padding: 14px;
+    border-radius: 16px;
   }
   .section-header {
     gap: 12px;

@@ -8,7 +8,6 @@
     alignPos: 50,
     alignSwept: false,
     archStageIdx: 0,
-    archUserPaused: false,
     videoChapterIdx: 0,
     videoRate: 1
   };
@@ -19,7 +18,6 @@
       realPct: 'Real',
       simPct: 'Sim',
       archReplay: 'Replay from start',
-      archToggle: 'Pause or resume animation',
       vidSpeed: 'Playback speed:',
       vidJumpHint: 'Click any chapter to jump'
     },
@@ -28,7 +26,6 @@
       realPct: '真实',
       simPct: '仿真',
       archReplay: '从头重播',
-      archToggle: '暂停或继续播放',
       vidSpeed: '播放倍速：',
       vidJumpHint: '点击章节跳转播放'
     }
@@ -84,16 +81,12 @@
       '.sc-soft-crimson{background:var(--crimson-soft,#fef2f2);color:var(--crimson,#dc2626);}.sc-soft-amber{background:var(--amber-soft,#fffbeb);color:var(--amber,#d97706);}',
       '.sc-soft-emerald{background:var(--emerald-soft,#f0fdfa);color:var(--emerald,#0f766e);}.sc-soft-teal{background:#f0fdfa;color:#0d9488;}.sc-soft-cobalt{background:var(--primary-soft,#eff6ff);color:var(--primary,#1d4ed8);}',
       '.sc-anim-wrap{display:flex;flex-direction:column;gap:12px;}',
-      '.sc-anim-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#0b1120;box-shadow:0 18px 44px -14px rgba(15,23,42,.26),0 0 0 1px rgba(15,23,42,.08);cursor:pointer;user-select:none;}',
-      '.sc-anim-frame:focus-visible{outline:none;box-shadow:0 0 0 3px var(--primary-ring,rgba(29,78,216,.28)),0 18px 44px -14px rgba(15,23,42,.26);}',
-      '.sc-anim-video{width:100%;height:100%;display:block;object-fit:contain;background:#0b1120;}',
+      '.sc-anim-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#0b1120;box-shadow:0 18px 44px -14px rgba(15,23,42,.26),0 0 0 1px rgba(15,23,42,.08);user-select:none;}',
+      '.sc-anim-video{width:100%;height:100%;display:block;object-fit:contain;background:#0b1120;pointer-events:none;}',
       '.sc-anim-progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.12);z-index:3;pointer-events:none;}',
       '.sc-anim-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#3b82f6,#10b981);transition:width .16s linear;}',
-      '.sc-anim-pause-veil{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(11,17,32,.26);opacity:0;pointer-events:none;transition:opacity .18s ease;z-index:2;}',
-      '.sc-anim-frame.is-paused .sc-anim-pause-veil{opacity:1;}',
-      '.sc-anim-play-orb{width:58px;height:58px;border-radius:999px;background:rgba(15,23,42,.82);color:#ffffff;border:1.5px solid rgba(255,255,255,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(0,0,0,.35);}',
       '.sc-anim-replay{position:absolute;top:12px;right:12px;z-index:4;width:34px;height:34px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(15,23,42,.66);color:#f8fafc;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:opacity .18s ease,background .15s ease,transform .15s ease;}',
-      '.sc-anim-frame:hover .sc-anim-replay,.sc-anim-frame.is-paused .sc-anim-replay,.sc-anim-replay:focus-visible{opacity:1;}',
+      '.sc-anim-frame:hover .sc-anim-replay,.sc-anim-replay:focus-visible{opacity:1;}',
       '.sc-anim-replay:hover{background:rgba(29,78,216,.9);transform:scale(1.05);}',
       '.sc-anim-stages{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;}',
       '.sc-anim-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border,#e2e8f0);background:var(--bg-subtle,#f8fafc);color:var(--ink-soft,#64748b);font-size:.76rem;font-weight:640;padding:5px 11px;border-radius:999px;cursor:pointer;transition:all .16s ease;}',
@@ -101,17 +94,28 @@
       '.sc-anim-pill.is-active{background:var(--step-soft,#eff6ff);color:var(--step-accent,#1d4ed8);border-color:var(--step-accent,#1d4ed8);font-weight:720;box-shadow:var(--shadow-xs);}',
       '.sc-anim-pill-dot{width:6px;height:6px;border-radius:999px;background:currentColor;opacity:.55;}',
       '.sc-anim-pill.is-active .sc-anim-pill-dot{opacity:1;}',
-      '.sc-vid-wrap{display:flex;flex-direction:column;gap:14px;}',
-      '.sc-vid-frame{position:relative;width:100%;aspect-ratio:16/9;background:#0f172a;border-radius:var(--radius-md,12px);overflow:hidden;border:1px solid var(--border,#e2e8f0);box-shadow:var(--shadow-sm);}',
-      '.sc-vid-el{width:100%;height:100%;display:block;object-fit:contain;background:#0f172a;}',
-      '.sc-vid-chapters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}',
-      '.sc-vid-ch{text-align:left;background:var(--bg-surface,#fff);border:1.5px solid var(--border,#e2e8f0);border-top:3px solid var(--step-accent,var(--primary));border-radius:10px;padding:10px 12px;cursor:pointer;transition:all .16s ease;display:flex;flex-direction:column;gap:5px;}',
-      '.sc-vid-ch:hover{border-color:var(--border-strong,#cbd5e1);border-top-color:var(--step-accent,var(--primary));background:var(--bg-subtle,#f8fafc);}',
-      '.sc-vid-ch.is-active{background:var(--step-soft,var(--primary-soft));border-color:var(--step-accent,var(--primary));box-shadow:var(--shadow-xs);}',
-      '.sc-vid-ch-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-family:var(--font-mono,monospace);font-size:.72rem;color:var(--ink-soft,#64748b);}',
-      '.sc-vid-ch-title{font-size:.83rem;font-weight:720;color:var(--ink,#0f172a);line-height:1.32;}',
+      '.sc-vid-wrap{display:flex;flex-direction:column;gap:16px;}',
+      '.sc-cine-screen{position:relative;width:100%;aspect-ratio:16/9;background:#090e1a;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px -18px rgba(15,23,42,.34),0 0 0 1px rgba(15,23,42,.12);}',
+      '.sc-cine-screen::after{content:"";position:absolute;inset:0;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:none;z-index:2;}',
+      '.sc-vid-el{width:100%;height:100%;display:block;object-fit:contain;background:#090e1a;}',
+      '.sc-cine-dock{display:flex;flex-direction:column;gap:12px;}',
+      '.sc-cine-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:12px;background:rgba(248,250,252,.86);border:1px solid var(--border,#e2e8f0);backdrop-filter:blur(8px);}',
+      '.sc-cine-now{display:inline-flex;align-items:center;gap:10px;min-width:0;flex-wrap:wrap;}',
+      '.sc-cine-time{font-family:var(--font-mono,monospace);font-size:.76rem;font-weight:680;color:var(--ink-soft,#64748b);font-variant-numeric:tabular-nums;}',
+      '.sc-cine-speed{display:inline-flex;align-items:center;gap:3px;background:#ffffff;border:1px solid var(--border,#e2e8f0);border-radius:999px;padding:3px;}',
+      '.sc-cine-rate{border:none;background:transparent;color:var(--ink-muted,#475569);font-family:var(--font-mono,monospace);font-size:.74rem;font-weight:700;padding:4px 10px;border-radius:999px;cursor:pointer;transition:all .15s ease;}',
+      '.sc-cine-rate:hover{color:var(--ink,#0f172a);}',
+      '.sc-cine-rate.is-active{background:var(--ink,#0f172a);color:#ffffff;}',
+      '.sc-vid-chapters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;}',
+      '.sc-vid-ch{position:relative;overflow:hidden;text-align:left;background:rgba(255,255,255,.92);border:1px solid var(--border,#e2e8f0);border-radius:13px;padding:12px 13px 15px;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease;display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 8px rgba(15,23,42,.04);}',
+      '.sc-vid-ch:hover{transform:translateY(-2px);border-color:var(--border-strong,#cbd5e1);background:#ffffff;box-shadow:0 10px 24px -10px rgba(15,23,42,.14);}',
+      '.sc-vid-ch.is-active{background:linear-gradient(180deg,#ffffff 0%,var(--step-soft,#eff6ff) 100%);border-color:var(--step-accent,#1d4ed8);box-shadow:0 10px 26px -12px rgba(29,78,216,.24);}',
+      '.sc-vid-ch-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-family:var(--font-mono,monospace);font-size:.71rem;font-weight:660;color:var(--ink-soft,#64748b);}',
+      '.sc-vid-ch-title{font-size:.83rem;font-weight:740;color:var(--ink,#0f172a);line-height:1.34;letter-spacing:-.01em;}',
+      '.sc-cine-ch-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(15,23,42,.06);overflow:hidden;}',
+      '.sc-cine-ch-fill{height:100%;width:0%;background:var(--step-accent,#1d4ed8);transition:width .18s linear;}',
       '@media(max-width:980px){.sc-vid-chapters{grid-template-columns:repeat(2,minmax(0,1fr));}}',
-      '@media(max-width:600px){.sc-vid-chapters{grid-template-columns:1fr;}.sc-anim-pill{font-size:.72rem;padding:4px 9px;}.sc-anim-frame{border-radius:12px;}}'
+      '@media(max-width:600px){.sc-vid-chapters{grid-template-columns:1fr;}.sc-anim-pill{font-size:.72rem;padding:4px 9px;}.sc-anim-frame,.sc-cine-screen,.sc-cine-screen::after{border-radius:12px;}}'
     ].join('');
     var el = document.createElement('style');
     el.id = 'sc-demos-style';
@@ -263,8 +267,6 @@
       replayBtn.setAttribute('aria-label', ui('archReplay'));
       replayBtn.setAttribute('title', ui('archReplay'));
     }
-    var frame = root.querySelector('[data-arch-frame]');
-    if (frame) frame.setAttribute('aria-label', ui('archToggle'));
     root.querySelectorAll('[data-arch-stage]').forEach(function (btn) {
       var idx = Number(btn.getAttribute('data-arch-stage')) || 0;
       var st = ARCH_STAGES[idx];
@@ -341,13 +343,10 @@
 
     root.innerHTML =
       '<div class="sc-anim-wrap">' +
-        '<div class="sc-anim-frame" data-arch-frame tabindex="0" role="button" aria-label="' + esc(ui('archToggle')) + '">' +
+        '<div class="sc-anim-frame" data-arch-frame>' +
           '<video id="sc-arch-video" class="sc-anim-video" autoplay loop muted playsinline preload="auto" poster="' + esc(ARCH_VIDEO_POSTER) + '">' +
             '<source src="' + esc(ARCH_VIDEO_SRC) + '" type="video/mp4" />' +
           '</video>' +
-          '<div class="sc-anim-pause-veil" aria-hidden="true">' +
-            '<div class="sc-anim-play-orb"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg></div>' +
-          '</div>' +
           '<button type="button" class="sc-anim-replay" data-arch-replay aria-label="' + esc(ui('archReplay')) + '" title="' + esc(ui('archReplay')) + '">' +
             '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>' +
           '</button>' +
@@ -356,28 +355,38 @@
         '<div class="sc-anim-stages" role="group" aria-label="Architecture animation stages">' + pillsHtml + '</div>' +
       '</div>';
 
-    var frame = root.querySelector('[data-arch-frame]');
     var vid = root.querySelector('#sc-arch-video');
     var fill = root.querySelector('#sc-arch-progress-fill');
     var replayBtn = root.querySelector('[data-arch-replay]');
 
-    var syncPlayState = function () {
-      if (frame && vid) frame.classList.toggle('is-paused', !!vid.paused);
-    };
-
     if (vid) {
       vid.muted = true;
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduce) {
-        vid.pause();
-        state.archUserPaused = true;
-        syncPlayState();
-      } else {
+      if (!reduce) {
         var pr = vid.play && vid.play();
-        if (pr && typeof pr.then === 'function') pr.then(syncPlayState).catch(syncPlayState);
+        if (pr && typeof pr.catch === 'function') pr.catch(function () {});
+        vid.addEventListener('ended', function () {
+          try { vid.currentTime = 0; } catch (e) {}
+          var rp = vid.play && vid.play();
+          if (rp && typeof rp.catch === 'function') rp.catch(function () {});
+        });
+        if (!state.archVisBound) {
+          state.archVisBound = true;
+          document.addEventListener('visibilitychange', function () {
+            if (document.hidden) return;
+            var fig = document.getElementById('method-figures-panel');
+            if (fig && !fig.hidden) return;
+            var vNow = document.getElementById('sc-arch-video');
+            if (vNow && vNow.paused) {
+              vNow.muted = true;
+              var vp = vNow.play && vNow.play();
+              if (vp && typeof vp.catch === 'function') vp.catch(function () {});
+            }
+          });
+        }
+      } else {
+        vid.pause();
       }
-      vid.addEventListener('play', syncPlayState);
-      vid.addEventListener('pause', syncPlayState);
       vid.addEventListener('timeupdate', function () {
         if (archBlob.pendingSeek !== null) return;
         var ct = vid.currentTime || 0;
@@ -394,34 +403,8 @@
       });
     }
 
-    var togglePlay = function () {
-      if (!vid) return;
-      if (vid.paused) {
-        state.archUserPaused = false;
-        vid.muted = true;
-        var p = vid.play && vid.play();
-        if (p && typeof p.catch === 'function') p.catch(function () {});
-      } else {
-        state.archUserPaused = true;
-        vid.pause();
-      }
-      syncPlayState();
-    };
-
-    if (frame) {
-      frame.addEventListener('click', function (e) {
-        if (e.target.closest('[data-arch-replay]')) return;
-        togglePlay();
-      });
-      frame.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); togglePlay(); }
-      });
-    }
-
     if (replayBtn) {
-      replayBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        state.archUserPaused = false;
+      replayBtn.addEventListener('click', function () {
         state.archStageIdx = 0;
         if (fill) fill.style.width = '0%';
         updateArchStageUI(root);
@@ -434,7 +417,6 @@
         var idx = Number(btn.getAttribute('data-arch-stage')) || 0;
         var st = ARCH_STAGES[idx];
         if (!st) return;
-        state.archUserPaused = false;
         state.archStageIdx = idx;
         if (fill) fill.style.width = Math.min(100, (st.start / ARCH_DURATION) * 100).toFixed(1) + '%';
         updateArchStageUI(root);
@@ -452,17 +434,28 @@
     return m + ':' + (r < 10 ? '0' : '') + r;
   }
 
-  function updateVideoChapterUI(root, ev) {
+  function cleanArrow(str) {
+    return String(str || '').replace(/\s*->\s*/g, ' → ');
+  }
+
+  function updateVideoChapterUI(root, ev, currentSec) {
     if (!root || !ev || !Array.isArray(ev.chapters) || !ev.chapters.length) return;
     var chapters = ev.chapters;
     if (state.videoChapterIdx >= chapters.length) state.videoChapterIdx = 0;
     var cur = chapters[state.videoChapterIdx];
     var tone = cur.tone || 'cobalt';
+    var durTotal = Number(ev.duration) || 48;
+    var ct = typeof currentSec === 'number' ? currentSec : (Number(cur.start) || 0);
 
-    var spdLbl = root.querySelector('[data-vid-speed-lbl]');
-    if (spdLbl) spdLbl.textContent = ui('vidSpeed');
-    var hintEl = root.querySelector('[data-vid-hint]');
-    if (hintEl) hintEl.textContent = ui('vidJumpHint');
+    var nowBadge = root.querySelector('[data-cine-badge]');
+    if (nowBadge) {
+      nowBadge.className = 'sc-tone-badge sc-soft-' + tone;
+      nowBadge.textContent = '0' + (state.videoChapterIdx + 1) + ' · ' + cleanArrow(t(cur.title));
+    }
+    var timeEl = root.querySelector('[data-cine-time]');
+    if (timeEl) {
+      timeEl.textContent = fmtSec(ct) + ' / ' + fmtSec(durTotal);
+    }
 
     root.querySelectorAll('[data-vid-ch]').forEach(function (btn) {
       var idx = Number(btn.getAttribute('data-vid-ch')) || 0;
@@ -471,7 +464,16 @@
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
       var titleEl = btn.querySelector('.sc-vid-ch-title');
-      if (titleEl && ch) titleEl.textContent = t(ch.title);
+      if (titleEl && ch) titleEl.textContent = cleanArrow(t(ch.title));
+      var fillEl = btn.querySelector('.sc-cine-ch-fill');
+      if (fillEl && ch) {
+        var st = Number(ch.start) || 0;
+        var en = Number(ch.end) || durTotal;
+        var pct = 0;
+        if (idx < state.videoChapterIdx) pct = 100;
+        else if (active && en > st) pct = Math.max(0, Math.min(100, ((ct - st) / (en - st)) * 100));
+        fillEl.style.width = pct.toFixed(1) + '%';
+      }
     });
 
     root.querySelectorAll('[data-vid-rate]').forEach(function (btn) {
@@ -489,15 +491,16 @@
     var ev = d.executionVideo;
     var chapters = ev.chapters || [];
 
-    if (root.querySelector('#sc-exec-video')) {
-      updateVideoChapterUI(root, ev);
+    var existingVid = root.querySelector('#sc-exec-video');
+    if (existingVid) {
+      updateVideoChapterUI(root, ev, existingVid.currentTime || 0);
       return;
     }
 
     var rates = [1, 1.5, 2];
     var rateHtml = rates.map(function (r) {
       var active = Math.abs(r - state.videoRate) < 0.01;
-      return '<button type="button" class="sc-pill' + (active ? ' is-active' : '') + '" data-vid-rate="' + r + '" aria-pressed="' + (active ? 'true' : 'false') + '">' + r + '×</button>';
+      return '<button type="button" class="sc-cine-rate' + (active ? ' is-active' : '') + '" data-vid-rate="' + r + '" aria-pressed="' + (active ? 'true' : 'false') + '">' + r + '×</button>';
     }).join('');
 
     var chHtml = chapters.map(function (ch, idx) {
@@ -509,26 +512,29 @@
             '<span>0' + (idx + 1) + ' · ' + fmtSec(ch.start) + '</span>' +
             (ch.tag ? '<span class="sc-tone-badge sc-soft-' + esc(tone) + '">' + esc(ch.tag) + '</span>' : '') +
           '</div>' +
-          '<div class="sc-vid-ch-title">' + esc(t(ch.title)) + '</div>' +
+          '<div class="sc-vid-ch-title">' + esc(cleanArrow(t(ch.title))) + '</div>' +
+          '<div class="sc-cine-ch-bar" aria-hidden="true"><div class="sc-cine-ch-fill"></div></div>' +
         '</button>'
       );
     }).join('');
 
     root.innerHTML =
       '<div class="sc-vid-wrap">' +
-        '<div class="sc-toolbar" style="margin-bottom:0;">' +
-          '<span style="font-size:.82rem;color:var(--ink-soft,#64748b);font-family:var(--font-mono,monospace);" data-vid-hint>' + esc(ui('vidJumpHint')) + '</span>' +
-          '<div style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
-            '<span style="font-size:.8rem;color:var(--ink-muted,#475569);font-weight:620;" data-vid-speed-lbl>' + esc(ui('vidSpeed')) + '</span>' +
-            '<div class="sc-pill-group" role="group" aria-label="Playback speed">' + rateHtml + '</div>' +
-          '</div>' +
-        '</div>' +
-        '<div class="sc-vid-frame">' +
+        '<div class="sc-cine-screen">' +
           '<video id="sc-exec-video" class="sc-vid-el" controls playsinline preload="metadata" poster="' + esc(ev.poster) + '">' +
             '<source src="' + esc(ev.src) + '" type="video/mp4" />' +
           '</video>' +
         '</div>' +
-        '<div class="sc-vid-chapters" role="group" aria-label="Workflow chapters">' + chHtml + '</div>' +
+        '<div class="sc-cine-dock">' +
+          '<div class="sc-cine-meta">' +
+            '<div class="sc-cine-now">' +
+              '<span class="sc-tone-badge sc-soft-cobalt" data-cine-badge></span>' +
+              '<span class="sc-cine-time" data-cine-time>0:00 / ' + fmtSec(ev.duration || 48) + '</span>' +
+            '</div>' +
+            '<div class="sc-cine-speed" role="group" aria-label="Playback speed">' + rateHtml + '</div>' +
+          '</div>' +
+          '<div class="sc-vid-chapters" role="group" aria-label="Workflow chapters">' + chHtml + '</div>' +
+        '</div>' +
       '</div>';
 
     var vid = root.querySelector('#sc-exec-video');
@@ -606,10 +612,8 @@
         for (var i = 0; i < chapters.length; i++) {
           if (ct >= (chapters[i].start || 0) - 0.05) found = i;
         }
-        if (found !== state.videoChapterIdx) {
-          state.videoChapterIdx = found;
-          updateVideoChapterUI(root, ev);
-        }
+        state.videoChapterIdx = found;
+        updateVideoChapterUI(root, ev, ct);
       });
     }
 
@@ -627,7 +631,7 @@
             ensureSeekableBlob(vid, target, true);
           }
         }
-        updateVideoChapterUI(root, ev);
+        updateVideoChapterUI(root, ev, target);
       });
     });
 
@@ -636,11 +640,11 @@
         var r = Number(btn.getAttribute('data-vid-rate')) || 1;
         state.videoRate = r;
         if (vid) vid.playbackRate = r;
-        updateVideoChapterUI(root, ev);
+        updateVideoChapterUI(root, ev, vid ? (vid.currentTime || 0) : 0);
       });
     });
 
-    updateVideoChapterUI(root, ev);
+    updateVideoChapterUI(root, ev, 0);
   }
 
   function renderAll() {
@@ -663,7 +667,7 @@
     if (!vid || !e || !e.detail) return;
     if (e.detail.mode === 'figures') {
       vid.pause();
-    } else if (e.detail.mode === 'interactive' && !state.archUserPaused) {
+    } else if (e.detail.mode === 'interactive') {
       vid.muted = true;
       var p = vid.play && vid.play();
       if (p && typeof p.catch === 'function') p.catch(function () {});
