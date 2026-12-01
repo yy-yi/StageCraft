@@ -55,7 +55,9 @@ window.STAGECRAFT_DATA = {
     },
     "teaser": "assets/stagecraft-teaser.png",
     "runtimeFigure": "assets/robodojo-runtime.png",
-    "bibtex": "@article{yi2026stagecraft,\n  title   = {Rehearse Before You Act: Closed-Loop Scene Reconstruction for Robotic Manipulation},\n  author  = {Yi, Yang and Yang, Heqing and Xu, Haojun and Chen, Fengjiao and Huang, Linjiang and Liu, Si},\n  journal = {Colab Technical Report, Beihang University},\n  year    = {2026},\n  month   = {November}\n}"
+    "bibtex": "@article{yi2026stagecraft,\n  title   = {Rehearse Before You Act: Closed-Loop Scene Reconstruction for Robotic Manipulation},\n  author  = {Yi, Yang and Yang, Heqing and Xu, Haojun and Chen, Fengjiao and Huang, Linjiang and Liu, Si},\n  journal = {Colab Technical Report, Beihang University},\n  year    = {2026},\n  month   = {November}\n}",
+    "github": "https://github.com/yy-yi/StageCraft",
+    "projectUrl": "https://colalab.net/projects/stagecraft/"
   },
   "kpis": [
     {
