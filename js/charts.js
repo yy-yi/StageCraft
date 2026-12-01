@@ -104,7 +104,7 @@
       '.sc-legend-items{display:flex;flex-wrap:wrap;align-items:center;gap:14px;}',
       '.sc-legend-item{display:inline-flex;align-items:center;gap:6px;color:var(--ink-muted,#475569);font-weight:580;}',
       '.sc-bonus-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:var(--emerald-soft,#f0fdfa);color:var(--emerald,#0f766e);border:1px solid rgba(15,118,110,.22);font-size:.78rem;font-weight:660;}',
-      '.sc-bar-anim{transform-origin:left center;animation:scBarGrow .45s cubic-bezier(.22,1,.36,1) both;}',
+      '.sc-bar-anim{transform-box:fill-box;transform-origin:left center;animation:scBarGrow .45s cubic-bezier(.22,1,.36,1) both;}',
       '@keyframes scBarGrow{from{transform:scaleX(.08);opacity:.5;}to{transform:scaleX(1);opacity:1;}}',
       '.sc-table-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border,#e2e8f0);border-radius:var(--radius-md,12px);}',
       '.sc-table{width:100%;border-collapse:collapse;font-size:.86rem;font-variant-numeric:tabular-nums;background:var(--bg-surface,#fff);min-width:640px;}',
@@ -283,6 +283,17 @@
     }
   }
 
+  function roundedRightRect(x, y, w, h, r) {
+    var cw = Math.max(0, w);
+    var cr = Math.min(r, cw / 2, h / 2);
+    return 'M' + x + ' ' + y +
+      ' H' + (x + cw - cr) +
+      ' Q' + (x + cw) + ' ' + y + ' ' + (x + cw) + ' ' + (y + cr) +
+      ' V' + (y + h - cr) +
+      ' Q' + (x + cw) + ' ' + (y + h) + ' ' + (x + cw - cr) + ' ' + (y + h) +
+      ' H' + x + ' Z';
+  }
+
   function renderMoveEfficiency() {
     var root = document.getElementById('chart-move-efficiency');
     var d = window.STAGECRAFT_DATA;
@@ -298,49 +309,53 @@
       var maxV = 180;
       var rowH = 74;
       var H = padT + items.length * rowH + padB;
-      var xW = function (v) { return Math.max(4, (v / maxV) * plotW); };
+      var xScale = function (v) { return Math.max(0, (v / maxV) * plotW); };
 
-      var grid = [0, 40, 80, 120, 160].map(function (v) {
-        var x = padL + xW(v);
-        return '<line x1="' + x + '" y1="' + padT + '" x2="' + x + '" y2="' + (H - padB) + '" stroke="' + (v === 0 ? '#cbd5e1' : '#e2e8f0') + '" stroke-dasharray="' + (v === 0 ? '' : '4 4') + '"/>' +
+      var grid = [40, 80, 120, 160].map(function (v) {
+        var x = padL + xScale(v);
+        return '<line x1="' + x + '" y1="' + padT + '" x2="' + x + '" y2="' + (H - padB) + '" stroke="#e2e8f0" stroke-dasharray="4 4"/>' +
           '<text x="' + x + '" y="' + (H - 12) + '" text-anchor="middle" font-size="11" fill="#64748b">' + v + '</text>';
       }).join('');
+      var zeroAxis = '<line data-zero-axis x1="' + padL + '" y1="' + padT + '" x2="' + padL + '" y2="' + (H - padB) + '" stroke="#94a3b8" stroke-width="1.4"/>' +
+        '<text x="' + padL + '" y="' + (H - 12) + '" text-anchor="middle" font-size="11" fill="#64748b">0</text>';
 
       var bars = items.map(function (it, i) {
         var y0 = padT + i * rowH + 10;
-        var wSc = xW(it.scMove), wBase = xW(it.baseMove);
+        var wSc = xScale(it.scMove), wBase = xScale(it.baseMove);
         var pillX = padL + Math.max(wSc, wBase) + 46;
         var safePillX = Math.min(W - 76, pillX);
         return (
           '<g>' +
             '<text x="' + (padL - 12) + '" y="' + (y0 + 14) + '" text-anchor="end" font-size="12.5" font-weight="720" fill="#0f172a">' + esc(t(it.baselineName)) + '</text>' +
             '<text x="' + (padL - 12) + '" y="' + (y0 + 31) + '" text-anchor="end" font-size="10.5" fill="#64748b">' + esc(t(it.scope)) + '</text>' +
-            '<rect class="sc-bar-anim" x="' + padL + '" y="' + y0 + '" width="' + wSc + '" height="18" rx="5" fill="#1d4ed8"/>' +
+            '<path class="sc-bar-anim" data-bar-x="' + padL + '" d="' + roundedRightRect(padL, y0, wSc, 18, 5) + '" fill="#1d4ed8"/>' +
             '<text x="' + (padL + wSc + 7) + '" y="' + (y0 + 13) + '" font-size="11.5" font-weight="760" fill="#1d4ed8">' + it.scMove.toFixed(1) + '</text>' +
-            '<rect class="sc-bar-anim" x="' + padL + '" y="' + (y0 + 23) + '" width="' + wBase + '" height="18" rx="5" fill="#cbd5e1"/>' +
+            '<path class="sc-bar-anim" data-bar-x="' + padL + '" d="' + roundedRightRect(padL, y0 + 23, wBase, 18, 5) + '" fill="#cbd5e1"/>' +
             '<text x="' + (padL + wBase + 7) + '" y="' + (y0 + 36) + '" font-size="11.5" font-weight="650" fill="#475569">' + it.baseMove.toFixed(1) + '</text>' +
             '<rect x="' + safePillX + '" y="' + (y0 + 8) + '" width="64" height="22" rx="11" fill="#f0fdfa" stroke="#99f6e4"/>' +
             '<text x="' + (safePillX + 32) + '" y="' + (y0 + 22.5) + '" text-anchor="middle" font-size="11" font-weight="780" fill="#0f766e">-' + it.moveReductionPct.toFixed(1) + '%</text>' +
           '</g>'
         );
       }).join('');
-      svgHtml = '<svg class="sc-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(ui('moveTitle')) + '">' + grid + bars + '</svg>';
+      svgHtml = '<svg class="sc-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(ui('moveTitle')) + '">' + grid + bars + zeroAxis + '</svg>';
     } else {
       var rows = d.table3.overall || [];
       var maxO = 170;
       var rowHO = 54;
       var HO = padT + rows.length * rowHO + padB;
-      var xWO = function (v) { return Math.max(4, (v / maxO) * plotW); };
+      var xScaleO = function (v) { return Math.max(0, (v / maxO) * plotW); };
 
-      var gridO = [0, 40, 80, 120, 160].map(function (v) {
-        var x = padL + xWO(v);
-        return '<line x1="' + x + '" y1="' + padT + '" x2="' + x + '" y2="' + (HO - padB) + '" stroke="' + (v === 0 ? '#cbd5e1' : '#e2e8f0') + '" stroke-dasharray="' + (v === 0 ? '' : '4 4') + '"/>' +
+      var gridO = [40, 80, 120, 160].map(function (v) {
+        var x = padL + xScaleO(v);
+        return '<line x1="' + x + '" y1="' + padT + '" x2="' + x + '" y2="' + (HO - padB) + '" stroke="#e2e8f0" stroke-dasharray="4 4"/>' +
           '<text x="' + x + '" y="' + (HO - 12) + '" text-anchor="middle" font-size="11" fill="#64748b">' + v + '</text>';
       }).join('');
+      var zeroAxisO = '<line data-zero-axis x1="' + padL + '" y1="' + padT + '" x2="' + padL + '" y2="' + (HO - padB) + '" stroke="#94a3b8" stroke-width="1.4"/>' +
+        '<text x="' + padL + '" y="' + (HO - 12) + '" text-anchor="middle" font-size="11" fill="#64748b">0</text>';
 
       var barsO = rows.map(function (r, i) {
         var y0 = padT + i * rowHO + 7;
-        var wSol = xWO(r.solvedMove), wAll = xWO(r.allMove);
+        var wSol = xScaleO(r.solvedMove), wAll = xScaleO(r.allMove);
         var cSol = r.isOurs ? '#1d4ed8' : '#64748b';
         var cAll = r.isOurs ? '#93c5fd' : '#cbd5e1';
         var topW = r.isRange ? wAll : wSol;
@@ -352,13 +367,13 @@
           '<g>' +
             '<text x="' + (padL - 12) + '" y="' + (y0 + 15) + '" text-anchor="end" font-size="12" font-weight="' + (r.isOurs ? '780' : '640') + '" fill="' + (r.isOurs ? '#1d4ed8' : '#0f172a') + '">' + esc(t(r.method)) + '</text>' +
             '<text x="' + (padL - 12) + '" y="' + (y0 + 30) + '" text-anchor="end" font-size="10" fill="#64748b">' + esc(t(r.scope)) + '</text>' +
-            '<rect class="sc-bar-anim" x="' + padL + '" y="' + y0 + '" width="' + topW + '" height="14" rx="4" fill="' + topC + '"/>' +
-            '<rect class="sc-bar-anim" x="' + padL + '" y="' + (y0 + 17) + '" width="' + botW + '" height="14" rx="4" fill="' + botC + '"/>' +
+            '<path class="sc-bar-anim" data-bar-x="' + padL + '" d="' + roundedRightRect(padL, y0, topW, 14, 4) + '" fill="' + topC + '"/>' +
+            '<path class="sc-bar-anim" data-bar-x="' + padL + '" d="' + roundedRightRect(padL, y0 + 17, botW, 14, 4) + '" fill="' + botC + '"/>' +
             '<text x="' + labelEnd + '" y="' + (y0 + 19) + '" font-size="11" font-weight="' + (r.isOurs ? '760' : '640') + '" fill="' + (r.isOurs ? '#1d4ed8' : '#334155') + '">' + esc(r.armMove) + '</text>' +
           '</g>'
         );
       }).join('');
-      svgHtml = '<svg class="sc-svg" viewBox="0 0 ' + W + ' ' + HO + '" role="img" aria-label="' + esc(ui('moveTitle')) + '">' + gridO + barsO + '</svg>';
+      svgHtml = '<svg class="sc-svg" viewBox="0 0 ' + W + ' ' + HO + '" role="img" aria-label="' + esc(ui('moveTitle')) + '">' + gridO + barsO + zeroAxisO + '</svg>';
     }
 
     var legendHtml = isPaired
