@@ -7,10 +7,8 @@
     alignSceneIdx: 0,
     alignPos: 50,
     alignSwept: false,
-    archPlaying: false,
-    archTimer: null,
-    sbStep: 0,
-    sbShowAll: false,
+    archStageIdx: 0,
+    archUserPaused: false,
     videoChapterIdx: 0,
     videoRate: 1
   };
@@ -18,43 +16,21 @@
   var UI = {
     en: {
       reset50: 'Reset 50%',
-      dragHint: 'Drag divider or use ← / → keys',
       realPct: 'Real',
       simPct: 'Sim',
-      prev: 'Prev',
-      next: 'Next',
-      clickZoom: 'Click to zoom',
-      sbPlay: 'Play Sequence',
-      sbPause: 'Pause',
-      sbReplay: 'Replay',
-      sbShowAll: 'Show All',
-      sbStepMode: 'Step-by-Step',
-      sbJump2: 'Loop back to Step 02 Sandbox',
-      sbShield: 'Robot Untouched · 0 Physical Moves',
-      sbTokenOk: 'Single-Use Execution Token Unlocked',
+      archReplay: 'Replay from start',
+      archToggle: 'Pause or resume animation',
       vidSpeed: 'Playback speed:',
-      vidJumpHint: 'Click any chapter to jump',
-      vidClipSpeed: 'Clip'
+      vidJumpHint: 'Click any chapter to jump'
     },
     zh: {
       reset50: '复位 50%',
-      dragHint: '左右拖动滑块或按 ← / → 方向键',
       realPct: '真实',
       simPct: '仿真',
-      prev: '上一步',
-      next: '下一步',
-      clickZoom: '点击放大',
-      sbPlay: '按序播放',
-      sbPause: '暂停',
-      sbReplay: '重播',
-      sbShowAll: '全部展开',
-      sbStepMode: '逐步演示',
-      sbJump2: '回到第 02 步仿真沙箱',
-      sbShield: '未触发真机 · 零物理移动损耗',
-      sbTokenOk: '单次执行许可已解锁',
+      archReplay: '从头重播',
+      archToggle: '暂停或继续播放',
       vidSpeed: '播放倍速：',
-      vidJumpHint: '点击章节跳转播放',
-      vidClipSpeed: '原片倍速'
+      vidJumpHint: '点击章节跳转播放'
     }
   };
 
@@ -107,66 +83,24 @@
       '.sc-badge-emerald{background:var(--emerald,#0f766e);color:#fff;}.sc-badge-teal{background:#0d9488;color:#fff;}.sc-badge-cobalt{background:var(--primary,#1d4ed8);color:#fff;}',
       '.sc-soft-crimson{background:var(--crimson-soft,#fef2f2);color:var(--crimson,#dc2626);}.sc-soft-amber{background:var(--amber-soft,#fffbeb);color:var(--amber,#d97706);}',
       '.sc-soft-emerald{background:var(--emerald-soft,#f0fdfa);color:var(--emerald,#0f766e);}.sc-soft-teal{background:#f0fdfa;color:#0d9488;}.sc-soft-cobalt{background:var(--primary-soft,#eff6ff);color:var(--primary,#1d4ed8);}',
-      '.sc-sb-rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;position:relative;margin-bottom:18px;}',
-      '.sc-sb-node{position:relative;display:flex;flex-direction:column;gap:5px;padding:10px 11px;border-radius:12px;border:1.5px solid var(--border,#e2e8f0);background:#ffffff;cursor:pointer;text-align:left;transition:all .2s ease;}',
-      '.sc-sb-node:hover{border-color:var(--border-strong,#cbd5e1);transform:translateY(-1px);box-shadow:var(--shadow-xs);}',
-      '.sc-sb-node.is-done{border-color:rgba(15,118,110,.38);background:#f0fdfa;}',
-      '.sc-sb-node.is-active{border-color:var(--step-accent,#1d4ed8);background:var(--step-soft,#eff6ff);box-shadow:0 0 0 3px rgba(29,78,216,.14),var(--shadow-sm);transform:translateY(-1px);}',
-      '.sc-sb-node.is-upcoming{opacity:.42;border-style:dashed;background:var(--bg-subtle,#f8fafc);}',
-      '.sc-sb-node.is-upcoming:hover{opacity:.78;}',
-      '.sc-sb-node-top{display:flex;align-items:center;justify-content:space-between;gap:6px;}',
-      '.sc-sb-dot{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:999px;font-family:var(--font-mono,monospace);font-size:.72rem;font-weight:800;background:var(--bg-muted,#f1f5f9);color:var(--ink-muted,#475569);flex-shrink:0;}',
-      '.sc-sb-node.is-done .sc-sb-dot{background:var(--emerald,#0f766e);color:#fff;}',
-      '.sc-sb-node.is-active .sc-sb-dot{background:var(--step-accent,#1d4ed8);color:#fff;}',
-      '.sc-sb-star{font-size:.66rem;font-weight:760;padding:2px 7px;border-radius:999px;background:var(--primary-soft,#eff6ff);color:var(--primary,#1d4ed8);white-space:nowrap;}',
-      '.sc-sb-node.sc-tone-amber .sc-sb-star{background:var(--amber-soft,#fffbeb);color:#b45309;}',
-      '.sc-sb-node.sc-tone-emerald .sc-sb-star{background:var(--emerald-soft,#f0fdfa);color:var(--emerald,#0f766e);}',
-      '.sc-sb-node-title{font-size:.8rem;font-weight:740;color:var(--ink,#0f172a);line-height:1.3;}',
-      '.sc-sb-bar{height:3px;width:100%;border-radius:999px;background:var(--border,#e2e8f0);overflow:hidden;margin-bottom:16px;}',
-      '.sc-sb-bar-fill{height:100%;background:linear-gradient(90deg,#1d4ed8,#0f766e);transition:width .35s cubic-bezier(.22,1,.36,1);}',
-      '.sc-sb-stage{background:linear-gradient(180deg,#f8fafc 0%,#ffffff 100%);border:1px solid var(--border,#e2e8f0);border-radius:var(--radius-md,12px);padding:18px 20px;display:flex;flex-direction:column;gap:14px;}',
-      '.sc-sb-stack{display:flex;flex-direction:column;gap:16px;}',
-      '.sc-sb-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;}',
-      '.sc-sb-title{margin:4px 0 0;font-size:1.08rem;font-weight:780;color:var(--ink,#0f172a);letter-spacing:-.015em;}',
-      '@keyframes scStepIn{from{opacity:0;transform:translateY(10px) scale(.985);}to{opacity:1;transform:none;}}',
-      '.sc-sb-item{animation:scStepIn .38s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0ms);}',
-      '.sc-sb-card{background:#ffffff;border:1px solid var(--border,#e2e8f0);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-xs);}',
-      '.sc-sb-card.is-crimson{border-color:rgba(220,38,38,.4);}.sc-sb-card.is-amber{border-color:rgba(217,119,6,.45);}.sc-sb-card.is-emerald{border-color:rgba(15,118,110,.45);}.sc-sb-card.is-cobalt{border-color:rgba(29,78,216,.38);}',
-      '.sc-sb-media{position:relative;aspect-ratio:4/3;background:#0f172a;overflow:hidden;cursor:zoom-in;}',
-      '.sc-sb-media.is-light{background:#ffffff;border-bottom:1px solid var(--border,#e2e8f0);}',
-      '.sc-sb-media.is-light img{object-fit:contain;}',
-      '.sc-sb-media.is-video{cursor:pointer;}',
-      '.sc-sb-media img,.sc-sb-video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s ease;}',
-      '.sc-sb-media:hover img{transform:scale(1.03);}',
-      '.sc-sb-loop-pill{position:absolute;right:8px;bottom:8px;z-index:2;display:inline-flex;align-items:center;gap:5px;font-family:var(--font-mono,monospace);font-size:.66rem;font-weight:760;padding:3px 8px;border-radius:999px;background:rgba(15,23,42,.78);color:#f8fafc;backdrop-filter:blur(6px);letter-spacing:.03em;}',
-      '.sc-sb-live-dot{width:6px;height:6px;border-radius:999px;background:#34d399;display:inline-block;}',
-      '.sc-sb-loop-pill.is-paused .sc-sb-live-dot{background:#94a3b8;}',
-      '.sc-sb-dual{display:grid;grid-template-columns:1fr 1fr;gap:4px;aspect-ratio:4/3;background:#ffffff;padding:8px;border-bottom:1px solid var(--border,#e2e8f0);}',
-      '.sc-sb-dual-slot{position:relative;display:flex;align-items:center;justify-content:center;background:#f8fafc;border:1px solid var(--border,#e2e8f0);border-radius:8px;overflow:hidden;cursor:zoom-in;padding:4px;}',
-      '.sc-sb-dual-slot img{width:100%;height:100%;object-fit:contain;display:block;}',
-      '.sc-sb-dual-lbl{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);font-size:.63rem;font-weight:740;padding:1px 6px;border-radius:999px;background:rgba(15,23,42,.78);color:#fff;white-space:nowrap;}',
-      '.sc-sb-cap{padding:9px 11px;display:flex;flex-direction:column;gap:3px;}',
-      '.sc-sb-cap-title{font-size:.82rem;font-weight:750;color:var(--ink,#0f172a);}',
-      '.sc-sb-cap-sub{font-size:.75rem;color:var(--ink-soft,#64748b);line-height:1.4;}',
-      '.sc-sb-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}',
-      '.sc-sb-build{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr) 24px minmax(0,1fr) 24px minmax(0,1fr);gap:8px;align-items:center;}',
-      '.sc-sb-replay{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr);gap:10px;align-items:center;}',
-      '.sc-sb-arr{width:24px;height:24px;border-radius:999px;background:#fff;border:1px solid var(--border-strong,#cbd5e1);color:var(--primary,#1d4ed8);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;box-shadow:var(--shadow-xs);margin:0 auto;}',
-      '.sc-sb-arr.is-amber{color:#b45309;border-color:#fcd34d;background:#fffbeb;}',
-      '.sc-sb-arr.is-emerald{color:#0f766e;border-color:#5eead4;background:#f0fdfa;}',
-      '.sc-sb-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:10px;border:1px solid var(--border,#e2e8f0);background:#fff;font-size:.82rem;font-weight:660;color:var(--ink,#0f172a);}',
-      '.sc-sb-banner.is-amber{background:#fffbeb;border-color:#fcd34d;color:#92400e;}',
-      '.sc-sb-banner.is-cobalt{background:#eff6ff;border-color:#bfdbfe;color:#1e40af;}',
-      '.sc-sb-gate-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:center;}',
-      '.sc-sb-console{background:linear-gradient(155deg,#0f172a 0%,#1e293b 100%);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;color:#f8fafc;box-shadow:var(--shadow-sm);}',
-      '.sc-sb-led{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;border-radius:9px;background:rgba(16,185,129,.14);border:1px solid rgba(52,211,153,.42);animation:scStepIn .4s ease both;animation-delay:var(--d,0ms);}',
-      '.sc-sb-led-name{font-size:.86rem;font-weight:720;color:#ffffff;}.sc-sb-led-sub{font-size:.74rem;color:#cbd5e1;margin-top:2px;}',
-      '.sc-sb-led-ok{font-family:var(--font-mono,monospace);font-size:.74rem;font-weight:800;padding:3px 9px;border-radius:999px;background:#10b981;color:#022c22;white-space:nowrap;}',
-      '.sc-sb-token{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px;border-radius:9px;background:linear-gradient(90deg,rgba(16,185,129,.25),rgba(29,78,216,.28));border:1px solid rgba(52,211,153,.55);font-size:.82rem;font-weight:750;color:#a7f3d0;animation:scStepIn .42s ease both;animation-delay:420ms;}',
-      '.sc-sb-iter-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.65fr);gap:16px;align-items:stretch;}',
-      '.sc-sb-iter-strip{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr);gap:6px;align-items:center;background:#ffffff;border:1px solid var(--border,#e2e8f0);border-radius:12px;padding:12px;}',
-      '.sc-sb-chips{display:flex;flex-wrap:wrap;gap:7px;}',
-      '.sc-sb-chip{font-size:.75rem;font-weight:680;padding:4px 10px;border-radius:999px;background:#ffffff;border:1px solid var(--border-strong,#cbd5e1);color:var(--ink,#0f172a);font-family:var(--font-mono,monospace);}',
+      '.sc-anim-wrap{display:flex;flex-direction:column;gap:12px;}',
+      '.sc-anim-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#0b1120;box-shadow:0 18px 44px -14px rgba(15,23,42,.26),0 0 0 1px rgba(15,23,42,.08);cursor:pointer;user-select:none;}',
+      '.sc-anim-frame:focus-visible{outline:none;box-shadow:0 0 0 3px var(--primary-ring,rgba(29,78,216,.28)),0 18px 44px -14px rgba(15,23,42,.26);}',
+      '.sc-anim-video{width:100%;height:100%;display:block;object-fit:contain;background:#0b1120;}',
+      '.sc-anim-progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.12);z-index:3;pointer-events:none;}',
+      '.sc-anim-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#3b82f6,#10b981);transition:width .16s linear;}',
+      '.sc-anim-pause-veil{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(11,17,32,.26);opacity:0;pointer-events:none;transition:opacity .18s ease;z-index:2;}',
+      '.sc-anim-frame.is-paused .sc-anim-pause-veil{opacity:1;}',
+      '.sc-anim-play-orb{width:58px;height:58px;border-radius:999px;background:rgba(15,23,42,.82);color:#ffffff;border:1.5px solid rgba(255,255,255,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(0,0,0,.35);}',
+      '.sc-anim-replay{position:absolute;top:12px;right:12px;z-index:4;width:34px;height:34px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(15,23,42,.66);color:#f8fafc;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:opacity .18s ease,background .15s ease,transform .15s ease;}',
+      '.sc-anim-frame:hover .sc-anim-replay,.sc-anim-frame.is-paused .sc-anim-replay,.sc-anim-replay:focus-visible{opacity:1;}',
+      '.sc-anim-replay:hover{background:rgba(29,78,216,.9);transform:scale(1.05);}',
+      '.sc-anim-stages{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;}',
+      '.sc-anim-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border,#e2e8f0);background:var(--bg-subtle,#f8fafc);color:var(--ink-soft,#64748b);font-size:.76rem;font-weight:640;padding:5px 11px;border-radius:999px;cursor:pointer;transition:all .16s ease;}',
+      '.sc-anim-pill:hover{border-color:var(--border-strong,#cbd5e1);color:var(--ink,#0f172a);background:#ffffff;}',
+      '.sc-anim-pill.is-active{background:var(--step-soft,#eff6ff);color:var(--step-accent,#1d4ed8);border-color:var(--step-accent,#1d4ed8);font-weight:720;box-shadow:var(--shadow-xs);}',
+      '.sc-anim-pill-dot{width:6px;height:6px;border-radius:999px;background:currentColor;opacity:.55;}',
+      '.sc-anim-pill.is-active .sc-anim-pill-dot{opacity:1;}',
       '.sc-vid-wrap{display:flex;flex-direction:column;gap:14px;}',
       '.sc-vid-frame{position:relative;width:100%;aspect-ratio:16/9;background:#0f172a;border-radius:var(--radius-md,12px);overflow:hidden;border:1px solid var(--border,#e2e8f0);box-shadow:var(--shadow-sm);}',
       '.sc-vid-el{width:100%;height:100%;display:block;object-fit:contain;background:#0f172a;}',
@@ -176,10 +110,8 @@
       '.sc-vid-ch.is-active{background:var(--step-soft,var(--primary-soft));border-color:var(--step-accent,var(--primary));box-shadow:var(--shadow-xs);}',
       '.sc-vid-ch-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-family:var(--font-mono,monospace);font-size:.72rem;color:var(--ink-soft,#64748b);}',
       '.sc-vid-ch-title{font-size:.83rem;font-weight:720;color:var(--ink,#0f172a);line-height:1.32;}',
-      '@media(prefers-reduced-motion:reduce){.sc-sb-item,.sc-sb-led,.sc-sb-token{animation:none !important;}}',
-      '@media(max-width:980px){.sc-vid-chapters{grid-template-columns:repeat(2,minmax(0,1fr));}.sc-sb-rail{grid-template-columns:repeat(3,minmax(0,1fr));}.sc-sb-build{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}.sc-sb-build .sc-sb-arr{display:none;}.sc-sb-iter-grid{grid-template-columns:1fr;}}',
-      '@media(max-width:860px){.sc-gate-grid{grid-template-columns:1fr;}.sc-fb-grid{grid-template-columns:1fr;}.sc-sb-gate-grid{grid-template-columns:1fr;}.sc-sb-replay{grid-template-columns:1fr;gap:10px;}.sc-sb-replay .sc-sb-arr{transform:rotate(90deg);}.sc-sb-iter-strip{grid-template-columns:1fr;gap:10px;}.sc-sb-iter-strip .sc-sb-arr{transform:rotate(90deg);}}',
-      '@media(max-width:600px){.sc-sb-rail{grid-template-columns:repeat(2,minmax(0,1fr));}.sc-sb-grid-3{grid-template-columns:1fr;}.sc-sb-build{grid-template-columns:1fr;}.sc-sb-stage{padding:14px;}.sc-vid-chapters{grid-template-columns:1fr;}}'
+      '@media(max-width:980px){.sc-vid-chapters{grid-template-columns:repeat(2,minmax(0,1fr));}}',
+      '@media(max-width:600px){.sc-vid-chapters{grid-template-columns:1fr;}.sc-anim-pill{font-size:.72rem;padding:4px 9px;}.sc-anim-frame{border-radius:12px;}}'
     ].join('');
     var el = document.createElement('style');
     el.id = 'sc-demos-style';
@@ -312,346 +244,205 @@
     }
   }
 
-  var STORY_STEPS = [
-    {
-      id: 'observe', num: '01', tone: 'cobalt',
-      railTitle: { en: 'Multi-View Obs', zh: '多视角观测' },
-      badge: { en: 'Step 01 · Input', zh: '第 01 步 · 输入观测' },
-      title: { en: 'Multi-View RGB Observation', zh: '多视角 RGB 观测采集' },
-      desc: {
-        en: 'Calibrated head and dual-wrist RGB cameras plus live robot joint state—zero simulator ground-truth depth required.',
-        zh: '仅使用标定头部与双腕 RGB 相机及当前机器人关节状态，无需任何仿真器真实深度真值。'
-      },
-      chips: { en: ['Calibrated RGB Only', 'No Ground-Truth Depth', 'Live Joint State'], zh: ['纯标定 RGB 输入', '无需深度真值', '实时关节状态'] }
-    },
-    {
-      id: 'build', num: '02', tone: 'cobalt', pillar: { en: '★ Pillar 1', zh: '★ 亮点 1' },
-      railTitle: { en: 'Build 3D Sim', zh: '构建 3D 仿真' },
-      badge: { en: '★ Core Pillar 1 · Sim Construction', zh: '★ 核心亮点 1 · 构建可编辑 3D 仿真' },
-      title: { en: 'Build the Editable 3D Physics Simulation', zh: '构建可编辑的 3D 物理仿真沙箱' },
-      desc: {
-        en: 'From stack_bowls RGB views, StageCraft segments all three bowls, lifts metric depth with Depth Anything 3, builds hollow 3D meshes and convex colliders, and assembles a resettable PhysX sandbox.',
-        zh: '从叠碗任务多视角 RGB 出发，经三只碗实例分割与 Depth Anything 3 估计深度，自动构建空心三维碗体网格与物理碰撞体，组装出可编辑、可重置的 PhysX 仿真沙箱。'
-      },
-      chips: { en: ['RGB-only via Depth Anything 3', '3D Bowl Meshes & Colliders', 'Resettable Isaac Sim Physics'], zh: ['DA3 单目深度重建', '三维碗体网格与碰撞体', '可重置 Isaac Sim 物理引擎'] }
-    },
-    {
-      id: 'replay', num: '03', tone: 'amber', pillar: { en: '★ Pillar 2', zh: '★ 亮点 2' },
-      railTitle: { en: 'In-Sim Replay', zh: '仿真内 Replay' },
-      badge: { en: '★ Core Pillar 2 · In-Sim Replay', zh: '★ 核心亮点 2 · 仿真内 Replay 与试错修正' },
-      title: { en: 'Replay, Catch Failures & Revise Inside Simulation', zh: '在仿真沙箱内 Replay 预演、拦截失败并零代价修正' },
-      desc: {
-        en: 'Every candidate trajectory replays inside the sandbox first: failed grasps are caught immediately and reset at zero physical cost until a revised rollout succeeds cleanly.',
-        zh: '每条候选轨迹均先在仿真沙箱中 Replay 试跑：滑落或碰撞会被即时拦截并零物理代价瞬时复位，直至修正后的轨迹稳妥成功。'
-      },
-      chips: { en: ['61.6% control steps in sandbox', '-55.7% fewer direct arm moves', 'Zero physical risk on failed trials'], zh: ['61.6% 控制步发生于沙箱', '直接移动指令减少 55.7%', '失败试错零实体风险'] }
-    },
-    {
-      id: 'gate', num: '04', tone: 'emerald',
-      railTitle: { en: 'Tri-Gate Check', zh: '三重门控核验' },
-      badge: { en: 'Step 04 · Safety Gate', zh: '第 04 步 · 安全门控' },
-      title: { en: 'Tri-Gate Safety Verification', zh: '三重安全门控顺序核验' },
-      desc: {
-        en: 'Only trajectories passing scoped task review, observation freshness sync, and joint velocity limits unlock the single-use execution token.',
-        zh: '仅当轨迹依次通过任务结果审查、观测新鲜度同步与关节速度上限检验，才会解锁单次实体执行许可。'
-      },
-      chips: { en: ['Scoped Task Review', 'Observation Freshness', 'Velocity Limit Guard'], zh: ['任务范围审查', '观测新鲜度核验', '机械臂速度护栏'] }
-    },
-    {
-      id: 'iterate', num: '05', tone: 'emerald', pillar: { en: '★ Iterate', zh: '★ 闭环迭代' },
-      railTitle: { en: 'Execute & Update', zh: '执行与迭代更新' },
-      badge: { en: '★ Closed-Loop Iteration', zh: '★ 真机受控执行与闭环迭代更新' },
-      title: { en: 'Guarded Real Execution & Iterative Scene Update', zh: '真机受控执行并闭环迭代精修 3D 场景' },
-      desc: {
-        en: 'The robot executes the verified segment safely. Fresh close-range wrist observations catch any pose drift and update the Step 02 sandbox for the next cycle while verified skills enter the reusable pool.',
-        zh: '实体机器人安全复现已验证动作；执行后的近距腕部观测即时捕捉微小位姿偏差，回流更新第 02 步仿真沙箱，同时将已验证资产与技能沉淀至复用库。'
-      },
-      chips: { en: ['Verified Real Dispatch', 'Wrist-Feedback Pose Refine', 'Reusable Asset & Skill Pool'], zh: ['受保护真机执行', '腕部观测位姿纠偏', '资产与技能复用库'] }
-    }
+  var ARCH_VIDEO_SRC = 'assets/stagecraft-arch-animation.mp4';
+  var ARCH_VIDEO_POSTER = 'assets/stagecraft-arch-poster.jpg';
+  var ARCH_DURATION = 22.0;
+  var ARCH_STAGES = [
+    { start: 0.0, tone: 'cobalt', label: { en: '01 Build 3D Sim', zh: '01 构建三维沙箱' } },
+    { start: 5.0, tone: 'amber', label: { en: '02 In-Sim Replay', zh: '02 沙箱内推演' } },
+    { start: 12.5, tone: 'emerald', label: { en: '03 Tri-Gate', zh: '03 三重门控' } },
+    { start: 15.0, tone: 'emerald', label: { en: '04 Real Execute', zh: '04 真机执行' } },
+    { start: 19.0, tone: 'cobalt', label: { en: '05 Update Loop', zh: '05 闭环更新' } }
   ];
+  var archBlob = { url: null, promise: null, pendingSeek: null, pendingPlay: false };
 
-  function stopArchPlay() {
-    if (state.archTimer) { clearInterval(state.archTimer); state.archTimer = null; }
-    state.archPlaying = false;
+  function updateArchStageUI(root) {
+    if (!root) return;
+    var replayBtn = root.querySelector('[data-arch-replay]');
+    if (replayBtn) {
+      replayBtn.setAttribute('aria-label', ui('archReplay'));
+      replayBtn.setAttribute('title', ui('archReplay'));
+    }
+    var frame = root.querySelector('[data-arch-frame]');
+    if (frame) frame.setAttribute('aria-label', ui('archToggle'));
+    root.querySelectorAll('[data-arch-stage]').forEach(function (btn) {
+      var idx = Number(btn.getAttribute('data-arch-stage')) || 0;
+      var st = ARCH_STAGES[idx];
+      var active = idx === state.archStageIdx;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      var lbl = btn.querySelector('[data-arch-lbl]');
+      if (lbl && st) lbl.textContent = t(st.label);
+    });
   }
 
-  function startArchPlay() {
-    stopArchPlay();
-    state.sbShowAll = false;
-    state.archPlaying = true;
-    state.archTimer = setInterval(function () {
-      if (state.sbStep < STORY_STEPS.length - 1) {
-        state.sbStep += 1;
-        initInteractiveArchitecture();
-      } else {
-        stopArchPlay();
-        initInteractiveArchitecture();
+  function isArchSeekable(v) {
+    if (!v || v.readyState < 1 || !v.seekable || !v.seekable.length) return false;
+    try { return v.seekable.end(v.seekable.length - 1) >= Math.min(2, (v.duration || 2) * 0.5); }
+    catch (e) { return false; }
+  }
+
+  function seekArchVideo(v, sec, wantPlay) {
+    if (!v) return;
+    var apply = function (target, playNow) {
+      try { v.currentTime = target; } catch (e) {}
+      if (playNow) {
+        v.muted = true;
+        var p = v.play && v.play();
+        if (p && typeof p.catch === 'function') p.catch(function () {});
       }
-    }, 3400);
-  }
-
-  function sbCard(img, badge, badgeTone, title, sub, delayMs, cardTone, isLight) {
-    var bHtml = badge ? '<span class="sc-stage-topbadge sc-badge-' + esc(badgeTone || 'cobalt') + '">' + esc(badge) + '</span>' : '';
-    return (
-      '<div class="sc-sb-card sc-sb-item' + (cardTone ? ' is-' + esc(cardTone) : '') + '" style="--d:' + delayMs + 'ms;">' +
-        '<div class="sc-sb-media zoomable' + (isLight ? ' is-light' : '') + '" tabindex="0" role="button" data-lightbox-src="' + esc(img) + '" data-lightbox-caption="' + esc(title + (sub ? ' — ' + sub : '')) + '">' +
-          '<img src="' + esc(img) + '" alt="' + esc(title) + '" />' +
-          bHtml +
-          '<span class="zoom-pill">' + esc(ui('clickZoom')) + '</span>' +
-        '</div>' +
-        '<div class="sc-sb-cap"><div class="sc-sb-cap-title">' + esc(title) + '</div>' + (sub ? '<div class="sc-sb-cap-sub">' + esc(sub) + '</div>' : '') + '</div>' +
-      '</div>'
-    );
-  }
-
-  function sbVideoCard(videoSrc, posterImg, badge, badgeTone, title, sub, delayMs, cardTone) {
-    var zh = state.lang === 'zh';
-    var bHtml = badge ? '<span class="sc-stage-topbadge sc-badge-' + esc(badgeTone || 'cobalt') + '">' + esc(badge) + '</span>' : '';
-    var loopLbl = zh ? '循环播放' : 'LOOP';
-    return (
-      '<div class="sc-sb-card sc-sb-item' + (cardTone ? ' is-' + esc(cardTone) : '') + '" style="--d:' + delayMs + 'ms;">' +
-        '<div class="sc-sb-media is-video" data-sb-vid-toggle tabindex="0" role="button" aria-label="' + esc(title) + '">' +
-          '<video class="sc-sb-video" autoplay loop muted playsinline preload="auto" poster="' + esc(posterImg) + '">' +
-            '<source src="' + esc(videoSrc) + '" type="video/mp4" />' +
-          '</video>' +
-          bHtml +
-          '<span class="sc-sb-loop-pill" data-sb-loop-pill><span class="sc-sb-live-dot" aria-hidden="true"></span><span data-sb-loop-txt>' + esc(loopLbl) + '</span></span>' +
-        '</div>' +
-        '<div class="sc-sb-cap"><div class="sc-sb-cap-title">' + esc(title) + '</div>' + (sub ? '<div class="sc-sb-cap-sub">' + esc(sub) + '</div>' : '') + '</div>' +
-      '</div>'
-    );
-  }
-
-  function renderStoryVisuals(step) {
-    var zh = state.lang === 'zh';
-    var shieldSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>';
-    var loopSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>';
-
-    if (step.id === 'observe') {
-      return '<div class="sc-sb-grid-3">' +
-        sbCard('assets/stack-bowls-story/head-rgb.jpg', zh ? '相机 1' : 'Cam 1', 'cobalt', zh ? '头部全局 RGB' : 'Head Overview RGB', zh ? '三只待叠放碗体全局布局' : 'All three bowls & tabletop layout', 0, 'cobalt') +
-        sbCard('assets/stack-bowls-story/left-wrist-rgb.jpg', zh ? '相机 2' : 'Cam 2', 'cobalt', zh ? '左腕近景 RGB' : 'Left Wrist RGB', zh ? '左侧目标碗近距细节' : 'Close-range view of left bowl', 130, 'cobalt') +
-        sbCard('assets/stack-bowls-story/right-wrist-rgb.jpg', zh ? '相机 3' : 'Cam 3', 'cobalt', zh ? '右腕近景 RGB' : 'Right Wrist RGB', zh ? '右侧目标碗近距细节' : 'Close-range view of right bowl', 260, 'cobalt') +
-      '</div>';
+    };
+    if (isArchSeekable(v)) { apply(sec, wantPlay); return; }
+    if (typeof fetch !== 'function' || typeof URL === 'undefined' || !URL.createObjectURL) { apply(sec, wantPlay); return; }
+    archBlob.pendingSeek = sec;
+    archBlob.pendingPlay = archBlob.pendingPlay || !!wantPlay;
+    if (v.dataset && v.dataset.blobApplied === '1') return;
+    if (!archBlob.promise) {
+      archBlob.promise = fetch(ARCH_VIDEO_SRC, { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.blob(); })
+        .then(function (b) { archBlob.url = URL.createObjectURL(b); return archBlob.url; });
     }
-
-    if (step.id === 'build') {
-      return '<div class="sc-sb-build">' +
-        sbCard('assets/stack-bowls-story/head-rgb.jpg', '1', 'cobalt', zh ? '1. 多视角 RGB' : '1. Multi-View RGB', zh ? '标定真实相机输入' : 'Calibrated RGB input', 0) +
-        '<div class="sc-sb-arr sc-sb-item" style="--d:90ms;">→</div>' +
-        sbCard('assets/stack-bowls-story/object-masks.jpg', '2', 'cobalt', zh ? '2. 掩码 + DA3 深度' : '2. Masks + DA3 Depth', zh ? '三只碗体分割与度量深度' : '3-bowl masks & metric depth', 130) +
-        '<div class="sc-sb-arr sc-sb-item" style="--d:220ms;">→</div>' +
-        sbCard('assets/stack-bowls-story/bowls-3d-assets.png', '3', 'cobalt', zh ? '3. 三维碗体网格与碰撞体' : '3. 3D Bowl Meshes & Colliders', zh ? '空心几何外形与凸包碰撞体' : 'Hollow mesh & convex colliders', 260, 'cobalt', true) +
-        '<div class="sc-sb-arr sc-sb-item" style="--d:350ms;">→</div>' +
-        sbVideoCard('assets/arch-clips/sim-sandbox.mp4', 'assets/stack-bowls-story/isaac-sandbox.jpg', '4', 'emerald', zh ? '4. 物理仿真沙箱' : '4. Physics-Ready Sandbox', zh ? '可直接预演的 Isaac Sim 场景' : 'Editable Isaac Sim scene', 390, 'emerald') +
-      '</div>';
-    }
-
-    if (step.id === 'replay') {
-      return (
-        '<div class="sc-sb-replay">' +
-          sbVideoCard('assets/arch-clips/replay-failed.mp4', 'assets/rehearsal-grid/stack-bowls-failed.jpg', zh ? '拦截滑落 ✕' : 'Drop Caught ✕', 'crimson', zh ? '1. 初次 Replay · 暴露滑落' : '1. Trial 1 Replay · Drop Caught', zh ? '长距离搬运在仿真内滑落' : 'Long transit slips inside PhysX', 0, 'crimson') +
-          '<div class="sc-sb-arr is-amber sc-sb-item" style="--d:110ms;">↺</div>' +
-          sbCard('assets/rehearsal-grid/stack-bowls-reset.jpg', zh ? '瞬时复位 ↺' : 'Instant Reset ↺', 'amber', zh ? '2. 零代价沙箱瞬时复位' : '2. Zero-Cost Instant Reset', zh ? '恢复初始状态并缩短路径' : 'Restore saved state & revise plan', 150, 'amber') +
-          '<div class="sc-sb-arr is-emerald sc-sb-item" style="--d:260ms;">→</div>' +
-          sbVideoCard('assets/arch-clips/replay-passed.mp4', 'assets/rehearsal-grid/stack-bowls-passed.jpg', zh ? '预演通过 ✓' : 'Stable Pass ✓', 'emerald', zh ? '3. 修正后 Replay · 稳妥通过' : '3. Revised Replay · Stable Grasp', zh ? '修正轨迹稳妥悬停对齐' : 'Revised motion holds stably', 300, 'emerald') +
-        '</div>' +
-        '<div class="sc-sb-banner is-amber sc-sb-item" style="--d:380ms;">' +
-          '<span style="display:inline-flex;align-items:center;gap:7px;">' + shieldSvg + '<span>' + esc(ui('sbShield')) + '</span></span>' +
-          '<span style="font-size:.78rem;opacity:.9;">' + esc(zh ? '失败试错全部留在沙箱内完成，仅放行验证通过的动作' : 'All trial-and-error stays in simulation until a rollout passes cleanly') + '</span>' +
-        '</div>'
-      );
-    }
-
-    if (step.id === 'gate') {
-      return '<div class="sc-sb-gate-grid">' +
-        sbVideoCard('assets/arch-clips/replay-passed.mp4', 'assets/rehearsal-grid/stack-bowls-passed.jpg', zh ? '待放行轨迹' : 'Verified Replay', 'emerald', zh ? '沙箱预演通过的候选轨迹' : 'Candidate Trajectory Ready for Gate', zh ? '进入真机前的最后一道安全护栏' : 'Final safety check before real dispatch', 0, 'emerald') +
-        '<div class="sc-sb-console">' +
-          '<div class="sc-sb-led" style="--d:80ms;"><div><div class="sc-sb-led-name">' + esc(zh ? '01 · 任务结果审查' : '01 · Task Review') + '</div><div class="sc-sb-led-sub">' + esc(zh ? '确认预演无掉落、无碰撞且达到子目标' : 'Confirms clean grasp, no collision, subgoal met') + '</div></div><span class="sc-sb-led-ok">PASS ✓</span></div>' +
-          '<div class="sc-sb-led" style="--d:210ms;"><div><div class="sc-sb-led-name">' + esc(zh ? '02 · 观测新鲜度同步' : '02 · Observation Freshness') + '</div><div class="sc-sb-led-sub">' + esc(zh ? '核验候选轨迹与最新真实观测严格匹配' : 'Verifies trajectory matches latest real observation') + '</div></div><span class="sc-sb-led-ok">SYNC ✓</span></div>' +
-          '<div class="sc-sb-led" style="--d:340ms;"><div><div class="sc-sb-led-name">' + esc(zh ? '03 · 关节速度上限护栏' : '03 · Velocity Limit Guard') + '</div><div class="sc-sb-led-sub">' + esc(zh ? '机械臂与夹爪指令满足安全速率限制' : 'Enforces safe arm and gripper motion limits') + '</div></div><span class="sc-sb-led-ok">SAFE ✓</span></div>' +
-          '<div class="sc-sb-token">' + shieldSvg + '<span>' + esc(ui('sbTokenOk')) + ' ✓</span></div>' +
-        '</div>' +
-      '</div>';
-    }
-
-    return (
-      '<div class="sc-sb-iter-grid">' +
-        sbVideoCard('assets/arch-clips/real-execution.mp4', 'assets/rehearsal-grid/stack-bowls-source.jpg', zh ? '真机执行' : 'Real Robot', 'emerald', zh ? '受保护实体机器人执行' : 'Guarded Real Execution', zh ? '直接复现沙箱已验证动作' : 'Reproduces verified motion on hardware', 0, 'emerald') +
-        '<div class="sc-sb-iter-strip sc-sb-item" style="--d:140ms;">' +
-          sbCard('assets/iterative-scene/bowls-sim-k.jpg', zh ? '原仿真' : 'Prior Sim', 'cobalt', zh ? '规划视角' : 'Planned in Sim', '', 160) +
-          '<div class="sc-sb-arr">→</div>' +
-          sbCard('assets/iterative-scene/bowls-obs.jpg', zh ? '发现偏差' : 'Drift Caught', 'amber', zh ? '真实腕部观测' : 'Real Wrist Obs', '', 260, 'amber') +
-          '<div class="sc-sb-arr is-emerald">→</div>' +
-          sbCard('assets/iterative-scene/bowls-sim-next.jpg', zh ? '纠偏更新' : 'Re-Aligned', 'emerald', zh ? '更新后仿真' : 'Updated Sim', '', 360, 'emerald') +
-        '</div>' +
-      '</div>' +
-      '<div class="sc-sb-banner is-cobalt sc-sb-item" style="--d:420ms;">' +
-        '<span style="display:inline-flex;align-items:center;gap:8px;">' + loopSvg + '<span>' + esc(zh ? '闭环回流更新第 02 步仿真沙箱，并将已验证技能沉淀至复用库' : 'Updates Step 02 Sandbox for the next subgoal · Promotes verified skills to Pool') + '</span></span>' +
-        '<button type="button" class="sc-btn-sm" data-sb-jump="1">' + esc(ui('sbJump2')) + ' ↺</button>' +
-      '</div>'
-    );
-  }
-
-  function renderStoryStageCard(step) {
-    var chips = (step.chips && (step.chips[state.lang] || step.chips.en)) || [];
-    var chipsHtml = chips.map(function (c) { return '<span class="sc-sb-chip">' + esc(c) + '</span>'; }).join('');
-    return (
-      '<section class="sc-sb-stage">' +
-        '<div class="sc-sb-head">' +
-          '<div>' +
-            '<span class="sc-tone-badge sc-soft-' + esc(step.tone) + '">' + esc(t(step.badge)) + '</span>' +
-            '<h3 class="sc-sb-title">' + esc(t(step.title)) + '</h3>' +
-          '</div>' +
-        '</div>' +
-        renderStoryVisuals(step) +
-        '<div class="sc-sb-chips">' + chipsHtml + '</div>' +
-      '</section>'
-    );
+    archBlob.promise.then(function (url) {
+      if (!v || (v.dataset && v.dataset.blobApplied === '1')) return;
+      var resumeT = archBlob.pendingSeek !== null ? archBlob.pendingSeek : (v.currentTime || 0);
+      var resumeP = archBlob.pendingPlay || !v.paused;
+      v.dataset.blobApplied = '1';
+      while (v.firstChild) v.removeChild(v.firstChild);
+      v.addEventListener('loadedmetadata', function onMeta() {
+        v.removeEventListener('loadedmetadata', onMeta);
+        var fs = archBlob.pendingSeek !== null ? archBlob.pendingSeek : resumeT;
+        var fp = archBlob.pendingPlay || resumeP;
+        archBlob.pendingSeek = null; archBlob.pendingPlay = false;
+        apply(fs, fp);
+      });
+      v.src = url;
+      v.load();
+    }).catch(function () { archBlob.pendingSeek = null; archBlob.pendingPlay = false; });
   }
 
   function initInteractiveArchitecture() {
     var root = document.getElementById('method-interactive');
     if (!root) return;
 
-    var len = STORY_STEPS.length;
-    if (state.sbStep < 0 || state.sbStep >= len) state.sbStep = 0;
-    var showAll = !!state.sbShowAll;
-    var pct = showAll ? 100 : Math.round(((state.sbStep + 1) / len) * 100);
+    if (root.querySelector('#sc-arch-video')) {
+      updateArchStageUI(root);
+      return;
+    }
 
-    var railHtml = STORY_STEPS.map(function (st, idx) {
-      var cls = 'sc-sb-node sc-tone-' + st.tone;
-      var dotTxt = st.num;
-      if (showAll || idx < state.sbStep) {
-        cls += showAll ? ' is-done' : ' is-done';
-        dotTxt = '✓';
-      } else if (idx === state.sbStep) {
-        cls += ' is-active';
-      } else {
-        cls += ' is-upcoming';
-      }
-      var starHtml = st.pillar ? '<span class="sc-sb-star">' + esc(t(st.pillar)) + '</span>' : '';
+    var pillsHtml = ARCH_STAGES.map(function (st, idx) {
+      var active = idx === state.archStageIdx;
       return (
-        '<button type="button" class="' + cls + '" data-sb-step="' + idx + '" aria-pressed="' + (!showAll && idx === state.sbStep ? 'true' : 'false') + '">' +
-          '<div class="sc-sb-node-top"><span class="sc-sb-dot">' + dotTxt + '</span>' + starHtml + '</div>' +
-          '<div class="sc-sb-node-title">' + esc(t(st.railTitle)) + '</div>' +
+        '<button type="button" class="sc-anim-pill sc-tone-' + esc(st.tone) + (active ? ' is-active' : '') + '" data-arch-stage="' + idx + '" aria-pressed="' + (active ? 'true' : 'false') + '">' +
+          '<span class="sc-anim-pill-dot" aria-hidden="true"></span>' +
+          '<span data-arch-lbl>' + esc(t(st.label)) + '</span>' +
         '</button>'
       );
     }).join('');
 
-    var bodyHtml = showAll
-      ? '<div class="sc-sb-stack">' + STORY_STEPS.map(renderStoryStageCard).join('') + '</div>'
-      : renderStoryStageCard(STORY_STEPS[state.sbStep]);
-
     root.innerHTML =
-      '<div class="sc-toolbar">' +
-        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
-          '<button type="button" class="sc-btn-sm' + (state.archPlaying ? ' is-active' : '') + '" data-sb-play>' +
-            (state.archPlaying
-              ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>'
-              : '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>') +
-            '<span>' + esc(state.archPlaying ? ui('sbPause') : ui('sbPlay')) + '</span>' +
+      '<div class="sc-anim-wrap">' +
+        '<div class="sc-anim-frame" data-arch-frame tabindex="0" role="button" aria-label="' + esc(ui('archToggle')) + '">' +
+          '<video id="sc-arch-video" class="sc-anim-video" autoplay loop muted playsinline preload="auto" poster="' + esc(ARCH_VIDEO_POSTER) + '">' +
+            '<source src="' + esc(ARCH_VIDEO_SRC) + '" type="video/mp4" />' +
+          '</video>' +
+          '<div class="sc-anim-pause-veil" aria-hidden="true">' +
+            '<div class="sc-anim-play-orb"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg></div>' +
+          '</div>' +
+          '<button type="button" class="sc-anim-replay" data-arch-replay aria-label="' + esc(ui('archReplay')) + '" title="' + esc(ui('archReplay')) + '">' +
+            '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>' +
           '</button>' +
-          '<button type="button" class="sc-btn-sm" data-sb-replay>↺ ' + esc(ui('sbReplay')) + '</button>' +
-          '<button type="button" class="sc-btn-sm" data-sb-delta="-1" ' + (!showAll && state.sbStep === 0 ? 'disabled style="opacity:.45;cursor:not-allowed;"' : '') + '>← ' + esc(ui('prev')) + '</button>' +
-          '<button type="button" class="sc-btn-sm" data-sb-delta="1" ' + (!showAll && state.sbStep === len - 1 ? 'disabled style="opacity:.45;cursor:not-allowed;"' : '') + '>' + esc(ui('next')) + ' →</button>' +
+          '<div class="sc-anim-progress" aria-hidden="true"><div class="sc-anim-progress-fill" id="sc-arch-progress-fill"></div></div>' +
         '</div>' +
-        '<button type="button" class="sc-btn-sm' + (showAll ? ' is-active' : '') + '" data-sb-all>' + esc(showAll ? ui('sbStepMode') : ui('sbShowAll')) + '</button>' +
-      '</div>' +
-      '<div class="sc-sb-rail" role="tablist" aria-label="Sequential architecture steps">' + railHtml + '</div>' +
-      '<div class="sc-sb-bar" aria-hidden="true"><div class="sc-sb-bar-fill" style="width:' + pct + '%;"></div></div>' +
-      bodyHtml;
+        '<div class="sc-anim-stages" role="group" aria-label="Architecture animation stages">' + pillsHtml + '</div>' +
+      '</div>';
 
-    var playBtn = root.querySelector('[data-sb-play]');
-    if (playBtn) {
-      playBtn.addEventListener('click', function () {
-        if (state.archPlaying) { stopArchPlay(); initInteractiveArchitecture(); }
-        else {
-          if (state.sbStep >= len - 1) state.sbStep = 0;
-          startArchPlay();
-          initInteractiveArchitecture();
-        }
-      });
-    }
-    var replayBtn = root.querySelector('[data-sb-replay]');
-    if (replayBtn) {
-      replayBtn.addEventListener('click', function () {
-        state.sbStep = 0;
-        state.sbShowAll = false;
-        startArchPlay();
-        initInteractiveArchitecture();
-      });
-    }
-    var allBtn = root.querySelector('[data-sb-all]');
-    if (allBtn) {
-      allBtn.addEventListener('click', function () {
-        stopArchPlay();
-        state.sbShowAll = !state.sbShowAll;
-        initInteractiveArchitecture();
-      });
-    }
-    root.querySelectorAll('[data-sb-delta]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        stopArchPlay();
-        state.sbShowAll = false;
-        var d = Number(btn.getAttribute('data-sb-delta')) || 0;
-        state.sbStep = Math.max(0, Math.min(len - 1, state.sbStep + d));
-        initInteractiveArchitecture();
-      });
-    });
-    root.querySelectorAll('[data-sb-step]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        stopArchPlay();
-        state.sbShowAll = false;
-        state.sbStep = Number(btn.getAttribute('data-sb-step')) || 0;
-        initInteractiveArchitecture();
-      });
-    });
-    root.querySelectorAll('[data-sb-jump]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        stopArchPlay();
-        state.sbShowAll = false;
-        state.sbStep = Number(btn.getAttribute('data-sb-jump')) || 1;
-        initInteractiveArchitecture();
-      });
-    });
+    var frame = root.querySelector('[data-arch-frame]');
+    var vid = root.querySelector('#sc-arch-video');
+    var fill = root.querySelector('#sc-arch-progress-fill');
+    var replayBtn = root.querySelector('[data-arch-replay]');
 
-    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var zhNow = state.lang === 'zh';
-    root.querySelectorAll('[data-sb-vid-toggle]').forEach(function (box) {
-      var v = box.querySelector('video');
-      var pill = box.querySelector('[data-sb-loop-pill]');
-      var txt = box.querySelector('[data-sb-loop-txt]');
-      if (!v) return;
-      var syncPill = function () {
-        if (!pill || !txt) return;
-        pill.classList.toggle('is-paused', v.paused);
-        txt.textContent = v.paused ? (zhNow ? '已暂停' : 'PAUSED') : (zhNow ? '循环播放' : 'LOOP');
-      };
-      v.muted = true;
-      if (reduceMotion) {
-        v.pause();
-        syncPill();
+    var syncPlayState = function () {
+      if (frame && vid) frame.classList.toggle('is-paused', !!vid.paused);
+    };
+
+    if (vid) {
+      vid.muted = true;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) {
+        vid.pause();
+        state.archUserPaused = true;
+        syncPlayState();
       } else {
-        var pr = v.play && v.play();
-        if (pr && typeof pr.then === 'function') pr.then(syncPill).catch(syncPill);
+        var pr = vid.play && vid.play();
+        if (pr && typeof pr.then === 'function') pr.then(syncPlayState).catch(syncPlayState);
       }
-      var toggle = function () {
-        if (v.paused) {
-          v.muted = true;
-          var p = v.play && v.play();
-          if (p && typeof p.then === 'function') p.then(syncPill).catch(syncPill);
-          else syncPill();
-        } else {
-          v.pause();
-          syncPill();
+      vid.addEventListener('play', syncPlayState);
+      vid.addEventListener('pause', syncPlayState);
+      vid.addEventListener('timeupdate', function () {
+        if (archBlob.pendingSeek !== null) return;
+        var ct = vid.currentTime || 0;
+        var dur = (vid.duration && isFinite(vid.duration) && vid.duration > 1) ? vid.duration : ARCH_DURATION;
+        if (fill) fill.style.width = Math.min(100, (ct / dur) * 100).toFixed(1) + '%';
+        var found = 0;
+        for (var i = 0; i < ARCH_STAGES.length; i++) {
+          if (ct >= ARCH_STAGES[i].start - 0.05) found = i;
         }
-      };
-      box.addEventListener('click', toggle);
-      box.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+        if (found !== state.archStageIdx) {
+          state.archStageIdx = found;
+          updateArchStageUI(root);
+        }
+      });
+    }
+
+    var togglePlay = function () {
+      if (!vid) return;
+      if (vid.paused) {
+        state.archUserPaused = false;
+        vid.muted = true;
+        var p = vid.play && vid.play();
+        if (p && typeof p.catch === 'function') p.catch(function () {});
+      } else {
+        state.archUserPaused = true;
+        vid.pause();
+      }
+      syncPlayState();
+    };
+
+    if (frame) {
+      frame.addEventListener('click', function (e) {
+        if (e.target.closest('[data-arch-replay]')) return;
+        togglePlay();
+      });
+      frame.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); togglePlay(); }
+      });
+    }
+
+    if (replayBtn) {
+      replayBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        state.archUserPaused = false;
+        state.archStageIdx = 0;
+        if (fill) fill.style.width = '0%';
+        updateArchStageUI(root);
+        seekArchVideo(vid, 0, true);
+      });
+    }
+
+    root.querySelectorAll('[data-arch-stage]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var idx = Number(btn.getAttribute('data-arch-stage')) || 0;
+        var st = ARCH_STAGES[idx];
+        if (!st) return;
+        state.archUserPaused = false;
+        state.archStageIdx = idx;
+        if (fill) fill.style.width = Math.min(100, (st.start / ARCH_DURATION) * 100).toFixed(1) + '%';
+        updateArchStageUI(root);
+        seekArchVideo(vid, st.start, true);
       });
     });
+
+    updateArchStageUI(root);
   }
 
   function fmtSec(sec) {
@@ -868,7 +659,15 @@
     if (e && e.detail && e.detail.lang) setLang(e.detail.lang);
   });
   window.addEventListener('stagecraft:methodmode', function (e) {
-    if (e && e.detail && e.detail.mode === 'figures') stopArchPlay();
+    var vid = document.getElementById('sc-arch-video');
+    if (!vid || !e || !e.detail) return;
+    if (e.detail.mode === 'figures') {
+      vid.pause();
+    } else if (e.detail.mode === 'interactive' && !state.archUserPaused) {
+      vid.muted = true;
+      var p = vid.play && vid.play();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+    }
   });
 
   window.StageCraftDemos = { init: renderAll, setLang: setLang };

@@ -625,11 +625,6 @@ button {
   box-shadow: 0 0 0 3px var(--primary-ring);
 }
 
-.method-mode-hint {
-  font-size: 0.83rem;
-  color: var(--ink-soft);
-}
-
 #method-interactive[hidden],
 #method-figures-panel[hidden] {
   display: none;

@@ -30,10 +30,8 @@
       'sec1.title': 'Interactive Sim-to-Real Alignment',
       'sec1.desc': 'Task-relevant 3D geometry only—omitting photorealistic textures to save tokens and reconstruction time.',
       'sec3.title': 'System Overview & Architecture',
-      'method.modeInteractive': 'Interactive Loop',
+      'method.modeInteractive': 'Animated Diagram',
       'method.modeFigures': 'Paper Figures (4)',
-      'method.modeHintInteractive': 'Step through sequentially or click any stage',
-      'method.modeHintFigures': 'Click any diagram to inspect in full resolution',
       'sec4.title': 'Benchmark Results & Motion-Command Efficiency',
       'sec5.title': 'Real-World Outlook & Citation',
       'outlook.mTitle': 'Flexible Manufacturing',
@@ -74,10 +72,8 @@
       'sec1.title': '交互式虚实对齐对比',
       'sec1.desc': '仅构建动作推理所需的三维几何，无需逼真贴图，以节省 token 与重建时间。',
       'sec3.title': '系统总览与核心架构',
-      'method.modeInteractive': '动态交互架构',
+      'method.modeInteractive': '架构动图',
       'method.modeFigures': '论文原图 (4)',
-      'method.modeHintInteractive': '按次序逐步播放，或点击任意阶段跳转',
-      'method.modeHintFigures': '点击任意架构图可全屏高清放大查看',
       'sec4.title': '基准评测结果与运动指令效率',
       'sec5.title': '真实世界部署展望与引用',
       'outlook.mTitle': '柔性制造与工业单元',
@@ -163,7 +159,6 @@
     activeMethodMode = next;
     var interactiveEl = document.getElementById('method-interactive');
     var figuresEl = document.getElementById('method-figures-panel');
-    var hintEl = document.getElementById('method-mode-hint');
 
     if (interactiveEl) interactiveEl.hidden = next !== 'interactive';
     if (figuresEl) figuresEl.hidden = next !== 'figures';
@@ -173,13 +168,6 @@
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-selected', active ? 'true' : 'false');
     });
-
-    if (hintEl) {
-      var key = next === 'figures' ? 'method.modeHintFigures' : 'method.modeHintInteractive';
-      hintEl.setAttribute('data-i18n', key);
-      var dict = I18N[currentLang] || I18N.en;
-      if (dict[key]) hintEl.textContent = dict[key];
-    }
 
     window.dispatchEvent(new CustomEvent('stagecraft:methodmode', { detail: { mode: next } }));
   }
