@@ -3,16 +3,37 @@
 <p align="center"><strong>Rehearse Before You Act: Closed-Loop Scene Reconstruction for Robotic Manipulation</strong></p>
 
 <p align="center">
-  <a href="https://colalab.net/projects/stagecraft/"><strong>Project website ↗</strong></a>
-  &nbsp;·&nbsp;
-  <a href="https://arxiv.org/abs/2612.04330"><strong>arXiv (2612.04330) ↗</strong></a>
+  <a href="README_zh.md">中文</a> &nbsp;｜&nbsp; English
 </p>
+
+<p align="center">
+<img src="https://img.shields.io/badge/python-3.11+-5be.svg" alt="Python 3.11+">
+<a href="./LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="License: Apache-2.0"></a>
+<a href="https://arxiv.org/abs/2612.04330"><img src="https://img.shields.io/badge/arXiv-2612.04330-b31b1b.svg" alt="arXiv"></a>
+<a href="https://github.com/yy-yi/StageCraft/pulls"><img src="https://img.shields.io/badge/PR-welcome-55EB99.svg" alt="PRs welcome"></a>
+<a href="https://github.com/yy-yi/StageCraft/stargazers"><img src="https://img.shields.io/github/stars/yy-yi/StageCraft?style=flat&logo=github&cacheSeconds=60" alt="GitHub Stars"></a>
+<a href="https://colalab.net/projects/stagecraft/"><img src="https://img.shields.io/badge/Website-StageCraft-FB8C2E?style=flat&logo=googlechrome&logoColor=white" alt="Project Page"></a>
+</p>
+
+<p align="center">
+<a href="https://colalab.net/projects/stagecraft/">🌐 Project Page</a> &nbsp;｜&nbsp;
+<a href="https://arxiv.org/abs/2612.04330">📄 arXiv Paper</a> &nbsp;｜&nbsp;
+<a href="https://colalab.net/projects/stagecraft/assets/stagecraft-paper-en.pdf">📑 Paper PDF</a> &nbsp;｜&nbsp;
+<a href="#benchmark-results">📊 Benchmark Results</a> &nbsp;｜&nbsp;
+<a href="#citation">📝 Citation</a>
+</p>
+
+> ⭐ If StageCraft helps your research, please click the "Star" button in the upper right corner. It keeps us going!
 
 ![StageCraft paper overview with camera observations, reconstructed scenes, and benchmark comparisons](docs/figures/stagecraft-teaser.png)
 
-StageCraft lets a robot rehearse a motion before acting. From three camera views, the agent builds a scene in a resettable Isaac sandbox, tests a candidate motion, and reviews its outcome before sending it to the source robot in RoboDojo. This repository contains the implementation and all 46 task entries used in the paper.
+## 📝 Introduction
 
-## Reproduce the paper tables
+StageCraft lets a robot **rehearse a motion before acting**. From three camera views, the agent builds an editable articulated 3D scene in a resettable Isaac sandbox, tests a candidate motion, and reviews its outcome before sending vetted, velocity-guarded trajectories to the source robot in RoboDojo. This repository contains the implementation and all 46 task entries used in the paper.
+
+<a id="benchmark-results"></a>
+
+## 📊 Reproduce the paper tables
 
 From the project root, run the following with Python 3.11 or later. The summary reads the included CSVs and requires only the standard library.
 
@@ -32,11 +53,11 @@ All entries use layout 0 and seed 0. Of the 25 unsuccessful entries, 11 earned p
 
 *Successful episodes took a median of 88.8 minutes. Unsuccessful episodes took 133.2 minutes. Each point in the right panel represents one episode.*
 
-## Environment setup
+## 🚀 Environment setup
 
 ### Install StageCraft
 
-From the root of the StageCraft checkout, create a Python 3.11 environment with uv. The first two commands install the project and its Python tools. The last command checks the installed CLI.
+From the root of the StageCraft checkout, create a Python 3.11 environment with [uv](https://github.com/astral-sh/uv). The first two commands install the project and its Python tools. The last command checks the installed CLI.
 
 ```bash
 uv sync --frozen --python 3.11
@@ -96,7 +117,7 @@ export STAGECRAFT_API_KEY
 
 The launcher finds `codex` and `proot` on `PATH`. Use `STAGECRAFT_CODEX_BIN` or `STAGECRAFT_PROOT` for an explicit executable path. If your Codex deployment requires a local model catalog, set `STAGECRAFT_CODEX_CATALOG` to its path.
 
-## Run a RoboDojo episode
+## 🤖 Run a RoboDojo episode
 
 Start with the paper's `hang_mugs` task at layout 0, seed 0. GPU 0 runs the source simulator and rehearsal sandbox. GPU 1 runs DA3. Select another idle pair with `--gpu` and `--depth-gpu`.
 
@@ -113,7 +134,7 @@ python experiments/run_robodojo.py --all --gpu 0 --depth-gpu 1
 
 The launcher prints the batch directory under `work_dirs/paper-runs/`. Open `<batch>/<task>/launcher.log` for the process output and `<batch>/<task>/logs/` for the episode records. Each task has its own assets and cache. Use `--output DIR` for another output root or `--config host.local.py` for host-specific overrides. The bundled results reproduce the paper tables; a fresh model-driven run can follow a different trajectory.
 
-## Experiment protocol
+## 🧪 Experiment protocol
 
 ![Stacking bowls in RoboDojo: a bowl slips in rehearsal, the agent resets the sandbox, shortens the transfer, and executes the revised motion](docs/figures/method-sandbox-gate.png)
 
@@ -129,11 +150,13 @@ The paper uses GPT-6 Astra at high reasoning effort, three calibrated RGB views,
 
 [Protocol selection](experiments/protocols/instances.csv) · [Paper evaluation configuration](configs/launch/evaluation/robodojo.py) · [Scene and action implementation](src/pyrualean/scene/) · [Task guidance](assets/evaluations/) · [Built-in skills](assets/skills/builtin/)
 
-## Thanks
+## 🙏 Thanks
 
 We thank the [PyRUA-Lean contributors](https://github.com/DAGroup-PKU/PyRUA-Lean) for the robot programming interface that StageCraft builds on. Upstream attribution and license terms are included in [NOTICE](NOTICE) and [LICENSE](LICENSE). RoboDojo, XPolicyLab, the simulator, and model weights are distributed under their respective terms.
 
-## Citation
+<a id="citation"></a>
+
+## 📝 Citation
 
 ```bibtex
 @misc{yi2026rehearseactclosedloopscene,
