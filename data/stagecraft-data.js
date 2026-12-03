@@ -53,7 +53,7 @@ window.STAGECRAFT_DATA = {
     "bibtex": "@misc{yi2026rehearseactclosedloopscene,\n      title={Rehearse Before You Act: Closed-Loop Scene Reconstruction for Robotic Manipulation},\n      author={Yang Yi and Heqing Yang and Haojun Xu and Linjiang Huang and Si Liu},\n      year={2026},\n      eprint={2612.04330},\n      archivePrefix={arXiv},\n      primaryClass={cs.RO},\n      url={https://arxiv.org/abs/2612.04330},\n}",
     "arxiv": "https://arxiv.org/abs/2612.04330",
     "github": "https://github.com/yy-yi/StageCraft",
-    "projectUrl": "https://colalab.net/projects/stagecraft/"
+    "projectUrl": "https://yy-yi.github.io/StageCraft/"
   },
   "kpis": [
     {
