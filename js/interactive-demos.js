@@ -1,4 +1,4 @@
-/* StageCraft — Interactive Demos (Sim-to-Real Alignment Curtain & Rehearsal Explorer) */
+/* StageCraft — Interactive Demos (Execution Environment / Sandbox Comparison & Rehearsal Explorer) */
 (function () {
   'use strict';
 
@@ -15,16 +15,16 @@
   var UI = {
     en: {
       reset50: 'Reset 50%',
-      realPct: 'Real',
-      simPct: 'Sim',
+      realPct: 'Execution environment',
+      simPct: 'Sandbox',
       archReplay: 'Replay from start',
       vidSpeed: 'Playback speed:',
       vidJumpHint: 'Click any chapter to jump'
     },
     zh: {
       reset50: '复位 50%',
-      realPct: '真实',
-      simPct: '仿真',
+      realPct: '执行环境',
+      simPct: '沙箱',
       archReplay: '从头重播',
       vidSpeed: '播放倍速：',
       vidJumpHint: '点击章节跳转播放'
@@ -255,7 +255,7 @@
     { start: 0.0, tone: 'cobalt', label: { en: '01 Build 3D Sim', zh: '01 构建三维沙箱' } },
     { start: 5.0, tone: 'amber', label: { en: '02 In-Sim Replay', zh: '02 沙箱内推演' } },
     { start: 12.5, tone: 'emerald', label: { en: '03 Tri-Gate', zh: '03 三重门控' } },
-    { start: 15.0, tone: 'emerald', label: { en: '04 Real Execute', zh: '04 真机执行' } },
+    { start: 15.0, tone: 'emerald', label: { en: '04 Execute in environment', zh: '04 在执行环境中执行' } },
     { start: 19.0, tone: 'cobalt', label: { en: '05 Update Loop', zh: '05 闭环更新' } }
   ];
   var archBlob = { url: null, promise: null, pendingSeek: null, pendingPlay: false };

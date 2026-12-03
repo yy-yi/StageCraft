@@ -16,6 +16,7 @@
       'hero.lead': 'A training-free agentic framework that reconstructs an editable, articulated 3D scene from calibrated RGB views, rehearses candidate motions inside a resettable physics sandbox, and dispatches only verified, velocity-guarded trajectories to the robot.',
       'hero.equal': '*Equal contribution',
       'hero.btnPaperEn': 'Paper (PDF)',
+      'hero.btnArxiv': 'arXiv',
       'hero.btnCode': 'Code (GitHub)',
       'hero.btnDemos': 'Interactive Demos',
       'hero.btnBibtex': 'BibTeX',
@@ -27,8 +28,8 @@
       'kpi.sandboxDetail': 'Control steps rehearsed before acting',
       'ui.clickZoom': 'Click to zoom',
       'sec0.title': 'End-to-End Execution Workflow',
-      'sec1.title': 'Interactive Sim-to-Real Alignment',
-      'sec1.desc': 'Task-relevant 3D geometry only—omitting photorealistic textures to save tokens and reconstruction time.',
+      'sec1.title': 'Execution Environment and Reconstructed Sandbox',
+      'sec1.desc': 'Compare the execution environment with the reconstructed sandbox. Both examples show a native simulator as the execution environment.',
       'sec3.title': 'System Overview & Architecture',
       'method.modeInteractive': 'Animated Diagram',
       'method.modeFigures': 'Paper Figures (4)',
@@ -58,6 +59,7 @@
       'hero.lead': '无需任务训练的操作智能体框架：从标定 RGB 图像出发，重建可编辑的含关节三维场景，在可重置物理沙箱中预演候选运动，仅将通过审查与速度护栏检验的轨迹下发至真实机器人执行。',
       'hero.equal': '*共同贡献',
       'hero.btnPaperEn': '论文 (PDF)',
+      'hero.btnArxiv': 'arXiv',
       'hero.btnCode': '代码 (GitHub)',
       'hero.btnDemos': '交互演示',
       'hero.btnBibtex': 'BibTeX 引用',
@@ -69,8 +71,8 @@
       'kpi.sandboxDetail': '绝大多数试错在可重置仿真预演中完成',
       'ui.clickZoom': '点击放大查看',
       'sec0.title': '端到端闭环执行演示',
-      'sec1.title': '交互式虚实对齐对比',
-      'sec1.desc': '仅构建动作推理所需的三维几何，无需逼真贴图，以节省 token 与重建时间。',
+      'sec1.title': '执行环境与重建沙箱对齐',
+      'sec1.desc': '拖动分隔线，对照执行环境与重建沙箱。两个示例的执行环境均为原生仿真。',
       'sec3.title': '系统总览与核心架构',
       'method.modeInteractive': '架构动图',
       'method.modeFigures': '论文原图 (4)',
@@ -98,8 +100,8 @@
       label: { en: 'Full Architecture', zh: '整体闭环架构' },
       title: { en: 'Closed-Loop Rehearse-Then-Execute Architecture', zh: '“先预演、再执行”闭环系统总览' },
       description: {
-        en: 'Calibrated RGB views, Depth Anything 3 geometry, masks, and robot state initialize an editable articulated 3D sandbox. Candidate trajectories are rehearsed, inspected, and guarded before real execution, with new observations closing the scene-update loop.',
-        zh: '从标定 RGB 图像、Depth Anything 3 估计深度、物体掩码与机器人状态出发构建可编辑含关节三维沙箱；候选轨迹先经预演、审查与护栏检验再交由机器人执行，执行后的新观测持续回流更新场景。'
+        en: 'Calibrated RGB views, Depth Anything 3 geometry, masks, and robot state initialize an editable articulated 3D sandbox. Candidate trajectories are rehearsed, inspected, and guarded before transfer to the execution environment (simulator or physical robot). This example uses the benchmark simulator.',
+        zh: '从标定 RGB 图像、Depth Anything 3 估计深度、物体掩码与机器人状态出发构建可编辑含关节三维沙箱；候选轨迹先经预演、审查与护栏检验再送入执行环境（仿真或实体机器人）。图中示例使用基准仿真环境。'
       },
       highlights: {
         en: ['Training-free', 'Explicit 3D Sandbox', 'Closed-Loop Feedback'],

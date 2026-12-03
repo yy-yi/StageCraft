@@ -35,11 +35,6 @@ window.STAGECRAFT_DATA = {
         "equal": false
       },
       {
-        "name": "Fengjiao Chen",
-        "affil": "",
-        "equal": false
-      },
-      {
         "name": "Linjiang Huang",
         "affil": "1",
         "equal": false
@@ -55,7 +50,8 @@ window.STAGECRAFT_DATA = {
     },
     "teaser": "assets/stagecraft-teaser.png",
     "runtimeFigure": "assets/robodojo-runtime.png",
-    "bibtex": "@article{yi2026stagecraft,\n  title   = {Rehearse Before You Act: Closed-Loop Scene Reconstruction for Robotic Manipulation},\n  author  = {Yi, Yang and Yang, Heqing and Xu, Haojun and Chen, Fengjiao and Huang, Linjiang and Liu, Si},\n  journal = {Colab Technical Report, Beihang University},\n  year    = {2026},\n  month   = {November}\n}",
+    "bibtex": "@misc{yi2026rehearseactclosedloopscene,\n      title={Rehearse Before You Act: Closed-Loop Scene Reconstruction for Robotic Manipulation},\n      author={Yang Yi and Heqing Yang and Haojun Xu and Linjiang Huang and Si Liu},\n      year={2026},\n      eprint={2612.04330},\n      archivePrefix={arXiv},\n      primaryClass={cs.RO},\n      url={https://arxiv.org/abs/2612.04330},\n}",
+    "arxiv": "https://arxiv.org/abs/2612.04330",
     "github": "https://github.com/yy-yi/StageCraft",
     "projectUrl": "https://colalab.net/projects/stagecraft/"
   },
@@ -136,8 +132,8 @@ window.STAGECRAFT_DATA = {
       "realImage": "assets/teaser-alignment/classify-real.jpg",
       "simImage": "assets/teaser-alignment/classify-sim.jpg",
       "realLabel": {
-        "en": "Real Observation",
-        "zh": "真实相机观测"
+        "en": "Execution environment",
+        "zh": "执行环境"
       },
       "simLabel": {
         "en": "Self-Built 3D Sim",
@@ -157,8 +153,8 @@ window.STAGECRAFT_DATA = {
       "realImage": "assets/teaser-alignment/laptop-real.jpg",
       "simImage": "assets/teaser-alignment/laptop-sim.jpg",
       "realLabel": {
-        "en": "Real Observation",
-        "zh": "真实相机观测"
+        "en": "Execution environment",
+        "zh": "执行环境"
       },
       "simLabel": {
         "en": "Self-Built 3D Sim",
@@ -337,8 +333,8 @@ window.STAGECRAFT_DATA = {
         "zh": "“观测—重建—预演—传递”闭环总览"
       },
       "description": {
-        "en": "Calibrated RGB views, Depth Anything 3 metric depth, instance masks, and proprioception initialize an editable articulated OpenUSD/PhysX sandbox. Candidate 14-DoF bimanual motions are rehearsed, reviewed, and velocity-checked before guarded transfer.",
-        "zh": "从标定多视角 RGB、Depth Anything 3 估计深度、实例掩码与本体感知出发构建可编辑含关节 OpenUSD/PhysX 沙箱；14 自由度双臂候选运动先经预演、限定审查与速度护栏检验再受控下发。"
+        "en": "Calibrated RGB views, Depth Anything 3 metric depth, instance masks, and proprioception initialize an editable articulated OpenUSD/PhysX sandbox. Candidate 14-DoF bimanual motions are rehearsed, reviewed, and velocity-checked before transfer to the execution environment (simulator or physical robot). The figure shows the benchmark simulator.",
+        "zh": "从标定多视角 RGB、Depth Anything 3 估计深度、实例掩码与本体感知出发构建可编辑含关节 OpenUSD/PhysX 沙箱；14 自由度双臂候选运动先经预演、审查和速度检查，再送入执行环境（仿真或实体机器人）。图中示例来自基准仿真环境。"
       },
       "highlights": {
         "en": [
