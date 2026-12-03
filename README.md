@@ -4,6 +4,8 @@
 
 <p align="center">
   <a href="https://colalab.net/projects/stagecraft/"><strong>Project website ↗</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://arxiv.org/abs/2612.04330"><strong>arXiv (2612.04330) ↗</strong></a>
 </p>
 
 ![StageCraft paper overview with camera observations, reconstructed scenes, and benchmark comparisons](docs/figures/stagecraft-teaser.png)
@@ -134,11 +136,13 @@ We thank the [PyRUA-Lean contributors](https://github.com/DAGroup-PKU/PyRUA-Lean
 ## Citation
 
 ```bibtex
-@article{yi2026stagecraft,
-  title   = {Rehearse Before You Act: Closed-Loop Scene Reconstruction for Robotic Manipulation},
-  author  = {Yi, Yang and Yang, Heqing and Xu, Haojun and Chen, Fengjiao and Huang, Linjiang and Liu, Si},
-  journal = {Colab Technical Report, Beihang University},
-  year    = {2026},
-  month   = {November}
+@misc{yi2026rehearseactclosedloopscene,
+      title={Rehearse Before You Act: Closed-Loop Scene Reconstruction for Robotic Manipulation},
+      author={Yang Yi and Heqing Yang and Haojun Xu and Linjiang Huang and Si Liu},
+      year={2026},
+      eprint={2612.04330},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={https://arxiv.org/abs/2612.04330},
 }
 ```
