@@ -12,13 +12,13 @@
 <a href="https://arxiv.org/abs/2612.04330"><img src="https://img.shields.io/badge/arXiv-2612.04330-b31b1b.svg" alt="arXiv"></a>
 <a href="https://github.com/yy-yi/StageCraft/pulls"><img src="https://img.shields.io/badge/PR-welcome-55EB99.svg" alt="PRs welcome"></a>
 <a href="https://github.com/yy-yi/StageCraft/stargazers"><img src="https://img.shields.io/github/stars/yy-yi/StageCraft?style=flat&logo=github&cacheSeconds=60" alt="GitHub Stars"></a>
-<a href="https://colalab.net/projects/stagecraft/"><img src="https://img.shields.io/badge/Website-StageCraft-FB8C2E?style=flat&logo=googlechrome&logoColor=white" alt="项目主页"></a>
+<a href="https://yy-yi.github.io/StageCraft/"><img src="https://img.shields.io/badge/Website-StageCraft-FB8C2E?style=flat&logo=googlechrome&logoColor=white" alt="项目主页"></a>
 </p>
 
 <p align="center">
-<a href="https://colalab.net/projects/stagecraft/">🌐 项目主页</a> &nbsp;｜&nbsp;
+<a href="https://yy-yi.github.io/StageCraft/">🌐 项目主页</a> &nbsp;｜&nbsp;
 <a href="https://arxiv.org/abs/2612.04330">📄 arXiv 论文</a> &nbsp;｜&nbsp;
-<a href="https://colalab.net/projects/stagecraft/assets/stagecraft-paper-en.pdf">📑 论文 PDF</a> &nbsp;｜&nbsp;
+<a href="https://yy-yi.github.io/StageCraft/assets/stagecraft-paper-en.pdf">📑 论文 PDF</a> &nbsp;｜&nbsp;
 <a href="#benchmark-results">📊 评测结果</a> &nbsp;｜&nbsp;
 <a href="#citation">📝 引用</a>
 </p>

@@ -11,7 +11,7 @@ requires-python = ">=3.11"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 authors = [{name = "StageCraft Contributors"}]
-urls = {Homepage = "https://colalab.net/projects/stagecraft/"}
+urls = {Homepage = "https://yy-yi.github.io/StageCraft/"}
 keywords = ["robotics", "robotic-manipulation", "robodojo", "scene-reconstruction"]
 classifiers = [
     "Development Status :: 3 - Alpha",
